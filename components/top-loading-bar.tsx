@@ -136,7 +136,7 @@ function TopLoadingBarInner() {
   return (
     <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-[60] h-[2px] overflow-hidden">
       <div
-        className="h-full bg-[#109e44] transition-[width] duration-200 ease-out"
+        className="h-full bg-[#1e3a2f] transition-[width] duration-200 ease-out"
         style={{ width: `${width}%` }}
       />
     </div>

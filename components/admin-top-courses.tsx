@@ -6,10 +6,10 @@ import { ArrowRight } from "lucide-react";
 import { getAdminTopCourses, type AdminTopCourse } from "@/lib/admin-auth";
 
 const barTones = [
-  "bg-[#109e44]",
-  "bg-[#f37021]",
-  "bg-[#0c7d36]",
-  "bg-[#e05f10]",
+  "bg-[#1e3a2f]",
+  "bg-[#f0492e]",
+  "bg-[#1e3a2f]",
+  "bg-[#f0492e]",
   "bg-[#5C6B61]",
 ];
 
@@ -27,10 +27,10 @@ export function AdminTopCourses() {
   }, []);
 
   return (
-    <section className="flex h-full flex-col rounded-2xl border border-[#E2E9E4] bg-white p-4 shadow-[0_10px_30px_rgba(20,35,25,0.05)] sm:p-5">
+    <section className="flex h-full flex-col rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-4 shadow-[0_10px_30px_rgba(20,35,25,0.05)] sm:p-5">
       <div className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-[#109e44]">Engagement</p>
-        <h2 className="mt-1 text-lg font-extrabold text-[#142319]">Most watched</h2>
+        <p className="text-xs font-bold uppercase tracking-wide text-[#1e3a2f]">Engagement</p>
+        <h2 className="mt-1 text-lg font-extrabold text-[#1e3a2f]">Most watched</h2>
         <p className="mt-1 text-sm text-[#5C6B61]">Courses ranked by total student watch time.</p>
       </div>
 
@@ -40,7 +40,7 @@ export function AdminTopCourses() {
         {courses === null ? (
           <p className="text-sm text-[#5C6B61]">Loading courses…</p>
         ) : courses.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-[#E2E9E4] px-3 py-8 text-center text-sm text-[#5C6B61]">
+          <p className="rounded-xl border border-dashed border-[#e4ddd0] px-3 py-8 text-center text-sm text-[#5C6B61]">
             No watch activity yet.
           </p>
         ) : (
@@ -57,7 +57,7 @@ export function AdminTopCourses() {
                     {course.learners} learner{course.learners === 1 ? "" : "s"}
                   </p>
                 </div>
-                <p className="shrink-0 text-xs font-bold tabular-nums text-[#109e44]">
+                <p className="shrink-0 text-xs font-bold tabular-nums text-[#1e3a2f]">
                   {course.view_hours.toFixed(1)} h
                 </p>
               </div>
@@ -74,7 +74,7 @@ export function AdminTopCourses() {
 
       <Link
         href="/admin/students/progress"
-        className="mt-5 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E2E9E4] bg-[#F5F8F6] px-3 py-2.5 text-sm font-semibold text-[#109e44] transition hover:border-[#109e44]/30 hover:bg-[#109e44]/10"
+        className="mt-5 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#e4ddd0] bg-[#efe9dd] px-3 py-2.5 text-sm font-semibold text-[#1e3a2f] transition hover:border-[#1e3a2f]/30 hover:bg-[#1e3a2f]/10"
       >
         View more
         <ArrowRight className="h-3.5 w-3.5" />

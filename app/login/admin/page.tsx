@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { BrandName } from "@/components/brand-name";
 import { loginAdmin } from "@/lib/admin-auth";
 
 export default function AdminLoginPage() {
@@ -31,15 +32,21 @@ export default function AdminLoginPage() {
     <main className="mx-auto flex w-full max-w-md flex-1 items-center px-4 py-16">
       <form
         onSubmit={onSubmit}
-        className="w-full space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+        className="w-full space-y-5 rounded-2xl border border-slate-200 bg-[#efe9dd] p-6 shadow-sm"
       >
         <div className="flex items-center gap-2.5">
-          <Image src="/main_logo.png" alt="Betasoft logo" width={40} height={40} />
+          <Image
+            src="/main_logo.png"
+            alt="Betasoft logo"
+            width={52}
+            height={52}
+            className="h-12 w-12 object-contain"
+          />
           <div>
             <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
-              Admin <span className="text-[#109e44]">sign in</span>
+              Admin <span className="text-[#1e3a2f]">sign in</span>
             </h1>
-            <p className="text-xs text-slate-500">Betasoft LMS</p>
+            <BrandName className="text-sm font-bold" />
           </div>
         </div>
 
@@ -55,7 +62,7 @@ export default function AdminLoginPage() {
             autoComplete="username"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:border-[#109e44] focus:outline-none focus:ring-2 focus:ring-[#109e44]"
+            className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:border-[#1e3a2f] focus:outline-none focus:ring-2 focus:ring-[#1e3a2f]"
           />
         </label>
 
@@ -67,14 +74,14 @@ export default function AdminLoginPage() {
             autoComplete="current-password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:border-[#109e44] focus:outline-none focus:ring-2 focus:ring-[#109e44]"
+            className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:border-[#1e3a2f] focus:outline-none focus:ring-2 focus:ring-[#1e3a2f]"
           />
         </label>
 
         <button
           type="submit"
           disabled={submitting}
-          className="w-full cursor-pointer rounded-lg bg-[#f37021] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#e05f10] disabled:opacity-60"
+          className="w-full cursor-pointer rounded-lg bg-[#f0492e] px-4 py-2.5 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#f0492e] disabled:opacity-60"
         >
           {submitting ? "Signing in..." : "Sign in"}
         </button>

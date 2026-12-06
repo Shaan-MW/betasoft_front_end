@@ -14,8 +14,8 @@ function MarqueeSegment({ copies = 12 }: { copies?: number }) {
     <div className="flex shrink-0 items-center gap-8 px-4" data-marquee-segment="true">
       {sequence.map((item, index) => (
         <span key={`${item}-${index}`} className="flex items-center gap-8 whitespace-nowrap">
-          <span className="text-sm font-bold tracking-wide text-white sm:text-base">{item}</span>
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white/70" aria-hidden="true" />
+          <span className="text-sm font-bold tracking-wide text-[#efe9dd] sm:text-base">{item}</span>
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#efe9dd]/70" aria-hidden="true" />
         </span>
       ))}
     </div>
@@ -49,14 +49,18 @@ export function ChapterBand() {
     }
 
     function measure() {
-      const segment = track?.querySelector<HTMLElement>("[data-marquee-segment='true']");
+      const current = trackRef.current;
+      if (!current) {
+        return;
+      }
+      const segment = current.querySelector<HTMLElement>("[data-marquee-segment='true']");
       if (!segment) {
         return;
       }
       segmentWidthRef.current = segment.offsetWidth;
       if (offsetRef.current === 0) {
         offsetRef.current = -segmentWidthRef.current;
-        track.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
+        current.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
       }
     }
 
@@ -102,7 +106,7 @@ export function ChapterBand() {
 
   return (
     <section
-      className="w-full overflow-hidden bg-[#f37021] py-3"
+      className="w-full overflow-hidden bg-[#f0492e] py-3"
       aria-label="A/L and O/L ICT chapters"
       onMouseEnter={() => {
         if (!pausedForMotion) {

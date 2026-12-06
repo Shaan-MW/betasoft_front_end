@@ -128,14 +128,14 @@ export default function AdminPermissionsPage() {
       ) : (
         <form
           onSubmit={onSubmit}
-          className="space-y-4 rounded-2xl border border-[#E2E9E4] bg-white p-5 shadow-sm"
+          className="space-y-4 rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-5 shadow-sm"
         >
           <label className="block text-sm font-semibold text-slate-700">
             Role
             <select
               value={selectedRoleId ?? ""}
               onChange={(event) => setSelectedRoleId(Number(event.target.value))}
-              className="mt-1 w-full max-w-md rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:border-[#109e44] focus:outline-none focus:ring-2 focus:ring-[#109e44]"
+              className="mt-1 w-full max-w-md rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:border-[#1e3a2f] focus:outline-none focus:ring-2 focus:ring-[#1e3a2f]"
             >
               {roles.map((role) => (
                 <option key={role.id} value={role.id}>
@@ -195,7 +195,7 @@ export default function AdminPermissionsPage() {
             <button
               type="submit"
               disabled={submitting || !selectedRole}
-              className="cursor-pointer rounded-lg bg-[#109e44] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0d8539] disabled:opacity-60"
+              className="cursor-pointer rounded-lg bg-[#1e3a2f] px-4 py-2.5 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#0d8539] disabled:opacity-60"
             >
               {submitting ? "Saving..." : "Save permissions"}
             </button>

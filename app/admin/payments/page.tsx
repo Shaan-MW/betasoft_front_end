@@ -24,7 +24,7 @@ function formatDate(value: string | null) {
 function statusClass(status: AdminPayment["status"]) {
   switch (status) {
     case "completed":
-      return "bg-[#109e44]/10 text-[#109e44]";
+      return "bg-[#1e3a2f]/10 text-[#1e3a2f]";
     case "awaiting_confirmation":
       return "bg-amber-50 text-amber-800";
     case "rejected":
@@ -79,11 +79,11 @@ export default function AdminPaymentsPage() {
       {payments === null ? (
         <p className="text-sm text-[#5C6B61]">Loading payments...</p>
       ) : payments.length === 0 && !error ? (
-        <div className="rounded-2xl border border-dashed border-[#E2E9E4] bg-white px-6 py-12 text-center text-sm text-[#5C6B61]">
+        <div className="rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-6 py-12 text-center text-sm text-[#5C6B61]">
           No payments yet.
         </div>
       ) : payments.length > 0 ? (
-        <div className="overflow-x-auto rounded-2xl border border-[#E2E9E4] bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-sm">
           <table className="admin-table w-full min-w-[960px] text-left text-sm">
             <thead>
               <tr>
@@ -117,7 +117,7 @@ export default function AdminPaymentsPage() {
                         <p className="font-semibold text-slate-900">
                           {payment.course?.chapter_name ?? "—"}
                         </p>
-                        <p className="text-xs text-[#f37021]">{payment.course?.grade_name}</p>
+                        <p className="text-xs text-[#f0492e]">{payment.course?.grade_name}</p>
                       </td>
                       <td className="px-4 py-3 font-semibold text-slate-900">
                         LKR {money(payment.amount)}
@@ -137,7 +137,7 @@ export default function AdminPaymentsPage() {
                             type="button"
                             aria-expanded={open}
                             onClick={() => setExpandedId(open ? null : payment.id)}
-                            className="font-semibold text-[#109e44] transition hover:text-[#0c7d36]"
+                            className="font-semibold text-[#1e3a2f] transition hover:text-[#1e3a2f]"
                           >
                             {open ? "Hide" : "View"}
                           </button>
@@ -152,7 +152,7 @@ export default function AdminPaymentsPage() {
 
                     {slip ? (
                       <tr
-                        className={`border-b border-[#E2E9E4] bg-[#F5F8F6]/80 transition-colors duration-300 ease-out motion-reduce:transition-none ${
+                        className={`border-b border-[#e4ddd0] bg-[#efe9dd]/80 transition-colors duration-300 ease-out motion-reduce:transition-none ${
                           open ? "border-opacity-100" : "border-transparent"
                         }`}
                       >
@@ -170,7 +170,7 @@ export default function AdminPaymentsPage() {
                                     : "-translate-y-1 py-0 opacity-0"
                                 }`}
                               >
-                                <div className="rounded-xl border border-[#E2E9E4] bg-white p-4 shadow-[0_8px_24px_rgba(20,35,25,0.06)]">
+                                <div className="rounded-xl border border-[#e4ddd0] bg-[#efe9dd] p-4 shadow-[0_8px_24px_rgba(20,35,25,0.06)]">
                                   <p className="mb-3 text-xs font-bold uppercase tracking-wide text-[#5C6B61]">
                                     Payment slip · {payment.voucher_number}
                                   </p>
@@ -178,14 +178,14 @@ export default function AdminPaymentsPage() {
                                     <iframe
                                       title={`Payment slip ${payment.voucher_number ?? payment.id}`}
                                       src={open ? slip : undefined}
-                                      className="h-[28rem] w-full rounded-lg border border-[#E2E9E4]"
+                                      className="h-[28rem] w-full rounded-lg border border-[#e4ddd0]"
                                     />
                                   ) : (
                                     // eslint-disable-next-line @next/next/no-img-element
                                     <img
                                       src={slip}
                                       alt={`Payment slip for ${payment.voucher_number ?? "voucher"}`}
-                                      className="mx-auto max-h-[28rem] w-auto max-w-full rounded-lg border border-[#E2E9E4] object-contain"
+                                      className="mx-auto max-h-[28rem] w-auto max-w-full rounded-lg border border-[#e4ddd0] object-contain"
                                     />
                                   )}
                                 </div>

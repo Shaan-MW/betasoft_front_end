@@ -295,7 +295,7 @@ function CourseLearnContent() {
 
   if (loading) {
     return (
-      <main className="flex-1 bg-[#F5F8F6] py-12">
+      <main className="flex-1 bg-[#efe9dd] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-sm text-[#5C6B61]">Loading your course…</p>
         </div>
@@ -305,14 +305,14 @@ function CourseLearnContent() {
 
   if (!course) {
     return (
-      <main className="flex-1 bg-[#F5F8F6] py-12">
+      <main className="flex-1 bg-[#efe9dd] py-12">
         <div className="mx-auto max-w-3xl space-y-4 px-4 sm:px-6">
           <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
             {error || "Course unavailable."}
           </p>
           <Link
             href="/my-courses"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#109e44] hover:text-[#0c7d36]"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-[#1e3a2f] hover:text-[#1e3a2f]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to My courses
@@ -320,7 +320,7 @@ function CourseLearnContent() {
           {error.includes("Purchase") ? (
             <Link
               href={`/courses/${slug}/buy`}
-              className="ml-4 text-sm font-semibold text-[#f37021] hover:text-[#e05f10]"
+              className="ml-4 text-sm font-semibold text-[#f0492e] hover:text-[#f0492e]"
             >
               Buy this course
             </Link>
@@ -331,11 +331,11 @@ function CourseLearnContent() {
   }
 
   return (
-    <main className="flex-1 bg-[#F5F8F6] py-8 sm:py-12">
+    <main className="flex-1 bg-[#efe9dd] py-8 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/my-courses"
-          className="inline-flex items-center gap-1 text-sm font-semibold text-[#109e44] hover:text-[#0c7d36]"
+          className="inline-flex items-center gap-1 text-sm font-semibold text-[#1e3a2f] hover:text-[#1e3a2f]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to My courses
@@ -343,24 +343,24 @@ function CourseLearnContent() {
 
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-[#f37021]">
+            <p className="text-xs font-bold uppercase tracking-wide text-[#f0492e]">
               {course.grade_name ?? "Course"}
             </p>
-            <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#142319] sm:text-3xl">
+            <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#1e3a2f] sm:text-3xl">
               {course.chapter_name}
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-[#5C6B61]">
               Watch each lesson video and track your progress to completion.
             </p>
           </div>
-          <div className="min-w-[200px] rounded-2xl border border-[#E2E9E4] bg-white px-4 py-3 shadow-sm">
+          <div className="min-w-[200px] rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] px-4 py-3 shadow-sm">
             <div className="flex items-center justify-between text-xs font-semibold text-[#5C6B61]">
               <span>Progress</span>
-              <span className="text-[#109e44]">{course.progress.percent}%</span>
+              <span className="text-[#1e3a2f]">{course.progress.percent}%</span>
             </div>
-            <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#EAF3ED]">
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#efe9dd]">
               <div
-                className="h-full rounded-full bg-[#109e44] transition-all"
+                className="h-full rounded-full bg-[#1e3a2f] transition-all"
                 style={{ width: `${course.progress.percent}%` }}
               />
             </div>
@@ -372,14 +372,14 @@ function CourseLearnContent() {
         </div>
 
         {course.progress.is_completed ? (
-          <p className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#109e44]/10 px-3 py-2 text-sm font-semibold text-[#109e44]">
+          <p className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#1e3a2f]/10 px-3 py-2 text-sm font-semibold text-[#1e3a2f]">
             <CheckCircle2 className="h-4 w-4" />
             Course completed — great work!
           </p>
         ) : null}
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-          <section className="overflow-hidden rounded-2xl border border-[#E2E9E4] bg-white shadow-sm">
+          <section className="overflow-hidden rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-sm">
             <div className="aspect-video bg-black">
               {activeVideo ? (
                 youtubeUrl ? (
@@ -406,7 +406,7 @@ function CourseLearnContent() {
                   />
                 )
               ) : (
-                <div className="flex h-full items-center justify-center text-sm text-white/80">
+                <div className="flex h-full items-center justify-center text-sm text-[#efe9dd]/80">
                   No videos in this course yet.
                 </div>
               )}
@@ -416,7 +416,7 @@ function CourseLearnContent() {
               <div className="space-y-3 p-5 sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h2 className="text-xl font-extrabold text-[#142319]">{activeVideo.title}</h2>
+                    <h2 className="text-xl font-extrabold text-[#1e3a2f]">{activeVideo.title}</h2>
                     {activeVideo.description ? (
                       <p className="mt-2 text-sm leading-relaxed text-[#5C6B61]">
                         {activeVideo.description}
@@ -429,7 +429,7 @@ function CourseLearnContent() {
                     ) : null}
                   </div>
                   {activeVideo.progress.is_completed ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#109e44]/10 px-3 py-1 text-xs font-bold text-[#109e44]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1e3a2f]/10 px-3 py-1 text-xs font-bold text-[#1e3a2f]">
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       Completed
                     </span>
@@ -437,7 +437,7 @@ function CourseLearnContent() {
                     <button
                       type="button"
                       onClick={onMarkComplete}
-                      className="rounded-xl bg-[#f37021] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#e05f10]"
+                      className="rounded-xl bg-[#f0492e] px-4 py-2 text-sm font-bold text-[#efe9dd] transition hover:bg-[#f0492e]"
                     >
                       Mark complete
                     </button>
@@ -445,7 +445,7 @@ function CourseLearnContent() {
                 </div>
 
                 {youtubeUrl ? (
-                  <p className="rounded-xl border border-[#E2E9E4] bg-[#F5F8F6] px-3 py-2 text-xs text-[#5C6B61]">
+                  <p className="rounded-xl border border-[#e4ddd0] bg-[#efe9dd] px-3 py-2 text-xs text-[#5C6B61]">
                     YouTube lessons: use <strong>Mark complete</strong> when you finish watching.
                   </p>
                 ) : null}
@@ -453,8 +453,8 @@ function CourseLearnContent() {
             ) : null}
           </section>
 
-          <aside className="rounded-2xl border border-[#E2E9E4] bg-white p-4 shadow-sm sm:p-5">
-            <h3 className="text-sm font-extrabold uppercase tracking-wide text-[#142319]">
+          <aside className="rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-4 shadow-sm sm:p-5">
+            <h3 className="text-sm font-extrabold uppercase tracking-wide text-[#1e3a2f]">
               Course outline
             </h3>
 
@@ -465,11 +465,11 @@ function CourseLearnContent() {
                 {course.lessons.map((lesson, lessonIndex) => (
                   <div key={lesson.id}>
                     <div className="flex items-start gap-2">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#109e44]/10 text-[11px] font-bold text-[#109e44]">
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#1e3a2f]/10 text-[11px] font-bold text-[#1e3a2f]">
                         {lessonIndex + 1}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-bold text-[#142319]">{lesson.title}</p>
+                        <p className="text-sm font-bold text-[#1e3a2f]">{lesson.title}</p>
                         <p className="text-xs text-[#5C6B61]">
                           {lesson.completed_videos_count}/{lesson.videos_count} videos
                           {lesson.is_completed ? " · Done" : ""}
@@ -477,7 +477,7 @@ function CourseLearnContent() {
                       </div>
                     </div>
 
-                    <div className="mt-2 space-y-1 border-l border-[#E2E9E4] ml-3 pl-3">
+                    <div className="mt-2 space-y-1 border-l border-[#e4ddd0] ml-3 pl-3">
                       {lesson.videos.length === 0 ? (
                         <p className="py-1 text-xs text-[#5C6B61]">No videos yet</p>
                       ) : (
@@ -490,14 +490,14 @@ function CourseLearnContent() {
                               onClick={() => onSelectVideo(video.id)}
                               className={`flex w-full items-start gap-2 rounded-xl px-2.5 py-2 text-left transition ${
                                 selected
-                                  ? "bg-[#109e44]/10 text-[#109e44]"
-                                  : "hover:bg-[#F5F8F6] text-[#142319]"
+                                  ? "bg-[#1e3a2f]/10 text-[#1e3a2f]"
+                                  : "hover:bg-[#efe9dd] text-[#1e3a2f]"
                               }`}
                             >
                               {video.progress.is_completed ? (
-                                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#109e44]" />
+                                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1e3a2f]" />
                               ) : selected ? (
-                                <PlayCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#f37021]" />
+                                <PlayCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#f0492e]" />
                               ) : (
                                 <Circle className="mt-0.5 h-4 w-4 shrink-0 text-[#C5D0C9]" />
                               )}
@@ -524,8 +524,8 @@ function CourseLearnContent() {
         </div>
 
         {!course.lessons.some((lesson) => lesson.videos.length > 0) ? (
-          <div className="mt-6 flex items-center gap-2 rounded-2xl border border-dashed border-[#E2E9E4] bg-white px-4 py-6 text-sm text-[#5C6B61]">
-            <BookOpen className="h-4 w-4 text-[#109e44]" />
+          <div className="mt-6 flex items-center gap-2 rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-4 py-6 text-sm text-[#5C6B61]">
+            <BookOpen className="h-4 w-4 text-[#1e3a2f]" />
             Videos will appear here once the admin adds lesson videos to sub chapters.
           </div>
         ) : null}
@@ -538,7 +538,7 @@ export default function CourseLearnPage() {
   return (
     <Suspense
       fallback={
-        <main className="flex-1 bg-[#F5F8F6] py-12">
+        <main className="flex-1 bg-[#efe9dd] py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <p className="text-sm text-[#5C6B61]">Loading your course…</p>
           </div>

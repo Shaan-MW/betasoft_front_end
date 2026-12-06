@@ -23,27 +23,48 @@ export type PublicCourseDetail = PublicCourse & {
   }[];
 };
 
-export async function listPublishedCourses(limit?: number): Promise<PublicCourse[]> {
-  const query = limit ? `?limit=${limit}` : "";
-  const response = await fetch(`${apiUrl}/api/courses${query}`, {
-    next: { revalidate: 30 },
-  });
+export type CourseSort = "latest" | "popular" | "new";
 
-  if (!response.ok) {
+export async function listPublishedCourses(
+  limit?: number,
+  sort?: CourseSort,
+): Promise<PublicCourse[]> {
+  const params = new URLSearchParams();
+  if (limit) {
+    params.set("limit", String(limit));
+  }
+  if (sort) {
+    params.set("sort", sort);
+  }
+  const query = params.toString() ? `?${params.toString()}` : "";
+
+  try {
+    const response = await fetch(`${apiUrl}/api/courses${query}`, {
+      next: { revalidate: 30 },
+    });
+
+    if (!response.ok) {
+      return [];
+    }
+
+    return (await response.json()) as PublicCourse[];
+  } catch {
     return [];
   }
-
-  return (await response.json()) as PublicCourse[];
 }
 
 export async function getPublishedCourse(slug: string): Promise<PublicCourseDetail | null> {
-  const response = await fetch(`${apiUrl}/api/courses/${encodeURIComponent(slug)}`, {
-    next: { revalidate: 30 },
-  });
+  try {
+    const response = await fetch(`${apiUrl}/api/courses/${encodeURIComponent(slug)}`, {
+      next: { revalidate: 30 },
+    });
 
-  if (!response.ok) {
+    if (!response.ok) {
+      return null;
+    }
+
+    return (await response.json()) as PublicCourseDetail;
+  } catch {
     return null;
   }
-
-  return (await response.json()) as PublicCourseDetail;
 }

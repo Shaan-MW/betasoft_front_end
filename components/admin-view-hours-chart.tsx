@@ -34,16 +34,16 @@ export function AdminViewHoursChart() {
   }, []);
 
   return (
-    <section className="flex h-full min-h-[28rem] flex-col rounded-2xl border border-[#E2E9E4] bg-white p-4 shadow-[0_10px_30px_rgba(20,35,25,0.05)] sm:p-6">
+    <section className="flex h-full min-h-[28rem] flex-col rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-4 shadow-[0_10px_30px_rgba(20,35,25,0.05)] sm:p-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wide text-[#109e44]">Learning activity</p>
-          <h2 className="mt-1 text-lg font-extrabold text-[#142319]">View hours</h2>
+          <p className="text-xs font-bold uppercase tracking-wide text-[#1e3a2f]">Learning activity</p>
+          <h2 className="mt-1 text-lg font-extrabold text-[#1e3a2f]">View hours</h2>
           <p className="mt-1 text-sm text-[#5C6B61]">Student watch time over the last 14 days.</p>
         </div>
-        <div className="rounded-xl bg-[#109e44]/10 px-3 py-2 text-right">
+        <div className="rounded-xl bg-[#1e3a2f]/10 px-3 py-2 text-right">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-[#5C6B61]">Period total</p>
-          <p className="text-lg font-extrabold text-[#109e44]">
+          <p className="text-lg font-extrabold text-[#1e3a2f]">
             {loading ? "—" : `${totalHours.toFixed(1)} h`}
           </p>
         </div>
@@ -63,16 +63,16 @@ export function AdminViewHoursChart() {
             <AreaChart data={series} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="viewHoursFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#109e44" stopOpacity={0.35} />
-                  <stop offset="100%" stopColor="#109e44" stopOpacity={0.02} />
+                  <stop offset="0%" stopColor="#1e3a2f" stopOpacity={0.35} />
+                  <stop offset="100%" stopColor="#1e3a2f" stopOpacity={0.02} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E9E4" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e4ddd0" vertical={false} />
               <XAxis
                 dataKey="label"
                 tick={{ fill: "#5C6B61", fontSize: 11 }}
                 tickLine={false}
-                axisLine={{ stroke: "#E2E9E4" }}
+                axisLine={{ stroke: "#e4ddd0" }}
                 minTickGap={24}
               />
               <YAxis
@@ -85,19 +85,19 @@ export function AdminViewHoursChart() {
               <Tooltip
                 contentStyle={{
                   borderRadius: 12,
-                  border: "1px solid #E2E9E4",
+                  border: "1px solid #e4ddd0",
                   boxShadow: "0 10px 30px rgba(20,35,25,0.08)",
                 }}
-                labelStyle={{ color: "#142319", fontWeight: 700 }}
+                labelStyle={{ color: "#1e3a2f", fontWeight: 700 }}
                 formatter={(value) => [`${Number(value ?? 0).toFixed(2)} h`, "View hours"]}
               />
               <Area
                 type="monotone"
                 dataKey="hours"
-                stroke="#109e44"
+                stroke="#1e3a2f"
                 strokeWidth={2.5}
                 fill="url(#viewHoursFill)"
-                activeDot={{ r: 5, fill: "#f37021", stroke: "#fff", strokeWidth: 2 }}
+                activeDot={{ r: 5, fill: "#f0492e", stroke: "#efe9dd", strokeWidth: 2 }}
               />
             </AreaChart>
           </ResponsiveContainer>

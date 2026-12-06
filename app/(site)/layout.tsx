@@ -1,17 +1,17 @@
 import { Suspense } from "react";
-import { Navbar } from "@/components/navbar";
-
-function NavbarFallback() {
-  return <div className="h-16 border-b-[5px] border-[#f37021] bg-white shadow-sm" aria-hidden="true" />;
-}
+import { SiteFooterGate } from "@/components/site-footer-gate";
+import { SiteNavbarFallback, SiteNavbarGate } from "@/components/site-navbar-gate";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Suspense fallback={<NavbarFallback />}>
-        <Navbar />
+      <Suspense fallback={<SiteNavbarFallback />}>
+        <SiteNavbarGate />
       </Suspense>
       {children}
+      <Suspense fallback={null}>
+        <SiteFooterGate />
+      </Suspense>
     </>
   );
 }

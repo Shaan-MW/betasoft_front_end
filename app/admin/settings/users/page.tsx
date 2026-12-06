@@ -13,7 +13,7 @@ import {
 } from "@/lib/admin-auth";
 
 const fieldClass =
-  "mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:border-[#109e44] focus:outline-none focus:ring-2 focus:ring-[#109e44]";
+  "mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:border-[#1e3a2f] focus:outline-none focus:ring-2 focus:ring-[#1e3a2f]";
 
 export default function AdminUsersSettingsPage() {
   const [users, setUsers] = useState<ManagedUser[] | null>(null);
@@ -177,7 +177,7 @@ export default function AdminUsersSettingsPage() {
           <button
             type="button"
             onClick={openCreate}
-            className="cursor-pointer rounded-lg bg-[#f37021] px-4 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#e05f10]"
+            className="cursor-pointer rounded-lg bg-[#f0492e] px-4 py-2 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#f0492e]"
           >
             Add user
           </button>
@@ -187,7 +187,7 @@ export default function AdminUsersSettingsPage() {
       {formOpen ? (
         <form
           onSubmit={onSubmit}
-          className="space-y-4 rounded-2xl border border-[#E2E9E4] bg-white p-5 shadow-sm"
+          className="space-y-4 rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-5 shadow-sm"
         >
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-extrabold text-slate-900">
@@ -281,8 +281,8 @@ export default function AdminUsersSettingsPage() {
                     key={role.id}
                     className={`cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-bold ${
                       checked
-                        ? "border-[#109e44] bg-[#109e44]/10 text-[#109e44]"
-                        : "border-slate-200 bg-white text-slate-600"
+                        ? "border-[#1e3a2f] bg-[#1e3a2f]/10 text-[#1e3a2f]"
+                        : "border-slate-200 bg-[#efe9dd] text-slate-600"
                     }`}
                   >
                     <input
@@ -301,7 +301,7 @@ export default function AdminUsersSettingsPage() {
           <button
             type="submit"
             disabled={submitting || (editingId === null ? !canCreate : !canUpdate)}
-            className="cursor-pointer rounded-lg bg-[#109e44] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0d8539] disabled:opacity-60"
+            className="cursor-pointer rounded-lg bg-[#1e3a2f] px-4 py-2.5 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#0d8539] disabled:opacity-60"
           >
             {submitting ? "Saving..." : editingId === null ? "Create user" : "Save changes"}
           </button>
@@ -311,11 +311,11 @@ export default function AdminUsersSettingsPage() {
       {users === null ? (
         <p className="text-sm text-[#5C6B61]">Loading users...</p>
       ) : users.length === 0 && !error ? (
-        <div className="rounded-2xl border border-dashed border-[#E2E9E4] bg-white px-6 py-12 text-center text-sm text-[#5C6B61]">
+        <div className="rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-6 py-12 text-center text-sm text-[#5C6B61]">
           No users yet.
         </div>
       ) : users.length > 0 && canView ? (
-        <div className="overflow-x-auto rounded-2xl border border-[#E2E9E4] bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-sm">
           <table className="admin-table w-full text-left text-sm">
             <thead>
               <tr>
@@ -336,7 +336,7 @@ export default function AdminUsersSettingsPage() {
                     <span
                       className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-bold uppercase ${
                         user.status === "active"
-                          ? "bg-[#109e44]/10 text-[#109e44]"
+                          ? "bg-[#1e3a2f]/10 text-[#1e3a2f]"
                           : "bg-red-50 text-red-700"
                       }`}
                     >

@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useEffect, useState } from "react";
+import { AuthSlideLink, AuthSlidePanel } from "@/components/auth-slide";
+import { BrandName } from "@/components/brand-name";
 import { currentUser, joinBlms } from "@/lib/admin-auth";
 
 const fieldClass =
-  "mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:border-[#109e44] focus:outline-none focus:ring-2 focus:ring-[#109e44]";
+  "mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:border-[#1e3a2f] focus:outline-none focus:ring-2 focus:ring-[#1e3a2f]";
 
 function safeNextPath(value: string | null): string {
   if (!value || !value.startsWith("/") || value.startsWith("//")) {
@@ -70,23 +71,30 @@ function JoinForm() {
 
   if (!ready) {
     return (
-      <main className="mx-auto flex w-full max-w-md flex-1 items-center px-4 py-16">
-        <p className="text-sm text-slate-500">Checking session...</p>
+      <main className="flex flex-1 items-center justify-center bg-[#efe9dd] px-4 py-16">
+        <p className="text-sm text-[#5C6B61]">Checking session...</p>
       </main>
     );
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 items-center px-4 py-16">
-      <form
-        onSubmit={onSubmit}
-        className="w-full space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-      >
+    <main className="flex flex-1 items-center justify-center overflow-hidden bg-[#efe9dd] px-4 py-16">
+      <AuthSlidePanel defaultFrom="right">
+        <form
+          onSubmit={onSubmit}
+          className="w-full space-y-5 rounded-2xl border border-[#e4ddd0] bg-white p-6 shadow-[0_16px_40px_rgba(30,58,47,0.08)]"
+        >
         <div className="flex items-center gap-2.5">
-          <Image src="/main_logo.png" alt="Betasoft logo" width={40} height={40} />
+          <Image
+            src="/main_logo.png"
+            alt="Betasoft logo"
+            width={52}
+            height={52}
+            className="h-12 w-12 object-contain"
+          />
           <div>
             <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
-              Join <span className="text-[#109e44]">BLMS</span>
+              Join <BrandName className="text-xl" />
             </h1>
             <p className="text-xs text-slate-500">Create your student account</p>
           </div>
@@ -147,21 +155,23 @@ function JoinForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full cursor-pointer rounded-lg bg-[#f37021] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#e05f10] disabled:opacity-60"
+          className="w-full cursor-pointer rounded-lg bg-[#f0492e] px-4 py-2.5 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#f0492e] disabled:opacity-60"
         >
-          {submitting ? "Creating account..." : "Join BLMS"}
+          {submitting ? "Creating account..." : "Join BetasoftLK"}
         </button>
 
         <p className="text-center text-sm text-slate-500">
           Already have an account?{" "}
-          <Link
+          <AuthSlideLink
             href={`/login?next=${encodeURIComponent(nextPath)}`}
-            className="font-semibold text-[#109e44] hover:text-[#0c7d36]"
+            enterFrom="left"
+            className="font-semibold text-[#1e3a2f] hover:text-[#1e3a2f]"
           >
             Login
-          </Link>
+          </AuthSlideLink>
         </p>
-      </form>
+        </form>
+      </AuthSlidePanel>
     </main>
   );
 }
@@ -170,8 +180,8 @@ export default function JoinPage() {
   return (
     <Suspense
       fallback={
-        <main className="mx-auto flex w-full max-w-md flex-1 items-center px-4 py-16">
-          <p className="text-sm text-slate-500">Checking session...</p>
+        <main className="flex flex-1 items-center justify-center bg-[#efe9dd] px-4 py-16">
+          <p className="text-sm text-[#5C6B61]">Checking session...</p>
         </main>
       }
     >

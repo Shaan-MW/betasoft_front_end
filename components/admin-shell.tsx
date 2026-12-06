@@ -29,6 +29,7 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
+import { BrandName } from "@/components/brand-name";
 import { currentUser, logout, type AuthUser } from "@/lib/admin-auth";
 import { TopLoadingBar } from "@/components/top-loading-bar";
 
@@ -106,7 +107,7 @@ const pageMeta: { match: (pathname: string) => boolean; title: string; descripti
   {
     match: (pathname) => pathname === "/admin/students" || pathname.startsWith("/admin/students/"),
     title: "All students",
-    description: "Student accounts that joined Betasoft LMS.",
+    description: "Student accounts that joined BetasoftLK.",
   },
   {
     match: (pathname) =>
@@ -127,7 +128,7 @@ const pageMeta: { match: (pathname: string) => boolean; title: string; descripti
   },
 ];
 const iconButtonClass =
-  "cursor-pointer rounded-xl p-2 text-[#5C6B61] transition hover:bg-white/70 hover:text-[#142319]";
+  "cursor-pointer rounded-xl p-2 text-[#5C6B61] transition hover:bg-[#efe9dd]/70 hover:text-[#1e3a2f]";
 
 function pageHeading(pathname: string) {
   return pageMeta.find((page) => page.match(pathname)) ?? {
@@ -200,13 +201,13 @@ function NavLink({
         collapsed ? "justify-center px-2 py-1.5" : `gap-2.5 px-2.5 py-1.5 ${nested ? "ml-1" : ""}`
       } ${
         active
-          ? "bg-[#109e44] text-white"
-          : "text-white/75 hover:bg-white/10 hover:text-white"
+          ? "bg-[#1e3a2f] text-[#efe9dd]"
+          : "text-[#efe9dd]/75 hover:bg-[#efe9dd]/10 hover:text-[#efe9dd]"
       }`}
     >
       <span
         className={`flex h-6 w-6 items-center justify-center rounded-lg transition ${
-          active ? "bg-white/20 text-white" : "bg-white/10 text-white/70 group-hover:text-white"
+          active ? "bg-[#efe9dd]/20 text-[#efe9dd]" : "bg-[#efe9dd]/10 text-[#efe9dd]/70 group-hover:text-[#efe9dd]"
         }`}
       >
         <Icon className="h-3.5 w-3.5" />
@@ -253,18 +254,18 @@ function CollapsibleSection({
   }
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-1.5 shadow-inner">
+    <div className="rounded-2xl border border-[#efe9dd]/10 bg-[#efe9dd]/[0.06] p-1.5 shadow-inner">
       <button
         type="button"
         aria-expanded={open}
         onClick={onToggle}
-        className={`group flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-sm font-semibold transition hover:bg-white/10 ${
-          childActive ? "text-white" : "text-white/75 hover:text-white"
+        className={`group flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-sm font-semibold transition hover:bg-[#efe9dd]/10 ${
+          childActive ? "text-[#efe9dd]" : "text-[#efe9dd]/75 hover:text-[#efe9dd]"
         }`}
       >
         <span
           className={`flex h-6 w-6 items-center justify-center rounded-lg transition ${
-            childActive ? "bg-white/15 text-white" : "bg-white/10 text-white/70 group-hover:text-white"
+            childActive ? "bg-[#efe9dd]/15 text-[#efe9dd]" : "bg-[#efe9dd]/10 text-[#efe9dd]/70 group-hover:text-[#efe9dd]"
           }`}
         >
           <SectionIcon className="h-3.5 w-3.5" />
@@ -337,10 +338,10 @@ function AdminFooter() {
   const time = useSyncExternalStore(subscribeClock, formatClock, () => "");
 
   return (
-    <footer className="grid grid-cols-[6.5rem_1fr_6.5rem] items-center border-t border-[#E2E9E4] px-4 py-2 text-[11px] text-[#5C6B61]">
+    <footer className="grid grid-cols-[6.5rem_1fr_6.5rem] items-center border-t border-[#e4ddd0] px-4 py-2 text-[11px] text-[#5C6B61]">
       <span />
       <p className="text-center">
-        Designed and developed by <span className="font-semibold text-[#f37021]">Shan M</span>
+        Designed and developed by <span className="font-semibold text-[#f0492e]">Shan M</span>
       </p>
       <time className="text-right tabular-nums">{time}</time>
     </footer>
@@ -351,24 +352,22 @@ function SidebarBrand({ collapsed }: { collapsed: boolean }) {
   return (
     <Link
       href="/admin"
-      title="BetasoftLMS"
+      title="BetasoftLK"
       className={`flex items-center px-1 text-left ${collapsed ? "justify-center" : "gap-3"}`}
     >
-      <span className="flex shrink-0 rounded-full bg-white p-1">
+      <span className="flex shrink-0 rounded-full bg-[#efe9dd] p-1">
         <Image
           src="/main_logo.png"
-          alt="Betasoft logo"
-          width={40}
-          height={40}
-          className="h-10 w-10 rounded-full object-cover"
+          alt="BetasoftLK logo"
+          width={52}
+          height={52}
+          className="h-12 w-12 rounded-full object-cover"
         />
       </span>
       {collapsed ? (
-        <span className="sr-only">BetasoftLMS</span>
+        <span className="sr-only">BetasoftLK</span>
       ) : (
-        <span className="min-w-0 text-lg font-extrabold leading-none tracking-tight text-white">
-          Betasoft<span className="text-[#109e44]">LMS</span>
-        </span>
+        <BrandName className="min-w-0 text-xl font-extrabold leading-none tracking-tight" />
       )}
     </Link>
   );
@@ -377,18 +376,16 @@ function SidebarBrand({ collapsed }: { collapsed: boolean }) {
 function Brand() {
   return (
     <Link href="/admin" className="flex min-w-0 items-center gap-2.5">
-      <span className="flex shrink-0 rounded-full bg-white p-0.5 shadow-sm ring-1 ring-[#E2E9E4]">
+      <span className="flex shrink-0 rounded-full bg-[#efe9dd] p-0.5 shadow-sm ring-1 ring-[#e4ddd0]">
         <Image
           src="/main_logo.png"
-          alt="Betasoft logo"
-          width={36}
-          height={36}
-          className="h-9 w-9 rounded-full object-cover"
+          alt="BetasoftLK logo"
+          width={44}
+          height={44}
+          className="h-11 w-11 rounded-full object-cover"
         />
       </span>
-      <span className="truncate text-base font-extrabold tracking-tight text-[#142319]">
-        Betasoft<span className="text-[#109e44]">LMS</span>
-      </span>
+      <BrandName className="truncate text-lg font-extrabold tracking-tight" />
     </Link>
   );
 }
@@ -479,14 +476,14 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="admin-mesh-bg flex min-h-screen">
       <aside
-        className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-[#03150d] bg-[#062015] p-4 transition-[width] duration-300 ease-out motion-reduce:transition-none lg:flex ${
+        className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-[#03150d] bg-[#1e3a2f] p-4 transition-[width] duration-300 ease-out motion-reduce:transition-none lg:flex ${
           sidebarCollapsed ? "w-[4.75rem]" : "w-64"
         }`}
       >
         <div className={`flex px-1 ${sidebarCollapsed ? "justify-center" : "justify-center"}`}>
           <SidebarBrand collapsed={sidebarCollapsed} />
         </div>
-        <div className="my-4 h-0.5 w-full rounded-full bg-[#109e44]" aria-hidden="true" />
+        <div className="my-4 h-0.5 w-full rounded-full bg-[#1e3a2f]" aria-hidden="true" />
         <nav aria-label="Admin sections" className="space-y-2">
           {sidebarSections.map((section) => (
             <CollapsibleSection
@@ -504,7 +501,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-40 border-b border-[#E2E9E4]/80 bg-white/70 backdrop-blur-md">
+        <header className="sticky top-0 z-40 border-b border-[#e4ddd0]/80 bg-[#efe9dd]/70 backdrop-blur-md">
           <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-6">
             <div className="flex min-w-0 items-center gap-2 sm:gap-3">
               <button
@@ -524,7 +521,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               {backHref ? (
                 <Link
                   href={backHref}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-xl px-2 py-1.5 text-sm font-semibold text-[#109e44] transition hover:bg-[#109e44]/10 hover:text-[#0c7d36]"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-xl px-2 py-1.5 text-sm font-semibold text-[#1e3a2f] transition hover:bg-[#1e3a2f]/10 hover:text-[#1e3a2f]"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   <span className="hidden sm:inline">Back</span>
@@ -532,19 +529,19 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               ) : null}
 
               <div className="hidden min-w-0 lg:block">
-                <h1 className="truncate text-base font-bold text-[#142319]">{heading.title}</h1>
-                <p className="truncate text-xs text-[#5C6B61]">{heading.description}</p>
+                <h1 className="truncate text-sm font-semibold text-[#1e3a2f]">{heading.title}</h1>
+                <p className="truncate text-[11px] text-[#5C6B61]">{heading.description}</p>
               </div>
             </div>
 
             <div className="ml-auto flex items-center gap-2 sm:gap-3">
               <FullscreenButton />
               <span className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#109e44] text-xs font-bold text-white shadow-[0_8px_20px_rgba(16,158,68,0.35)]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1e3a2f] text-xs font-bold text-[#efe9dd] shadow-[0_8px_20px_rgba(30,58,47,0.35)]">
                   {initials(user.name)}
                 </span>
                 <span className="hidden flex-col leading-tight md:flex">
-                  <span className="text-sm font-semibold text-[#142319]">{user.name}</span>
+                  <span className="text-sm font-semibold text-[#1e3a2f]">{user.name}</span>
                   <span className="text-xs font-medium text-[#5C6B61]">Admin</span>
                 </span>
               </span>
@@ -554,12 +551,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <div className="border-t border-[#E2E9E4] px-4 py-2 lg:hidden sm:px-6">
-            <h1 className="text-base font-bold text-[#142319]">{heading.title}</h1>
-            <p className="text-xs text-[#5C6B61]">{heading.description}</p>
+          <div className="border-t border-[#e4ddd0] px-4 py-2 lg:hidden sm:px-6">
+            <h1 className="text-sm font-semibold text-[#1e3a2f]">{heading.title}</h1>
+            <p className="text-[11px] text-[#5C6B61]">{heading.description}</p>
           </div>
 
-          <div className="border-t border-[#E2E9E4] lg:hidden">
+          <div className="border-t border-[#e4ddd0] lg:hidden">
             <nav aria-label="Admin sections" className="flex gap-1 overflow-x-auto px-4 py-2 sm:px-6">
               {[...overviewTabs, ...studentTabs, ...chapterTabs, ...paymentTabs, ...settingsTabs].map((tab) => {
                 const active = isActive(pathname, tab.href);
@@ -571,8 +568,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                     aria-current={active ? "page" : undefined}
                     className={`flex shrink-0 items-center gap-2 rounded-xl px-3 py-1.5 text-sm font-semibold transition ${
                       active
-                        ? "bg-[#109e44] text-white"
-                        : "text-[#5C6B61] hover:bg-white hover:text-[#142319]"
+                        ? "bg-[#1e3a2f] text-[#efe9dd]"
+                        : "text-[#5C6B61] hover:bg-[#efe9dd] hover:text-[#1e3a2f]"
                     }`}
                   >
                     <Icon className="h-4 w-4" />

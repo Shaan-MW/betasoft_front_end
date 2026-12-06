@@ -71,8 +71,8 @@ function CardShell({
     <div
       className={`group relative overflow-hidden rounded-2xl p-4 transition duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transition-none sm:p-5 ${
         dark
-          ? "bg-[#062015] text-white shadow-[0_12px_28px_rgba(6,32,21,0.35)] hover:shadow-[0_16px_34px_rgba(6,32,21,0.45)]"
-          : "border border-[#E2E9E4]/90 bg-white/95 text-slate-900 shadow-[0_10px_28px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_34px_rgba(16,158,68,0.1)]"
+          ? "bg-[#1e3a2f] text-[#efe9dd] shadow-[0_12px_28px_rgba(6,32,21,0.35)] hover:shadow-[0_16px_34px_rgba(6,32,21,0.45)]"
+          : "border border-[#e4ddd0]/90 bg-[#efe9dd]/95 text-slate-900 shadow-[0_10px_28px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_34px_rgba(30,58,47,0.1)]"
       }`}
     >
       <Link
@@ -86,7 +86,7 @@ function CardShell({
       <div className="relative z-10">{children}</div>
       <span
         className={`pointer-events-none absolute right-4 bottom-3 z-10 inline-flex items-center gap-1 text-xs font-semibold opacity-0 transition duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100 motion-reduce:transition-none sm:right-5 ${
-          dark ? "text-[#7ddea3]" : "text-[#109e44]"
+          dark ? "text-[#efe9dd]" : "text-[#1e3a2f]"
         }`}
       >
         View
@@ -107,9 +107,9 @@ function IconBadge({
 }) {
   const tones = {
     green: dark
-      ? "border-white/15 bg-white/5 text-[#7ddea3]"
-      : "border-[#109e44]/15 bg-[#109e44]/10 text-[#109e44]",
-    orange: "border-[#f37021]/20 bg-[#f37021]/10 text-[#f37021]",
+      ? "border-[#efe9dd]/15 bg-[#efe9dd]/5 text-[#efe9dd]"
+      : "border-[#1e3a2f]/15 bg-[#1e3a2f]/10 text-[#1e3a2f]",
+    orange: "border-[#f0492e]/20 bg-[#f0492e]/10 text-[#f0492e]",
     amber: "border-amber-200 bg-amber-50 text-amber-700",
   };
 
@@ -133,10 +133,10 @@ function StatusPill({
 }) {
   const tones = {
     green: dark
-      ? "border-[#109e44]/30 bg-[#109e44]/20 text-[#7ddea3]"
+      ? "border-[#1e3a2f]/30 bg-[#1e3a2f]/20 text-[#efe9dd]"
       : "border-emerald-200/80 bg-emerald-50 text-emerald-700",
     amber: "border-amber-200 bg-amber-50 text-amber-700",
-    orange: "border-[#f37021]/25 bg-[#f37021]/10 text-[#e05f10]",
+    orange: "border-[#f0492e]/25 bg-[#f0492e]/10 text-[#f0492e]",
   };
 
   return (
@@ -197,14 +197,14 @@ export function AdminDashboardStats() {
       {error ? <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p> : null}
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
-        <CardShell href="/admin/students" dark accentClass="bg-[#109e44]/25">
+        <CardShell href="/admin/students" dark accentClass="bg-[#1e3a2f]/25">
           <div className="flex items-center justify-between gap-3">
             <IconBadge icon={Users} dark tone="green" />
             <StatusPill dark tone="green">
               {completedPurchases} purchases
             </StatusPill>
           </div>
-          <p className="mt-3 text-[11px] font-semibold tracking-wider text-white/50 uppercase">
+          <p className="mt-3 text-[11px] font-semibold tracking-wider text-[#efe9dd]/50 uppercase">
             Students Enrolled
           </p>
           <p className="mt-1 pb-4 text-3xl font-extrabold tracking-tight">
@@ -212,7 +212,7 @@ export function AdminDashboardStats() {
           </p>
         </CardShell>
 
-        <CardShell href="/admin/chapters" accentClass="bg-[#f37021]/15">
+        <CardShell href="/admin/chapters" accentClass="bg-[#f0492e]/15">
           <div className="flex items-center justify-between gap-3">
             <IconBadge icon={BookMarked} tone="orange" />
             <StatusPill tone="orange">{published} published</StatusPill>
@@ -240,7 +240,7 @@ export function AdminDashboardStats() {
           </p>
         </CardShell>
 
-        <CardShell href="/admin/students/progress" accentClass="bg-[#109e44]/12">
+        <CardShell href="/admin/students/progress" accentClass="bg-[#1e3a2f]/12">
           <div className="flex items-center justify-between gap-3">
             <IconBadge icon={Clock3} tone="green" />
             <div className="relative z-20 flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-semibold">
@@ -257,7 +257,7 @@ export function AdminDashboardStats() {
                   onClick={() => setHoursRange(key)}
                   className={`rounded-md px-2 py-0.5 transition ${
                     hoursRange === key
-                      ? "bg-white text-slate-800 shadow-sm"
+                      ? "bg-[#efe9dd] text-slate-800 shadow-sm"
                       : "text-slate-500 hover:text-slate-700"
                   }`}
                 >
