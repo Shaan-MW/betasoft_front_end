@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 import { listPublishedCourses } from "@/lib/courses";
@@ -7,36 +8,17 @@ function money(value: string) {
   return Number.isFinite(amount) ? amount.toFixed(2) : "0.00";
 }
 
-export default async function CoursesPage() {
+async function PublishedCourseList() {
   const courses = await listPublishedCourses();
 
   return (
-    <main className="flex-1 bg-[#efe9dd] py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1 text-sm font-semibold text-[#1e3a2f] hover:text-[#1e3a2f]"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to home
-        </Link>
-
-        <div className="mt-6 max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-wide text-[#1e3a2f]">Courses</p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#1e3a2f] sm:text-4xl">
-            All published courses
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-[#5C6B61] sm:text-base">
-            Every course published by BetasoftLK, ordered for learning.
-          </p>
+    <>
+      {courses.length === 0 ? (
+        <div className="mt-10 rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-6 py-12 text-center text-sm text-[#5C6B61]">
+          No published courses yet.
         </div>
-
-        {courses.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-6 py-12 text-center text-sm text-[#5C6B61]">
-            No published courses yet.
-          </div>
-        ) : (
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      ) : (
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {courses.map((course) => (
               <Link
                 key={course.id}
@@ -74,8 +56,39 @@ export default async function CoursesPage() {
                 </div>
               </Link>
             ))}
-          </div>
-        )}
+        </div>
+      )}
+    </>
+  );
+}
+
+export default function CoursesPage() {
+  return (
+    <main className="flex-1 bg-[#efe9dd] py-12 sm:py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1 text-sm font-semibold text-[#1e3a2f] hover:text-[#1e3a2f]"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to home
+        </Link>
+
+        <div className="mt-6 max-w-2xl">
+          <p className="text-sm font-semibold uppercase tracking-wide text-[#1e3a2f]">Courses</p>
+          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#1e3a2f] sm:text-4xl">
+            All published courses
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-[#5C6B61] sm:text-base">
+            Every course published by BetasoftLK, ordered for learning.
+          </p>
+        </div>
+
+        <Suspense
+          fallback={<p className="mt-10 text-sm text-[#5C6B61]">Loading courses…</p>}
+        >
+          <PublishedCourseList />
+        </Suspense>
       </div>
     </main>
   );

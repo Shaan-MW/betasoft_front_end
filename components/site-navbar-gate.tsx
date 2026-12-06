@@ -8,10 +8,6 @@ function hideNavbar(pathname: string) {
 }
 
 export function SiteNavbarFallback() {
-  const pathname = usePathname();
-  if (hideNavbar(pathname)) {
-    return null;
-  }
   return (
     <div
       className="h-16 border-b-0 bg-gradient-to-b from-[#efe9dd]/80 via-[#efe9dd]/35 to-transparent"
