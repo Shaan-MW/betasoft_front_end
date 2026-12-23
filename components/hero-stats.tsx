@@ -110,23 +110,23 @@ function StatCard({
       className={`rounded-[1.35rem] p-5 transition duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transition-none sm:p-6 ${
         dark
           ? "bg-[#1e3a2f] shadow-[0_12px_32px_rgba(6,32,21,0.35)] hover:shadow-[0_16px_40px_rgba(6,32,21,0.45)]"
-          : "bg-[#efe9dd] shadow-[0_12px_32px_rgba(15,23,42,0.06)] hover:shadow-[0_16px_40px_rgba(15,23,42,0.1)]"
+          : "bg-[#ffffff] shadow-[0_12px_32px_rgba(15,23,42,0.06)] hover:shadow-[0_16px_40px_rgba(15,23,42,0.1)]"
       }`}
     >
       <div className="flex items-center gap-3">
         <span
           className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${
-            dark ? "border-[#efe9dd]/20 text-[#efe9dd]/80" : "border-slate-200 text-slate-500"
+            dark ? "border-[#ffffff]/20 text-[#ffffff]/80" : "border-slate-200 text-slate-500"
           }`}
         >
           <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
         </span>
-        <p className={`text-sm font-medium ${dark ? "text-[#efe9dd]/70" : "text-slate-500"}`}>{label}</p>
+        <p className={`text-sm font-medium ${dark ? "text-[#ffffff]/70" : "text-slate-500"}`}>{label}</p>
       </div>
 
       <p
         className={`mt-5 text-3xl font-bold tracking-tight sm:text-4xl ${
-          dark ? "text-[#efe9dd]" : "text-slate-900"
+          dark ? "text-[#ffffff]" : "text-slate-900"
         }`}
       >
         {count}
@@ -138,7 +138,7 @@ function StatCard({
           className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold ${
             up
               ? dark
-                ? "bg-[#1e3a2f]/25 text-[#efe9dd]"
+                ? "bg-[#1e3a2f]/25 text-[#ffffff]"
                 : "bg-emerald-50 text-emerald-600"
               : dark
                 ? "bg-rose-500/20 text-rose-300"
@@ -150,7 +150,7 @@ function StatCard({
         </span>
         <span
           className={`text-xs font-medium uppercase tracking-wide ${
-            dark ? "text-[#efe9dd]/45" : "text-slate-400"
+            dark ? "text-[#ffffff]/45" : "text-slate-400"
           }`}
         >
           {changeLabel}

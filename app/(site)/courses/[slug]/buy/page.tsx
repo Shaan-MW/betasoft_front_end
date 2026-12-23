@@ -122,7 +122,7 @@ function CourseBuyContent() {
 
   if (loading) {
     return (
-      <main className="flex-1 bg-[#efe9dd] py-12">
+      <main className="flex-1 bg-[#ffffff] py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <p className="text-sm text-[#5C6B61]">Creating payment voucher…</p>
         </div>
@@ -132,7 +132,7 @@ function CourseBuyContent() {
 
   if (!voucher) {
     return (
-      <main className="flex-1 bg-[#efe9dd] py-12">
+      <main className="flex-1 bg-[#ffffff] py-12">
         <div className="mx-auto max-w-3xl space-y-4 px-4 sm:px-6">
           <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
             {error || "Voucher unavailable."}
@@ -151,7 +151,7 @@ function CourseBuyContent() {
     voucher.status === "awaiting_confirmation";
 
   return (
-    <main className="flex-1 bg-[#efe9dd] py-10 sm:py-14 print:bg-[#efe9dd] print:py-0">
+    <main className="flex-1 bg-[#ffffff] py-10 sm:py-14 print:bg-[#ffffff] print:py-0">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 print:max-w-none print:px-0">
         <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
           <Link
@@ -164,7 +164,7 @@ function CourseBuyContent() {
           <button
             type="button"
             onClick={printVoucher}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#e4ddd0] bg-[#efe9dd] px-4 py-2 text-sm font-semibold text-[#1e3a2f] shadow-sm transition hover:border-[#1e3a2f]/40"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#e5e7eb] bg-[#ffffff] px-4 py-2 text-sm font-semibold text-[#1e3a2f] shadow-sm transition hover:border-[#1e3a2f]/40"
           >
             <Printer className="h-4 w-4" />
             Print voucher
@@ -179,9 +179,9 @@ function CourseBuyContent() {
 
         <div
           ref={printRef}
-          className="mt-6 overflow-hidden rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-sm print:mt-0 print:rounded-none print:border-0 print:shadow-none"
+          className="mt-6 overflow-hidden rounded-2xl border border-[#e5e7eb] bg-[#ffffff] shadow-sm print:mt-0 print:rounded-none print:border-0 print:shadow-none"
         >
-          <div className="border-b border-[#e4ddd0] bg-[#efe9dd]/60 px-5 py-4 sm:px-6 print:bg-[#efe9dd]">
+          <div className="border-b border-[#e5e7eb] bg-[#ffffff]/60 px-5 py-4 sm:px-6 print:bg-[#ffffff]">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wide text-[#1e3a2f]">
@@ -224,12 +224,12 @@ function CourseBuyContent() {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-[#e4ddd0] bg-[#efe9dd] p-4">
+              <div className="rounded-xl border border-[#e5e7eb] bg-[#ffffff] p-4">
                 <p className="text-xs font-bold uppercase tracking-wide text-[#5C6B61]">Student</p>
                 <p className="mt-2 font-semibold text-[#1e3a2f]">{voucher.student.name}</p>
                 <p className="text-sm text-[#5C6B61]">{voucher.student.email}</p>
               </div>
-              <div className="rounded-xl border border-[#e4ddd0] bg-[#efe9dd] p-4">
+              <div className="rounded-xl border border-[#e5e7eb] bg-[#ffffff] p-4">
                 <p className="text-xs font-bold uppercase tracking-wide text-[#5C6B61]">Course</p>
                 <p className="mt-2 font-semibold text-[#1e3a2f]">{voucher.course.chapter_name}</p>
                 <p className="text-sm text-[#f0492e]">
@@ -284,7 +284,7 @@ function CourseBuyContent() {
             </p>
             <Link
               href="/my-courses"
-              className="flex w-full items-center justify-center rounded-xl bg-[#1e3a2f] px-4 py-3 text-sm font-bold text-[#efe9dd] transition hover:bg-[#1e3a2f]"
+              className="flex w-full items-center justify-center rounded-xl bg-[#1e3a2f] px-4 py-3 text-sm font-bold text-[#ffffff] transition hover:bg-[#1e3a2f]"
             >
               Open My courses
             </Link>
@@ -292,7 +292,7 @@ function CourseBuyContent() {
         ) : canUpload ? (
           <form
             onSubmit={onUploadSlip}
-            className="mt-6 space-y-4 rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-5 shadow-sm print:hidden sm:p-6"
+            className="mt-6 space-y-4 rounded-2xl border border-[#e5e7eb] bg-[#ffffff] p-5 shadow-sm print:hidden sm:p-6"
           >
             <div>
               <h2 className="text-lg font-extrabold text-[#1e3a2f]">Upload payment slip</h2>
@@ -344,7 +344,7 @@ function CourseBuyContent() {
             <button
               type="submit"
               disabled={uploading || !slipFile}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#f0492e] px-4 py-3 text-sm font-bold text-[#efe9dd] shadow-sm transition hover:bg-[#f0492e] disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#f0492e] px-4 py-3 text-sm font-bold text-[#ffffff] shadow-sm transition hover:bg-[#f0492e] disabled:opacity-60"
             >
               <Upload className="h-4 w-4" />
               {uploading ? "Uploading…" : "Submit payment slip"}
@@ -374,7 +374,7 @@ export default function CourseBuyPage() {
   return (
     <Suspense
       fallback={
-        <main className="flex-1 bg-[#efe9dd] py-12">
+        <main className="flex-1 bg-[#ffffff] py-12">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <p className="text-sm text-[#5C6B61]">Loading payment…</p>
           </div>

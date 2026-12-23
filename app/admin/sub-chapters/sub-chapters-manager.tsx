@@ -189,7 +189,7 @@ export function SubChaptersManager() {
           <button
             type="button"
             onClick={openCreate}
-            className="cursor-pointer rounded-lg bg-[#f0492e] px-4 py-2 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#f0492e]"
+            className="cursor-pointer rounded-lg bg-[#f0492e] px-4 py-2 text-sm font-bold text-[#ffffff] shadow-sm transition-colors hover:bg-[#f0492e]"
           >
             Add sub chapter
           </button>
@@ -199,7 +199,7 @@ export function SubChaptersManager() {
       {formOpen ? (
         <form
           onSubmit={onSubmit}
-          className="space-y-4 rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-5 shadow-sm"
+          className="space-y-4 rounded-2xl border border-[#e5e7eb] bg-[#ffffff] p-5 shadow-sm"
         >
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-extrabold text-slate-900">
@@ -306,7 +306,7 @@ export function SubChaptersManager() {
           <button
             type="submit"
             disabled={submitting || chapters.length === 0 || (editingId === null ? !canCreate : !canUpdate)}
-            className="cursor-pointer rounded-lg bg-[#1e3a2f] px-4 py-2.5 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#0d8539] disabled:opacity-60"
+            className="cursor-pointer rounded-lg bg-[#1e3a2f] px-4 py-2.5 text-sm font-bold text-[#ffffff] shadow-sm transition-colors hover:bg-[#0d8539] disabled:opacity-60"
           >
             {submitting ? "Saving..." : editingId === null ? "Create sub chapter" : "Save changes"}
           </button>
@@ -316,11 +316,11 @@ export function SubChaptersManager() {
       {rows === null ? (
         <p className="text-sm text-[#5C6B61]">Loading sub chapters...</p>
       ) : rows.length === 0 && !error ? (
-        <div className="rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-6 py-12 text-center text-sm text-[#5C6B61]">
+        <div className="rounded-2xl border border-dashed border-[#e5e7eb] bg-[#ffffff] px-6 py-12 text-center text-sm text-[#5C6B61]">
           No sub chapters yet.
         </div>
       ) : rows.length > 0 && canView ? (
-        <div className="overflow-x-auto rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-[#e5e7eb] bg-[#ffffff] shadow-sm">
           <table className="admin-table w-full text-left text-sm">
             <thead>
               <tr>

@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #efe9dd;
+  --background: #ffffff;
   --foreground: #1e3a2f;
   --color-ink: #1e3a2f;
   --color-ink-muted: #5c6b61;
-  --color-brand-cream: #efe9dd;
+  --color-brand-cream: #ffffff;
   --color-brand-green: #1e3a2f;
   --color-brand-orange: #f0492e;
 
@@ -232,7 +232,7 @@ h3,
 }
 
 .admin-mesh-bg {
-  background-color: #efe9dd;
+  background-color: #ffffff;
   background-image:
     radial-gradient(ellipse 90% 70% at 8% 0%, #cfead9 0%, transparent 58%),
     radial-gradient(ellipse 80% 60% at 95% 8%, #e4f5eb 0%, transparent 52%),
@@ -242,7 +242,7 @@ h3,
 
 .admin-table thead {
   background-color: #eef5f1;
-  border-bottom: 1px solid #e4ddd0;
+  border-bottom: 1px solid #e5e7eb;
   color: #5c6b61;
   font-size: 0.75rem;
   font-weight: 700;
@@ -251,17 +251,17 @@ h3,
 }
 
 .admin-table tbody tr.admin-data-row {
-  background-color: #efe9dd;
+  background-color: #ffffff;
   border-bottom: 1px solid #e8eee9;
   transition: background-color 150ms ease;
 }
 
 .admin-table tbody tr.admin-data-row:nth-child(even of .admin-data-row) {
-  background-color: #efe9dd;
+  background-color: #ffffff;
 }
 
 .admin-table tbody tr.admin-data-row:hover {
-  background-color: #efe9dd;
+  background-color: #ffffff;
 }
 
 .admin-table tbody tr.admin-data-row:last-child {
@@ -485,7 +485,7 @@ h3,
   right: 18%;
   height: 12rem;
   width: 12rem;
-  background: radial-gradient(circle, rgba(239, 233, 221, 0.45) 0%, rgba(240, 73, 46, 0.22) 45%, transparent 72%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, rgba(240, 73, 46, 0.22) 45%, transparent 72%);
   animation: hero-orb-e 30s ease-in-out infinite;
 }
 

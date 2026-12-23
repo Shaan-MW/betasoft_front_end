@@ -40,7 +40,7 @@ export function FeaturedCourses({ courses }: { courses: PublicCourse[] }) {
   }, [activeTab, courses]);
 
   return (
-    <section id="chapters" className="bg-[#efe9dd] py-14 sm:py-16">
+    <section id="chapters" className="bg-[#ffffff] py-14 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -72,7 +72,7 @@ export function FeaturedCourses({ courses }: { courses: PublicCourse[] }) {
         </div>
 
         {filtered.length === 0 ? (
-          <div className="mt-8 rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-6 py-12 text-center text-sm text-[#5C6B61]">
+          <div className="mt-8 rounded-2xl border border-dashed border-[#e5e7eb] bg-[#ffffff] px-6 py-12 text-center text-sm text-[#5C6B61]">
             {activeTab === "free"
               ? "No free courses yet. Check back soon."
               : "No published courses yet. Check back soon."}
@@ -83,9 +83,9 @@ export function FeaturedCourses({ courses }: { courses: PublicCourse[] }) {
               <Link
                 key={course.id}
                 href={`/courses/${course.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-[0_10px_30px_rgba(20,35,25,0.05)] transition hover:-translate-y-0.5 hover:border-[#1e3a2f]/35 hover:shadow-[0_14px_34px_rgba(30,58,47,0.12)]"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[#e5e7eb] bg-[#ffffff] shadow-[0_10px_30px_rgba(20,35,25,0.05)] transition hover:-translate-y-0.5 hover:border-[#1e3a2f]/35 hover:shadow-[0_14px_34px_rgba(30,58,47,0.12)]"
               >
-                <div className="relative aspect-[16/10] bg-[#efe9dd]">
+                <div className="relative aspect-[16/10] bg-[#ffffff]">
                   {course.thumbnail_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -107,7 +107,7 @@ export function FeaturedCourses({ courses }: { courses: PublicCourse[] }) {
                   <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[#5C6B61]">
                     {course.description || "Open this course to view its lessons and details."}
                   </p>
-                  <div className="mt-5 flex items-center justify-between border-t border-[#e4ddd0] pt-4">
+                  <div className="mt-5 flex items-center justify-between border-t border-[#e5e7eb] pt-4">
                     <span className="text-xs font-semibold text-[#5C6B61]">
                       {course.sub_chapters_count}{" "}
                       {course.sub_chapters_count === 1 ? "lesson" : "lessons"} ·{" "}

@@ -60,7 +60,7 @@ export function HomeHero() {
             <h1
               className="mt-5 max-w-4xl font-heading font-extrabold tracking-tight"
               style={{
-                color: "#efe9dd",
+                color: "#ffffff",
                 fontSize: "clamp(2.75rem, 6.5vw, 5.5rem)",
                 lineHeight: 1.02,
                 letterSpacing: "-0.03em",

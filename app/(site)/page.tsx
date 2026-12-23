@@ -11,7 +11,7 @@ async function HomeCourses() {
 
 function HomeCoursesFallback() {
   return (
-    <section className="bg-[#efe9dd] py-14 sm:py-16">
+    <section className="bg-[#ffffff] py-14 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#1e3a2f] sm:text-3xl">
           Featured courses
@@ -24,7 +24,7 @@ function HomeCoursesFallback() {
 
 export default function Home() {
   return (
-    <main className="flex-1 bg-[#efe9dd]">
+    <main className="flex-1 bg-[#ffffff]">
       <HomeHero />
       <Suspense fallback={<HomeCoursesFallback />}>
         <HomeCourses />

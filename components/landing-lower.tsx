@@ -114,7 +114,7 @@ function SectionHeading({ children }: { children: ReactNode }) {
 function Box({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div
-      className={`rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-5 shadow-[0_8px_24px_rgba(20,35,25,0.04)] ${className}`}
+      className={`rounded-2xl border border-[#e5e7eb] bg-[#ffffff] p-5 shadow-[0_8px_24px_rgba(20,35,25,0.04)] ${className}`}
     >
       {children}
     </div>
@@ -124,9 +124,9 @@ function Box({ children, className = "" }: { children: ReactNode; className?: st
 export function LandingLower() {
   return (
     <>
-      <section className="bg-[#efe9dd] py-14 sm:py-16">
+      <section className="bg-[#ffffff] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading>Why BetasoftLK</SectionHeading>
+          <SectionHeading>Why Betasoft.lk</SectionHeading>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {whyItems.map((item) => {
               const Icon = item.icon;
@@ -144,13 +144,13 @@ export function LandingLower() {
         </div>
       </section>
 
-      <section className="bg-[#efe9dd] py-14 sm:py-16">
+      <section className="bg-[#ffffff] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading>How it works</SectionHeading>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, index) => (
               <Box key={step.title}>
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1e3a2f] text-sm font-bold text-[#efe9dd]">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1e3a2f] text-sm font-bold text-[#ffffff]">
                   {index + 1}
                 </span>
                 <h3 className="mt-3 text-base font-bold text-[#1e3a2f]">{step.title}</h3>
@@ -161,14 +161,14 @@ export function LandingLower() {
         </div>
       </section>
 
-      <section className="bg-[#efe9dd] py-14 sm:py-16">
+      <section className="bg-[#ffffff] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading>Top instructors</SectionHeading>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {instructors.map((person) => (
               <Box key={person.name} className="flex items-start gap-4">
                 <span
-                  className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-sm font-bold text-[#efe9dd] ${person.tone}`}
+                  className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-sm font-bold text-[#ffffff] ${person.tone}`}
                 >
                   {person.name
                     .split(" ")
@@ -186,7 +186,7 @@ export function LandingLower() {
         </div>
       </section>
 
-      <section className="bg-[#efe9dd] py-14 sm:py-16">
+      <section className="bg-[#ffffff] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading>Bundles and learning paths</SectionHeading>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -211,7 +211,7 @@ export function LandingLower() {
         </div>
       </section>
 
-      <section className="bg-[#efe9dd] py-14 sm:py-16">
+      <section className="bg-[#ffffff] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading>What students say</SectionHeading>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -225,18 +225,18 @@ export function LandingLower() {
         </div>
       </section>
 
-      <section className="bg-[#efe9dd] py-14 sm:py-16">
+      <section className="bg-[#ffffff] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-5 rounded-2xl bg-[#1e3a2f] px-6 py-8 text-[#efe9dd] shadow-[0_16px_40px_rgba(30,58,47,0.25)] sm:flex-row sm:items-center sm:px-8">
+          <div className="flex flex-col items-start justify-between gap-5 rounded-2xl bg-[#1e3a2f] px-6 py-8 text-[#ffffff] shadow-[0_16px_40px_rgba(30,58,47,0.25)] sm:flex-row sm:items-center sm:px-8">
             <div>
-              <h2 className="text-2xl font-extrabold tracking-tight">Teach and earn on BetasoftLK</h2>
-              <p className="mt-2 text-sm text-[#efe9dd]/80 sm:text-base">
+              <h2 className="text-2xl font-extrabold tracking-tight">Teach and earn on Betasoft.lk</h2>
+              <p className="mt-2 text-sm text-[#ffffff]/80 sm:text-base">
                 Upload your courses, set your price and get paid monthly.
               </p>
             </div>
             <Link
               href="/join"
-              className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#efe9dd] px-5 py-3 text-sm font-bold text-[#1e3a2f] shadow-sm transition hover:bg-[#efe9dd]"
+              className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#ffffff] px-5 py-3 text-sm font-bold text-[#1e3a2f] shadow-sm transition hover:bg-[#ffffff]"
             >
               Become an instructor
             </Link>
@@ -244,10 +244,10 @@ export function LandingLower() {
         </div>
       </section>
 
-      <section className="bg-[#efe9dd] py-14 sm:py-16">
+      <section className="bg-[#ffffff] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading>Frequently asked questions</SectionHeading>
-          <div className="mt-4 divide-y divide-[#e4ddd0] border-t border-[#e4ddd0]">
+          <div className="mt-4 divide-y divide-[#e5e7eb] border-t border-[#e5e7eb]">
             {faqs.map((faq) => (
               <details key={faq.q} className="group py-4">
                 <summary className="cursor-pointer list-none text-sm font-bold text-[#1e3a2f] marker:content-none [&::-webkit-details-marker]:hidden">
@@ -270,35 +270,67 @@ export function LandingLower() {
 
 export function SiteFooter() {
   return (
-    <footer className="bg-[#1e3a2f] py-12 text-sm text-[#efe9dd]/70">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:grid-cols-2 sm:px-6 md:grid-cols-5 lg:px-8">
-        <div>
-          <span className="inline-flex rounded-xl bg-[#efe9dd] px-3 py-2">
+    <footer className="bg-[#1e3a2f] py-12 text-sm text-[#ffffff]/70">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 sm:px-6 md:grid-cols-5 lg:px-8">
+        <div className="col-span-2 md:col-span-1">
+          <span className="inline-flex rounded-xl bg-[#ffffff] px-3 py-2">
             <BrandLogo className="h-8" />
           </span>
           <p className="mt-3">Learn every subject, in your language.</p>
         </div>
         <div>
-          <p className="mb-2 font-bold text-[#efe9dd]">Company</p>
+          <p className="mb-2 font-bold text-[#ffffff]">Company</p>
           <p>About</p>
           <p>Contact</p>
-          <p>Careers</p>
         </div>
         <div>
-          <p className="mb-2 font-bold text-[#efe9dd]">Legal</p>
-          <p>Terms</p>
-          <p>Privacy</p>
-          <p>Refund policy</p>
+          <p className="mb-2 font-bold text-[#ffffff]">Legal</p>
+          <p>
+            <Link href="/terms" className="transition hover:text-white">
+              Terms
+            </Link>
+          </p>
+          <p>
+            <Link href="/privacy" className="transition hover:text-white">
+              Privacy
+            </Link>
+          </p>
         </div>
         <div>
-          <p className="mb-2 font-bold text-[#efe9dd]">Follow</p>
-          <p>Facebook</p>
-          <p>YouTube</p>
-          <p>TikTok</p>
+          <p className="mb-2 font-bold text-[#ffffff]">Follow</p>
+          <p>
+            <a
+              href="https://www.facebook.com/share/1FdLQ97Q9c/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-white"
+            >
+              Facebook
+            </a>
+          </p>
+          <p>
+            <a
+              href="https://www.tiktok.com/@chan_sir_betasoft"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-white"
+            >
+              TikTok
+            </a>
+          </p>
         </div>
         <div>
-          <p className="mb-2 font-bold text-[#efe9dd]">Join us</p>
-          <p>WhatsApp community</p>
+          <p className="mb-2 font-bold text-[#ffffff]">Join us</p>
+          <p>
+            <a
+              href="https://whatsapp.com/channel/0029Va7eaET0bIdrk86bsd0e"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-white"
+            >
+              WhatsApp community
+            </a>
+          </p>
           <p>Newsletter</p>
         </div>
       </div>
@@ -312,7 +344,7 @@ export function WhatsAppFloat() {
       href="https://wa.me/"
       target="_blank"
       rel="noreferrer"
-      className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#25d366] px-4 py-3 text-sm font-bold text-[#efe9dd] shadow-[0_10px_30px_rgba(37,211,102,0.35)] transition hover:bg-[#1ebe57]"
+      className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#25d366] px-4 py-3 text-sm font-bold text-[#ffffff] shadow-[0_10px_30px_rgba(37,211,102,0.35)] transition hover:bg-[#1ebe57]"
     >
       <MessageCircle className="h-4 w-4" />
       Chat on WhatsApp

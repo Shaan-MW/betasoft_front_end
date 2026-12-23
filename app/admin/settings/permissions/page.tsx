@@ -128,7 +128,7 @@ export default function AdminPermissionsPage() {
       ) : (
         <form
           onSubmit={onSubmit}
-          className="space-y-4 rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-5 shadow-sm"
+          className="space-y-4 rounded-2xl border border-[#e5e7eb] bg-[#ffffff] p-5 shadow-sm"
         >
           <label className="block text-sm font-semibold text-slate-700">
             Role
@@ -195,7 +195,7 @@ export default function AdminPermissionsPage() {
             <button
               type="submit"
               disabled={submitting || !selectedRole}
-              className="cursor-pointer rounded-lg bg-[#1e3a2f] px-4 py-2.5 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#0d8539] disabled:opacity-60"
+              className="cursor-pointer rounded-lg bg-[#1e3a2f] px-4 py-2.5 text-sm font-bold text-[#ffffff] shadow-sm transition-colors hover:bg-[#0d8539] disabled:opacity-60"
             >
               {submitting ? "Saving..." : "Save permissions"}
             </button>

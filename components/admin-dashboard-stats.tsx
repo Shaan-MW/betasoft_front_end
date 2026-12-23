@@ -71,8 +71,8 @@ function CardShell({
     <div
       className={`group relative overflow-hidden rounded-2xl p-4 transition duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transition-none sm:p-5 ${
         dark
-          ? "bg-[#1e3a2f] text-[#efe9dd] shadow-[0_12px_28px_rgba(6,32,21,0.35)] hover:shadow-[0_16px_34px_rgba(6,32,21,0.45)]"
-          : "border border-[#e4ddd0]/90 bg-[#efe9dd]/95 text-slate-900 shadow-[0_10px_28px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_34px_rgba(30,58,47,0.1)]"
+          ? "bg-[#1e3a2f] text-[#ffffff] shadow-[0_12px_28px_rgba(6,32,21,0.35)] hover:shadow-[0_16px_34px_rgba(6,32,21,0.45)]"
+          : "border border-[#e5e7eb]/90 bg-[#ffffff]/95 text-slate-900 shadow-[0_10px_28px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_34px_rgba(30,58,47,0.1)]"
       }`}
     >
       <Link
@@ -86,7 +86,7 @@ function CardShell({
       <div className="relative z-10">{children}</div>
       <span
         className={`pointer-events-none absolute right-4 bottom-3 z-10 inline-flex items-center gap-1 text-xs font-semibold opacity-0 transition duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100 motion-reduce:transition-none sm:right-5 ${
-          dark ? "text-[#efe9dd]" : "text-[#1e3a2f]"
+          dark ? "text-[#ffffff]" : "text-[#1e3a2f]"
         }`}
       >
         View
@@ -107,7 +107,7 @@ function IconBadge({
 }) {
   const tones = {
     green: dark
-      ? "border-[#efe9dd]/15 bg-[#efe9dd]/5 text-[#efe9dd]"
+      ? "border-[#ffffff]/15 bg-[#ffffff]/5 text-[#ffffff]"
       : "border-[#1e3a2f]/15 bg-[#1e3a2f]/10 text-[#1e3a2f]",
     orange: "border-[#f0492e]/20 bg-[#f0492e]/10 text-[#f0492e]",
     amber: "border-amber-200 bg-amber-50 text-amber-700",
@@ -133,7 +133,7 @@ function StatusPill({
 }) {
   const tones = {
     green: dark
-      ? "border-[#1e3a2f]/30 bg-[#1e3a2f]/20 text-[#efe9dd]"
+      ? "border-[#1e3a2f]/30 bg-[#1e3a2f]/20 text-[#ffffff]"
       : "border-emerald-200/80 bg-emerald-50 text-emerald-700",
     amber: "border-amber-200 bg-amber-50 text-amber-700",
     orange: "border-[#f0492e]/25 bg-[#f0492e]/10 text-[#f0492e]",
@@ -204,7 +204,7 @@ export function AdminDashboardStats() {
               {completedPurchases} purchases
             </StatusPill>
           </div>
-          <p className="mt-3 text-[11px] font-semibold tracking-wider text-[#efe9dd]/50 uppercase">
+          <p className="mt-3 text-[11px] font-semibold tracking-wider text-[#ffffff]/50 uppercase">
             Students Enrolled
           </p>
           <p className="mt-1 pb-4 text-3xl font-extrabold tracking-tight">
@@ -257,7 +257,7 @@ export function AdminDashboardStats() {
                   onClick={() => setHoursRange(key)}
                   className={`rounded-md px-2 py-0.5 transition ${
                     hoursRange === key
-                      ? "bg-[#efe9dd] text-slate-800 shadow-sm"
+                      ? "bg-[#ffffff] text-slate-800 shadow-sm"
                       : "text-slate-500 hover:text-slate-700"
                   }`}
                 >

@@ -80,7 +80,7 @@ export default function AdminStudentsPage() {
     <div className="w-full px-4 py-4">
       {error ? <p className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p> : null}
 
-      <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-[#e5e7eb] bg-[#ffffff] p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <label className="relative block min-w-0 flex-1">
           <span className="sr-only">Search students</span>
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -89,13 +89,13 @@ export default function AdminStudentsPage() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search by name, email, or phone..."
-            className="w-full rounded-xl border border-[#e4ddd0] bg-[#efe9dd] py-2.5 pr-3 pl-10 text-sm text-slate-800 outline-none transition focus:border-[#1e3a2f] focus:ring-2 focus:ring-[#1e3a2f]/20"
+            className="w-full rounded-xl border border-[#e5e7eb] bg-[#ffffff] py-2.5 pr-3 pl-10 text-sm text-slate-800 outline-none transition focus:border-[#1e3a2f] focus:ring-2 focus:ring-[#1e3a2f]/20"
           />
         </label>
 
         <div className="flex flex-wrap items-center gap-2">
           <div
-            className="inline-flex rounded-xl border border-[#e4ddd0] bg-[#efe9dd] p-1"
+            className="inline-flex rounded-xl border border-[#e5e7eb] bg-[#ffffff] p-1"
             role="group"
             aria-label="Status filter"
           >
@@ -114,8 +114,8 @@ export default function AdminStudentsPage() {
                   onClick={() => setStatusFilter(item.id)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                     active
-                      ? "bg-[#1e3a2f] text-[#efe9dd]"
-                      : "text-slate-600 hover:bg-[#e4ddd0] hover:text-[#1e3a2f]"
+                      ? "bg-[#1e3a2f] text-[#ffffff]"
+                      : "text-slate-600 hover:bg-[#e5e7eb] hover:text-[#1e3a2f]"
                   }`}
                 >
                   {item.label}
@@ -125,7 +125,7 @@ export default function AdminStudentsPage() {
           </div>
 
           <div
-            className="inline-flex rounded-xl border border-[#e4ddd0] bg-[#efe9dd] p-1"
+            className="inline-flex rounded-xl border border-[#e5e7eb] bg-[#ffffff] p-1"
             role="group"
             aria-label="View mode"
           >
@@ -135,8 +135,8 @@ export default function AdminStudentsPage() {
               onClick={() => setViewMode("list")}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 viewMode === "list"
-                  ? "bg-[#f0492e] text-[#efe9dd]"
-                  : "text-slate-600 hover:bg-[#e4ddd0] hover:text-[#1e3a2f]"
+                  ? "bg-[#f0492e] text-[#ffffff]"
+                  : "text-slate-600 hover:bg-[#e5e7eb] hover:text-[#1e3a2f]"
               }`}
             >
               <List className="h-3.5 w-3.5" />
@@ -148,8 +148,8 @@ export default function AdminStudentsPage() {
               onClick={() => setViewMode("cards")}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 viewMode === "cards"
-                  ? "bg-[#f0492e] text-[#efe9dd]"
-                  : "text-slate-600 hover:bg-[#e4ddd0] hover:text-[#1e3a2f]"
+                  ? "bg-[#f0492e] text-[#ffffff]"
+                  : "text-slate-600 hover:bg-[#e5e7eb] hover:text-[#1e3a2f]"
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
@@ -162,15 +162,15 @@ export default function AdminStudentsPage() {
       {students === null ? (
         <p className="text-sm text-[#5C6B61]">Loading students...</p>
       ) : students.length === 0 && !error ? (
-        <div className="rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-6 py-12 text-center text-sm text-[#5C6B61]">
+        <div className="rounded-2xl border border-dashed border-[#e5e7eb] bg-[#ffffff] px-6 py-12 text-center text-sm text-[#5C6B61]">
           No students yet.
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-6 py-12 text-center text-sm text-[#5C6B61]">
+        <div className="rounded-2xl border border-dashed border-[#e5e7eb] bg-[#ffffff] px-6 py-12 text-center text-sm text-[#5C6B61]">
           No students match your search or filters.
         </div>
       ) : viewMode === "list" ? (
-        <div className="overflow-x-auto rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-[#e5e7eb] bg-[#ffffff] shadow-sm">
           <table className="admin-table w-full text-left text-sm">
             <thead>
               <tr>
@@ -201,10 +201,10 @@ export default function AdminStudentsPage() {
           {filtered.map((student) => (
             <article
               key={student.id}
-              className="rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-4 shadow-sm transition hover:border-[#1e3a2f]/30"
+              className="rounded-2xl border border-[#e5e7eb] bg-[#ffffff] p-4 shadow-sm transition hover:border-[#1e3a2f]/30"
             >
               <div className="flex items-start gap-3">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1e3a2f] text-sm font-bold text-[#efe9dd]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1e3a2f] text-sm font-bold text-[#ffffff]">
                   {initials(student.name)}
                 </span>
                 <div className="min-w-0 flex-1">

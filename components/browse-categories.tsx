@@ -110,7 +110,7 @@ const categories: {
 
 export function BrowseCategories() {
   return (
-    <section className="bg-[#efe9dd] py-10 sm:py-12">
+    <section className="bg-[#ffffff] py-10 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 className="text-left text-2xl font-extrabold tracking-tight text-[#1e293b] sm:text-[1.65rem]">
           Browse by category

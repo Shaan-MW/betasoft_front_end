@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { ArrowRight, BookMarked } from "lucide-react";
 import {
   listPublishedCourses,
+  mediumLabel,
   type CourseSort,
   type PublicCourse,
 } from "@/lib/courses";
@@ -24,9 +25,9 @@ function CourseTile({ course }: { course: PublicCourse }) {
   return (
     <Link
       href={`/courses/${course.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-[0_10px_30px_rgba(20,35,25,0.05)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(20,35,25,0.1)]"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e5e7eb] bg-[#ffffff] shadow-[0_10px_30px_rgba(20,35,25,0.05)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(20,35,25,0.1)]"
     >
-      <div className="relative aspect-[16/10] bg-[#efe9dd]">
+      <div className="relative aspect-[16/10] bg-[#ffffff]">
         {course.thumbnail_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -39,13 +40,13 @@ function CourseTile({ course }: { course: PublicCourse }) {
             <BookMarked className="h-10 w-10" />
           </div>
         )}
-        <span className="absolute bottom-3 right-3 rounded-md bg-[#f0492e] px-2.5 py-1 text-xs font-bold text-[#efe9dd]">
+        <span className="absolute bottom-3 right-3 rounded-md bg-[#f0492e] px-2.5 py-1 text-xs font-bold text-[#ffffff]">
           LKR {money(course.price)}
         </span>
       </div>
       <div className="flex flex-1 flex-col space-y-1.5 p-4">
         <p className="text-xs font-bold uppercase tracking-wide text-[#1e3a2f]">
-          {course.grade_name ?? "Course"}
+          {[course.grade_name ?? "Course", mediumLabel(course.medium)].filter(Boolean).join(" · ")}
         </p>
         <h3 className="text-base font-bold leading-snug text-[#1e3a2f]">{course.chapter_name}</h3>
         <p className="mt-auto pt-2 text-sm text-[#5C6B61]">
@@ -60,9 +61,9 @@ function SeeAllTile() {
   return (
     <Link
       href="/courses"
-      className="group flex h-full min-h-[220px] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-[#1e3a2f]/40 bg-gradient-to-br from-[#efe9dd] to-[#efe9dd] px-6 text-center transition hover:-translate-y-0.5 hover:border-[#1e3a2f] hover:shadow-[0_16px_36px_rgba(30,58,47,0.12)]"
+      className="group flex h-full min-h-[220px] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-[#1e3a2f]/40 bg-gradient-to-br from-[#ffffff] to-[#ffffff] px-6 text-center transition hover:-translate-y-0.5 hover:border-[#1e3a2f] hover:shadow-[0_16px_36px_rgba(30,58,47,0.12)]"
     >
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1e3a2f] text-[#efe9dd] transition group-hover:scale-105">
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1e3a2f] text-[#ffffff] transition group-hover:scale-105">
         <ArrowRight className="h-5 w-5" />
       </span>
       <span className="text-lg font-extrabold text-[#1e3a2f]">See all courses</span>
@@ -142,11 +143,8 @@ export function HomeCoursesSection({
     };
   }, [sort, initialSort]);
 
-  const firstRow = courses.slice(0, 4);
-  const secondRow = courses.slice(4, 7);
-
   return (
-    <section className="bg-[#efe9dd] py-14 sm:py-16">
+    <section className="bg-[#ffffff] py-14 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#1e3a2f] sm:text-3xl">
@@ -197,24 +195,17 @@ export function HomeCoursesSection({
         >
           {courses.length === 0 ? (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-6 py-12 text-center text-sm text-[#5C6B61] sm:col-span-2 lg:col-span-3">
+              <div className="rounded-2xl border border-dashed border-[#e5e7eb] bg-[#ffffff] px-6 py-12 text-center text-sm text-[#5C6B61] sm:col-span-2 lg:col-span-3">
                 No published courses yet.
               </div>
               <SeeAllTile />
             </div>
           ) : (
-            <div className="space-y-5">
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                {firstRow.map((course) => (
-                  <CourseTile key={course.id} course={course} />
-                ))}
-              </div>
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                {secondRow.map((course) => (
-                  <CourseTile key={course.id} course={course} />
-                ))}
-                <SeeAllTile />
-              </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {courses.map((course) => (
+                <CourseTile key={course.id} course={course} />
+              ))}
+              <SeeAllTile />
             </div>
           )}
         </div>

@@ -11,8 +11,8 @@ export function BrandLogo({ className = "h-10", priority = false }: BrandLogoPro
     <Image
       src="/betasoft-logo.png"
       alt="Betasoft"
-      width={1006}
-      height={280}
+      width={1728}
+      height={389}
       priority={priority}
       className={`w-auto object-contain ${className}`}
     />

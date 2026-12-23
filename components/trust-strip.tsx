@@ -23,7 +23,7 @@ const items = [
 
 export function TrustStrip() {
   return (
-    <section className="bg-[#efe9dd]">
+    <section className="bg-[#ffffff]">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8">
         <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
           {items.map((item) => (
@@ -42,7 +42,7 @@ export function TrustStrip() {
           ))}
         </div>
       </div>
-      <hr className="w-full border-0 border-t border-[#e4ddd0]" />
+      <hr className="w-full border-0 border-t border-[#e5e7eb]" />
     </section>
   );
 }

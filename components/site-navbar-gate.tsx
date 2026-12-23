@@ -10,7 +10,7 @@ function hideNavbar(pathname: string) {
 export function SiteNavbarFallback() {
   return (
     <div
-      className="h-16 border-b-0 bg-gradient-to-b from-[#efe9dd]/80 via-[#efe9dd]/35 to-transparent"
+      className="h-16 border-b-0 bg-gradient-to-b from-[#ffffff]/80 via-[#ffffff]/35 to-transparent"
       aria-hidden="true"
     />
   );

@@ -19,6 +19,7 @@ import {
   type LearnVideo,
 } from "@/lib/learn";
 import { YouTubePlayer } from "@/components/youtube-player";
+import { VideoDiscussion } from "@/components/video-discussion";
 
 function formatDuration(seconds: number | null) {
   if (!seconds || seconds <= 0) return null;
@@ -283,7 +284,7 @@ function CourseLearnContent() {
 
   if (loading) {
     return (
-      <main className="flex-1 bg-[#efe9dd] py-12">
+      <main className="flex-1 bg-[#ffffff] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-sm text-[#5C6B61]">Loading your course…</p>
         </div>
@@ -293,7 +294,7 @@ function CourseLearnContent() {
 
   if (!course) {
     return (
-      <main className="flex-1 bg-[#efe9dd] py-12">
+      <main className="flex-1 bg-[#ffffff] py-12">
         <div className="mx-auto max-w-3xl space-y-4 px-4 sm:px-6">
           <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
             {error || "Course unavailable."}
@@ -319,7 +320,7 @@ function CourseLearnContent() {
   }
 
   return (
-    <main className="flex-1 bg-[#efe9dd] py-8 sm:py-12">
+    <main className="flex-1 bg-[#ffffff] py-8 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/my-courses"
@@ -341,12 +342,12 @@ function CourseLearnContent() {
               Watch each lesson video and track your progress to completion.
             </p>
           </div>
-          <div className="min-w-[200px] rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] px-4 py-3 shadow-sm">
+          <div className="min-w-[200px] rounded-2xl border border-[#e5e7eb] bg-[#ffffff] px-4 py-3 shadow-sm">
             <div className="flex items-center justify-between text-xs font-semibold text-[#5C6B61]">
               <span>Progress</span>
               <span className="text-[#1e3a2f]">{course.progress.percent}%</span>
             </div>
-            <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#efe9dd]">
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#ffffff]">
               <div
                 className="h-full rounded-full bg-[#1e3a2f] transition-all"
                 style={{ width: `${course.progress.percent}%` }}
@@ -367,7 +368,7 @@ function CourseLearnContent() {
         ) : null}
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-          <section className="overflow-hidden rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-sm">
+          <section className="overflow-hidden rounded-2xl border border-[#e5e7eb] bg-[#ffffff] shadow-sm">
             <div className="aspect-video bg-black">
               {activeVideo ? (
                 youtubeId ? (
@@ -402,7 +403,7 @@ function CourseLearnContent() {
                   />
                 )
               ) : (
-                <div className="flex h-full items-center justify-center text-sm text-[#efe9dd]/80">
+                <div className="flex h-full items-center justify-center text-sm text-[#ffffff]/80">
                   No videos in this course yet.
                 </div>
               )}
@@ -433,7 +434,7 @@ function CourseLearnContent() {
                     <button
                       type="button"
                       onClick={onMarkComplete}
-                      className="rounded-xl bg-[#f0492e] px-4 py-2 text-sm font-bold text-[#efe9dd] transition hover:bg-[#f0492e]"
+                      className="rounded-xl bg-[#f0492e] px-4 py-2 text-sm font-bold text-[#ffffff] transition hover:bg-[#f0492e]"
                     >
                       Mark complete
                     </button>
@@ -442,9 +443,13 @@ function CourseLearnContent() {
 
               </div>
             ) : null}
+
+            {activeVideo ? (
+              <VideoDiscussion key={activeVideo.id} slug={course.slug} videoId={activeVideo.id} />
+            ) : null}
           </section>
 
-          <aside className="rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-4 shadow-sm sm:p-5">
+          <aside className="rounded-2xl border border-[#e5e7eb] bg-[#ffffff] p-4 shadow-sm sm:p-5">
             <h3 className="text-sm font-extrabold uppercase tracking-wide text-[#1e3a2f]">
               Course outline
             </h3>
@@ -468,7 +473,7 @@ function CourseLearnContent() {
                       </div>
                     </div>
 
-                    <div className="mt-2 space-y-1 border-l border-[#e4ddd0] ml-3 pl-3">
+                    <div className="mt-2 space-y-1 border-l border-[#e5e7eb] ml-3 pl-3">
                       {lesson.videos.length === 0 ? (
                         <p className="py-1 text-xs text-[#5C6B61]">No videos yet</p>
                       ) : (
@@ -482,7 +487,7 @@ function CourseLearnContent() {
                               className={`flex w-full items-start gap-2 rounded-xl px-2.5 py-2 text-left transition ${
                                 selected
                                   ? "bg-[#1e3a2f]/10 text-[#1e3a2f]"
-                                  : "hover:bg-[#efe9dd] text-[#1e3a2f]"
+                                  : "hover:bg-[#ffffff] text-[#1e3a2f]"
                               }`}
                             >
                               {video.progress.is_completed ? (
@@ -515,7 +520,7 @@ function CourseLearnContent() {
         </div>
 
         {!course.lessons.some((lesson) => lesson.videos.length > 0) ? (
-          <div className="mt-6 flex items-center gap-2 rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-4 py-6 text-sm text-[#5C6B61]">
+          <div className="mt-6 flex items-center gap-2 rounded-2xl border border-dashed border-[#e5e7eb] bg-[#ffffff] px-4 py-6 text-sm text-[#5C6B61]">
             <BookOpen className="h-4 w-4 text-[#1e3a2f]" />
             Videos will appear here once the admin adds lesson videos to sub chapters.
           </div>
@@ -529,7 +534,7 @@ export default function CourseLearnPage() {
   return (
     <Suspense
       fallback={
-        <main className="flex-1 bg-[#efe9dd] py-12">
+        <main className="flex-1 bg-[#ffffff] py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <p className="text-sm text-[#5C6B61]">Loading your course…</p>
           </div>

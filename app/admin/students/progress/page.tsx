@@ -35,11 +35,11 @@ export default function AdminStudentProgressPage() {
       {rows === null ? (
         <p className="text-sm text-[#5C6B61]">Loading student progress...</p>
       ) : rows.length === 0 && !error ? (
-        <div className="rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-6 py-12 text-center text-sm text-[#5C6B61]">
+        <div className="rounded-2xl border border-dashed border-[#e5e7eb] bg-[#ffffff] px-6 py-12 text-center text-sm text-[#5C6B61]">
           No students yet.
         </div>
       ) : rows.length > 0 ? (
-        <div className="overflow-x-auto rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-[#e5e7eb] bg-[#ffffff] shadow-sm">
           <table className="admin-table w-full min-w-[980px] text-left text-sm">
             <thead>
               <tr>
@@ -73,7 +73,7 @@ export default function AdminStudentProgressPage() {
                           <div className="mb-1 flex items-center justify-between text-xs font-semibold text-[#5C6B61]">
                             <span>{row.percent}%</span>
                           </div>
-                          <div className="h-2 overflow-hidden rounded-full bg-[#efe9dd]">
+                          <div className="h-2 overflow-hidden rounded-full bg-[#ffffff]">
                             <div
                               className="h-full rounded-full bg-[#1e3a2f]"
                               style={{ width: `${row.percent}%` }}
@@ -91,14 +91,14 @@ export default function AdminStudentProgressPage() {
                         <button
                           type="button"
                           onClick={() => setExpandedId(open ? null : row.id)}
-                          className="rounded-lg border border-[#e4ddd0] px-3 py-1.5 text-xs font-bold text-[#1e3a2f] transition hover:border-[#1e3a2f]/40"
+                          className="rounded-lg border border-[#e5e7eb] px-3 py-1.5 text-xs font-bold text-[#1e3a2f] transition hover:border-[#1e3a2f]/40"
                         >
                           {open ? "Hide" : "View"}
                         </button>
                       </td>
                     </tr>
                     {open ? (
-                      <tr className="border-b border-slate-100 bg-[#efe9dd]/70">
+                      <tr className="border-b border-slate-100 bg-[#ffffff]/70">
                         <td colSpan={7} className="px-4 py-4">
                           {row.courses.length === 0 ? (
                             <p className="text-sm text-[#5C6B61]">No enrolled courses yet.</p>
@@ -107,7 +107,7 @@ export default function AdminStudentProgressPage() {
                               {row.courses.map((course) => (
                                 <div
                                   key={`${row.id}-${course.chapter_id}`}
-                                  className="rounded-xl border border-[#e4ddd0] bg-[#efe9dd] p-3"
+                                  className="rounded-xl border border-[#e5e7eb] bg-[#ffffff] p-3"
                                 >
                                   <p className="font-semibold text-[#1e3a2f]">
                                     {course.chapter_name ?? "Course"}
@@ -116,7 +116,7 @@ export default function AdminStudentProgressPage() {
                                     {course.completed_videos}/{course.total_videos} videos ·{" "}
                                     {course.percent}%
                                   </p>
-                                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#efe9dd]">
+                                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#ffffff]">
                                     <div
                                       className="h-full rounded-full bg-[#f0492e]"
                                       style={{ width: `${course.percent}%` }}

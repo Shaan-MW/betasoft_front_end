@@ -15,16 +15,6 @@ const exploreLinks = [
   { label: "Networking", href: "#" },
 ];
 
-const languages = [
-  { code: "en", label: "EN", htmlLang: "en" },
-  { code: "si", label: "සිං", htmlLang: "si" },
-  { code: "ta", label: "த", htmlLang: "ta" },
-] as const;
-
-type LanguageCode = (typeof languages)[number]["code"];
-
-const LANGUAGE_STORAGE_KEY = "betasoftlk-language";
-
 function userInitials(name: string) {
   return name
     .split(/\s+/)
@@ -36,10 +26,9 @@ function userInitials(name: string) {
 
 function SearchField({ className = "" }: { className?: string }) {
   return (
-    <label className={`relative block ${className}`}>
-      <span className="sr-only">Search</span>
+    <form action="/courses" method="get" role="search" className={`relative block ${className}`}>
       <svg
-        className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+        className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
         viewBox="0 0 20 20"
         fill="currentColor"
         aria-hidden="true"
@@ -52,10 +41,12 @@ function SearchField({ className = "" }: { className?: string }) {
       </svg>
       <input
         type="search"
-        placeholder="Search courses, skills, instructors..."
-        className="w-full rounded-full border border-slate-200 bg-slate-100 py-2.5 pl-10 pr-4 text-sm text-slate-800 transition-all focus:border-[#1e3a2f] focus:bg-[#efe9dd] focus:outline-none focus:ring-2 focus:ring-[#1e3a2f]"
+        name="q"
+        aria-label="Search courses"
+        placeholder="Search courses by name or grade..."
+        className="w-full rounded-full border border-slate-200 bg-slate-100 py-2.5 pl-11 pr-4 text-sm text-slate-800 transition-all focus:border-[#1e3a2f] focus:bg-[#ffffff] focus:outline-none focus:ring-2 focus:ring-[#1e3a2f]"
       />
-    </label>
+    </form>
   );
 }
 
@@ -66,18 +57,10 @@ export function Navbar() {
   const [coursesOpen, setCoursesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [user, setUser] = useState<AuthUser | null>(null);
-  const [language, setLanguage] = useState<LanguageCode>("en");
   const [publishedCourses, setPublishedCourses] = useState<PublicCourse[]>([]);
   const [solidNav, setSolidNav] = useState(!isHome);
-  const [langPill, setLangPill] = useState({ left: 0, width: 0, ready: false });
   const exploreRef = useRef<HTMLDivElement>(null);
   const coursesRef = useRef<HTMLDivElement>(null);
-  const languageTrackRef = useRef<HTMLDivElement>(null);
-  const languageBtnRefs = useRef<Record<LanguageCode, HTMLButtonElement | null>>({
-    en: null,
-    si: null,
-    ta: null,
-  });
   const coursesCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -160,45 +143,6 @@ export function Navbar() {
     };
   }, [pathname]);
 
-  useEffect(() => {
-    const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    if (saved === "en" || saved === "si" || saved === "ta") {
-      setLanguage(saved);
-    }
-  }, []);
-
-  useEffect(() => {
-    const selected = languages.find((item) => item.code === language);
-    if (!selected) {
-      return;
-    }
-    document.documentElement.lang = selected.htmlLang;
-    document.documentElement.classList.remove("lang-en", "lang-si", "lang-ta");
-    document.documentElement.classList.add(`lang-${selected.code}`);
-    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
-  }, [language]);
-
-  useEffect(() => {
-    function measureLangPill() {
-      const track = languageTrackRef.current;
-      const button = languageBtnRefs.current[language];
-      if (!track || !button) {
-        return;
-      }
-      const trackRect = track.getBoundingClientRect();
-      const buttonRect = button.getBoundingClientRect();
-      setLangPill({
-        left: buttonRect.left - trackRect.left,
-        width: buttonRect.width,
-        ready: true,
-      });
-    }
-
-    measureLangPill();
-    window.addEventListener("resize", measureLangPill);
-    return () => window.removeEventListener("resize", measureLangPill);
-  }, [language]);
-
   async function signOut() {
     await logout();
     setUser(null);
@@ -208,7 +152,7 @@ export function Navbar() {
     <header
       className={`relative sticky top-0 z-50 transition-[background-color,box-shadow,border-color] duration-500 ease-out [&_button]:cursor-pointer ${
         solidNav
-          ? "border-b border-[#e4ddd0]/80 bg-[#efe9dd] shadow-[0_4px_20px_rgba(15,23,42,0.08)]"
+          ? "border-b border-[#e5e7eb]/80 bg-[#ffffff] shadow-[0_4px_20px_rgba(15,23,42,0.08)]"
           : "border-b-0 bg-transparent shadow-none"
       }`}
     >
@@ -216,16 +160,16 @@ export function Navbar() {
         className={`pointer-events-none absolute inset-x-0 top-0 z-0 transition-opacity duration-500 ease-out ${
           solidNav
             ? "bottom-0 opacity-0"
-            : "bottom-[-2rem] opacity-100 bg-gradient-to-b from-[#efe9dd]/80 via-[#efe9dd]/35 to-transparent backdrop-blur-[6px] [mask-image:linear-gradient(to_bottom,black_0%,black_45%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_45%,transparent_100%)]"
+            : "bottom-[-2rem] opacity-100 bg-gradient-to-b from-[#ffffff]/80 via-[#ffffff]/35 to-transparent backdrop-blur-[6px] [mask-image:linear-gradient(to_bottom,black_0%,black_45%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_45%,transparent_100%)]"
         }`}
         aria-hidden="true"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-4 lg:gap-8">
+        <div className="flex h-16 items-center justify-between gap-2 sm:gap-4 lg:gap-8">
           <div className="flex shrink-0 items-center gap-5 lg:gap-8">
             <a href="/" aria-label="Betasoft home" className="flex min-w-0 items-center">
-              <BrandLogo priority className="h-9 shrink-0 sm:h-11" />
+              <BrandLogo priority className="h-7 shrink-0 min-[400px]:h-9 sm:h-11" />
             </a>
 
             <div ref={exploreRef} className="relative hidden sm:block">
@@ -253,7 +197,7 @@ export function Navbar() {
               {exploreOpen ? (
                 <div
                   id="explore-menu"
-                  className="absolute left-0 top-full z-50 mt-2 w-56 rounded-xl border border-slate-200 bg-[#efe9dd] py-2 shadow-lg"
+                  className="absolute left-0 top-full z-50 mt-2 w-56 rounded-xl border border-slate-200 bg-[#ffffff] py-2 shadow-lg"
                 >
                   <Link
                     href="/courses"
@@ -304,81 +248,74 @@ export function Navbar() {
               {coursesOpen ? (
                 <div
                   id="courses-menu"
-                  className="absolute left-0 top-full z-50 mt-0 w-72 max-h-80 overflow-y-auto rounded-xl border border-slate-200 bg-[#efe9dd] py-2 shadow-lg"
+                  className="absolute left-0 top-full z-50 mt-0 w-[22rem] rounded-xl border border-slate-200 bg-[#ffffff] shadow-lg"
                   onMouseEnter={openCoursesMenu}
                   onMouseLeave={closeCoursesMenuSoon}
                 >
+                  <div className="max-h-96 overflow-y-auto p-2">
+                    {publishedCourses.length === 0 ? (
+                      <p className="px-3 py-2 text-sm text-slate-400">No published courses yet.</p>
+                    ) : (
+                      publishedCourses.map((course) => (
+                        <Link
+                          key={course.id}
+                          href={`/courses/${course.slug}`}
+                          className="group flex items-center gap-3 rounded-lg p-2 transition-colors hover:bg-slate-50"
+                          onClick={() => setCoursesOpen(false)}
+                        >
+                          <span className="relative h-12 w-20 shrink-0 overflow-hidden rounded-md bg-slate-100">
+                            {course.thumbnail_url ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img
+                                src={course.thumbnail_url}
+                                alt=""
+                                loading="lazy"
+                                className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                              />
+                            ) : (
+                              <span className="flex h-full w-full items-center justify-center bg-[#1e3a2f] text-sm font-bold text-white">
+                                {course.chapter_name.charAt(0).toUpperCase()}
+                              </span>
+                            )}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-sm font-semibold text-slate-800 group-hover:text-[#1e3a2f]">
+                              {course.chapter_name}
+                            </span>
+                            <span className="mt-0.5 block truncate text-xs text-slate-500">
+                              {[
+                                course.grade_name,
+                                `${course.sub_chapters_count} ${course.sub_chapters_count === 1 ? "lesson" : "lessons"}`,
+                              ]
+                                .filter(Boolean)
+                                .join(" · ")}
+                            </span>
+                          </span>
+                          <span className="shrink-0 text-xs font-bold text-[#f0492e]">
+                            {Number(course.price) > 0 ? `LKR ${Number(course.price).toFixed(0)}` : "Free"}
+                          </span>
+                        </Link>
+                      ))
+                    )}
+                  </div>
                   <Link
                     href="/courses"
-                    className="block px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#1e3a2f]"
+                    className="flex items-center justify-between border-t border-slate-100 px-4 py-3 text-sm font-semibold text-[#1e3a2f] hover:bg-slate-50"
                     onClick={() => setCoursesOpen(false)}
                   >
-                    All courses
+                    View all courses
+                    <span aria-hidden="true">→</span>
                   </Link>
-                  {publishedCourses.length === 0 ? (
-                    <p className="px-4 py-2 text-sm text-slate-400">No published chapters yet.</p>
-                  ) : (
-                    publishedCourses.map((course) => (
-                      <Link
-                        key={course.id}
-                        href={`/courses/${course.slug}`}
-                        className="block px-4 py-2 hover:bg-slate-50"
-                        onClick={() => setCoursesOpen(false)}
-                      >
-                        <span className="block text-sm font-medium text-slate-700 hover:text-[#1e3a2f]">
-                          {course.chapter_name}
-                        </span>
-                        {course.grade_name ? (
-                          <span className="mt-0.5 block text-xs text-slate-400">{course.grade_name}</span>
-                        ) : null}
-                      </Link>
-                    ))
-                  )}
                 </div>
               ) : null}
             </div>
           </div>
 
-          <div className="hidden min-w-0 flex-1 justify-center md:flex">
-            <SearchField className="w-full max-w-2xl" />
+          <div className="hidden min-w-0 flex-1 justify-center lg:flex">
+            <SearchField className="w-full max-w-xl" />
           </div>
 
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <div
-              ref={languageTrackRef}
-              className="relative mr-1.5 hidden items-center rounded-full border border-slate-200 bg-slate-50 p-1 text-xs font-semibold text-slate-500 sm:inline-flex"
-              role="group"
-              aria-label="Language"
-            >
-              <span
-                className="absolute top-1 bottom-1 rounded-full bg-[#1e3a2f] transition-[transform,width] duration-300 ease-out"
-                style={{
-                  width: langPill.width,
-                  transform: `translateX(${langPill.left}px)`,
-                  opacity: langPill.ready ? 1 : 0,
-                }}
-                aria-hidden="true"
-              />
-              {languages.map((item) => {
-                const active = language === item.code;
-                return (
-                  <button
-                    key={item.code}
-                    type="button"
-                    ref={(node) => {
-                      languageBtnRefs.current[item.code] = node;
-                    }}
-                    onClick={() => setLanguage(item.code)}
-                    aria-pressed={active}
-                    className={`relative z-10 rounded-full px-2.5 py-1 transition-colors duration-300 ${
-                      active ? "font-bold text-[#efe9dd]" : "text-slate-500 hover:text-[#1e3a2f]"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
-            </div>
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             {user ? (
               <>
                 {!user.roles.includes("admin") ? (
@@ -391,7 +328,7 @@ export function Navbar() {
                 ) : null}
                 <span className="inline-flex max-w-48 items-center gap-2 px-1 sm:px-2">
                   <span
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1e3a2f] text-[11px] font-bold text-[#efe9dd]"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1e3a2f] text-[11px] font-bold text-[#ffffff]"
                     aria-hidden="true"
                   >
                     {userInitials(user.name) || "U"}
@@ -412,21 +349,22 @@ export function Navbar() {
               <>
                 <Link
                   href="/login"
-                  className="cursor-pointer rounded-lg bg-[#f0492e] px-3.5 py-2 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#f0492e] sm:px-4"
+                  className="cursor-pointer whitespace-nowrap rounded-lg bg-[#f0492e] px-3 py-2 text-sm font-bold text-[#ffffff] shadow-sm transition-colors hover:bg-[#f0492e] sm:px-4"
                 >
                   Login
                 </Link>
                 <Link
                   href="/join"
-                  className="cursor-pointer whitespace-nowrap rounded-lg bg-[#1e3a2f] px-3.5 py-2 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#1e3a2f] sm:px-4"
+                  className="cursor-pointer whitespace-nowrap rounded-lg bg-[#1e3a2f] px-3 py-2 text-sm font-bold text-[#ffffff] shadow-sm transition-colors hover:bg-[#1e3a2f] sm:px-4"
                 >
-                  Join BetasoftLK
+                  <span className="sm:hidden">Join</span>
+                  <span className="hidden sm:inline">Join Betasoft.lk</span>
                 </Link>
               </>
             )}
             <button
               type="button"
-              className="ml-1 rounded-lg p-2 text-slate-700 hover:bg-slate-50 hover:text-[#1e3a2f] sm:hidden"
+              className="rounded-lg p-2 text-slate-700 hover:bg-slate-50 hover:text-[#1e3a2f] md:hidden"
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -443,13 +381,13 @@ export function Navbar() {
           </div>
         </div>
 
-        <div className="pb-3 md:hidden">
+        <div className="pb-3 lg:hidden">
           <SearchField />
         </div>
       </div>
 
       {mobileOpen ? (
-        <div id="mobile-menu" className="relative z-10 border-t border-slate-200 bg-[#efe9dd] sm:hidden">
+        <div id="mobile-menu" className="relative z-10 border-t border-slate-200 bg-[#ffffff] md:hidden">
           <nav className="mx-auto max-w-7xl space-y-1 px-4 py-3">
             <Link
               href="/courses"

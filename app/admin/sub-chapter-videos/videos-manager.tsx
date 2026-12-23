@@ -255,7 +255,7 @@ export function VideosManager() {
           <button
             type="button"
             onClick={openCreate}
-            className="cursor-pointer rounded-lg bg-[#f0492e] px-4 py-2 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#f0492e]"
+            className="cursor-pointer rounded-lg bg-[#f0492e] px-4 py-2 text-sm font-bold text-[#ffffff] shadow-sm transition-colors hover:bg-[#f0492e]"
           >
             Add video
           </button>
@@ -265,7 +265,7 @@ export function VideosManager() {
       {formOpen ? (
         <form
           onSubmit={onSubmit}
-          className="space-y-4 rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-5 shadow-sm"
+          className="space-y-4 rounded-2xl border border-[#e5e7eb] bg-[#ffffff] p-5 shadow-sm"
         >
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-extrabold text-slate-900">
@@ -410,7 +410,7 @@ export function VideosManager() {
               subChapters.length === 0 ||
               (editingId === null ? !canCreate : !canUpdate)
             }
-            className="cursor-pointer rounded-lg bg-[#1e3a2f] px-4 py-2.5 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#0d8539] disabled:opacity-60"
+            className="cursor-pointer rounded-lg bg-[#1e3a2f] px-4 py-2.5 text-sm font-bold text-[#ffffff] shadow-sm transition-colors hover:bg-[#0d8539] disabled:opacity-60"
           >
             {submitting ? "Saving..." : editingId === null ? "Create video" : "Save changes"}
           </button>
@@ -420,11 +420,11 @@ export function VideosManager() {
       {rows === null ? (
         <p className="text-sm text-[#5C6B61]">Loading videos...</p>
       ) : rows.length === 0 && !error ? (
-        <div className="rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-6 py-12 text-center text-sm text-[#5C6B61]">
+        <div className="rounded-2xl border border-dashed border-[#e5e7eb] bg-[#ffffff] px-6 py-12 text-center text-sm text-[#5C6B61]">
           No videos yet.
         </div>
       ) : rows.length > 0 && canView ? (
-        <div className="overflow-x-auto rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-[#e5e7eb] bg-[#ffffff] shadow-sm">
           <table className="admin-table w-full text-left text-sm">
             <thead>
               <tr>
@@ -460,7 +460,7 @@ export function VideosManager() {
                           <span className="flex h-full w-full items-center justify-center bg-slate-800" />
                         )}
                         <span className="absolute inset-0 flex items-center justify-center bg-black/35 opacity-0 transition group-hover:opacity-100">
-                          <Play className="h-4 w-4 fill-[#efe9dd] text-[#efe9dd]" />
+                          <Play className="h-4 w-4 fill-[#ffffff] text-[#ffffff]" />
                         </span>
                       </button>
                       <div>
@@ -527,10 +527,10 @@ export function VideosManager() {
             className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-slate-950 shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-3 border-b border-[#efe9dd]/10 px-4 py-3">
+            <div className="flex items-center justify-between gap-3 border-b border-[#ffffff]/10 px-4 py-3">
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-[#efe9dd]">{previewVideo.title}</p>
-                <p className="truncate text-xs text-[#efe9dd]/55">
+                <p className="truncate text-sm font-bold text-[#ffffff]">{previewVideo.title}</p>
+                <p className="truncate text-xs text-[#ffffff]/55">
                   {formatDuration(previewVideo.duration_seconds)}
                   {previewVideo.sub_chapter_title ? ` · ${previewVideo.sub_chapter_title}` : ""}
                 </p>
@@ -538,7 +538,7 @@ export function VideosManager() {
               <button
                 type="button"
                 onClick={() => setPreviewVideo(null)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#efe9dd]/10 text-[#efe9dd] transition hover:bg-[#efe9dd]/20"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#ffffff]/10 text-[#ffffff] transition hover:bg-[#ffffff]/20"
                 aria-label="Close video preview"
               >
                 <X className="h-4 w-4" />

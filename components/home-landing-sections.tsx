@@ -65,7 +65,7 @@ const instructorSteps = [
 
 const reviews = [
   {
-    quote: "I scored 9 A’s after finishing the O/L path on BetasoftLK.",
+    quote: "I scored 9 A’s after finishing the O/L path on Betasoft.lk.",
     name: "Nimali",
     place: "Kandy",
     rating: 5,
@@ -123,7 +123,7 @@ export function HomeLandingSections() {
   return (
     <>
       {/* How to join */}
-      <section className="bg-[#efe9dd] py-14 sm:py-16">
+      <section className="bg-[#ffffff] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -136,7 +136,7 @@ export function HomeLandingSections() {
             </div>
 
             <div
-              className="inline-flex rounded-full border border-[#e4ddd0] bg-white p-1"
+              className="inline-flex rounded-full border border-[#e5e7eb] bg-white p-1"
               role="tablist"
               aria-label="Join as"
             >
@@ -156,7 +156,7 @@ export function HomeLandingSections() {
                     onClick={() => setJoinRole(item.id)}
                     className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
                       active
-                        ? "bg-[#1e3a2f] text-[#efe9dd]"
+                        ? "bg-[#1e3a2f] text-[#ffffff]"
                         : "text-[#5C6B61] hover:text-[#1e3a2f]"
                     }`}
                   >
@@ -176,7 +176,7 @@ export function HomeLandingSections() {
               return (
                 <div
                   key={step.title}
-                  className="rounded-2xl border border-[#e4ddd0] bg-white p-5 shadow-[0_8px_24px_rgba(30,58,47,0.04)]"
+                  className="rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-[0_8px_24px_rgba(30,58,47,0.04)]"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1e3a2f]/10 text-[#1e3a2f]">
@@ -218,7 +218,7 @@ export function HomeLandingSections() {
             {reviews.map((review) => (
               <blockquote
                 key={review.name}
-                className="flex h-full flex-col rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-5 shadow-[0_8px_24px_rgba(30,58,47,0.04)]"
+                className="flex h-full flex-col rounded-2xl border border-[#e5e7eb] bg-[#ffffff] p-5 shadow-[0_8px_24px_rgba(30,58,47,0.04)]"
               >
                 <Stars count={review.rating} />
                 <p className="mt-4 flex-1 text-sm leading-relaxed text-[#1e3a2f]">
@@ -235,7 +235,7 @@ export function HomeLandingSections() {
       </section>
 
       {/* Contact / query */}
-      <section className="bg-[#efe9dd] py-14 sm:py-16">
+      <section className="bg-[#ffffff] py-14 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
           <div>
             <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#1e3a2f] sm:text-3xl">
@@ -248,7 +248,7 @@ export function HomeLandingSections() {
             <ul className="mt-6 space-y-3 text-sm text-[#1e3a2f]">
               <li className="flex items-center gap-2 font-semibold">
                 <MessageSquare className="h-4 w-4 text-[#f0492e]" />
-                support@betasoftlk.com
+                hello@betasoft.lk
               </li>
               <li className="flex items-center gap-2 font-semibold">
                 <CheckCircle2 className="h-4 w-4 text-[#1e3a2f]" />
@@ -259,7 +259,7 @@ export function HomeLandingSections() {
 
           <form
             onSubmit={onContactSubmit}
-            className="rounded-2xl border border-[#e4ddd0] bg-white p-5 shadow-[0_8px_24px_rgba(30,58,47,0.04)] sm:p-6"
+            className="rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-[0_8px_24px_rgba(30,58,47,0.04)] sm:p-6"
           >
             {contactSent ? (
               <p className="mb-4 rounded-lg bg-[#1e3a2f]/10 px-3 py-2 text-sm font-semibold text-[#1e3a2f]">
@@ -274,7 +274,7 @@ export function HomeLandingSections() {
                 required
                 value={contactName}
                 onChange={(event) => setContactName(event.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#e4ddd0] bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-none focus:border-[#1e3a2f] focus:ring-2 focus:ring-[#1e3a2f]/20"
+                className="mt-1 w-full rounded-lg border border-[#e5e7eb] bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-none focus:border-[#1e3a2f] focus:ring-2 focus:ring-[#1e3a2f]/20"
               />
             </label>
 
@@ -285,7 +285,7 @@ export function HomeLandingSections() {
                 required
                 value={contactEmail}
                 onChange={(event) => setContactEmail(event.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#e4ddd0] bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-none focus:border-[#1e3a2f] focus:ring-2 focus:ring-[#1e3a2f]/20"
+                className="mt-1 w-full rounded-lg border border-[#e5e7eb] bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-none focus:border-[#1e3a2f] focus:ring-2 focus:ring-[#1e3a2f]/20"
               />
             </label>
 
@@ -296,14 +296,14 @@ export function HomeLandingSections() {
                 rows={4}
                 value={contactMessage}
                 onChange={(event) => setContactMessage(event.target.value)}
-                className="mt-1 w-full resize-y rounded-lg border border-[#e4ddd0] bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-none focus:border-[#1e3a2f] focus:ring-2 focus:ring-[#1e3a2f]/20"
+                className="mt-1 w-full resize-y rounded-lg border border-[#e5e7eb] bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-none focus:border-[#1e3a2f] focus:ring-2 focus:ring-[#1e3a2f]/20"
               />
             </label>
 
             <button
               type="submit"
               disabled={contactSending}
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#1e3a2f] px-4 py-2.5 text-sm font-bold text-[#efe9dd] transition hover:bg-[#152a22] disabled:opacity-60"
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#1e3a2f] px-4 py-2.5 text-sm font-bold text-[#ffffff] transition hover:bg-[#152a22] disabled:opacity-60"
             >
               <Send className="h-4 w-4" />
               {contactSending ? "Sending..." : "Send query"}

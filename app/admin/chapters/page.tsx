@@ -33,6 +33,7 @@ export default function AdminChaptersPage() {
   const [editingId, setEditingId] = useState<number | null>(null);
 
   const [gradeId, setGradeId] = useState("");
+  const [medium, setMedium] = useState<"" | "sinhala" | "tamil" | "english">("");
   const [chapterName, setChapterName] = useState("");
   const [slug, setSlug] = useState("");
   const [description, setDescription] = useState("");
@@ -83,6 +84,7 @@ export default function AdminChaptersPage() {
     setFormOpen(false);
     setEditingId(null);
     setGradeId(grades[0] ? String(grades[0].id) : "");
+    setMedium("");
     setChapterName("");
     setSlug("");
     setDescription("");
@@ -98,6 +100,7 @@ export default function AdminChaptersPage() {
   function openCreate() {
     setEditingId(null);
     setGradeId(grades[0] ? String(grades[0].id) : "");
+    setMedium("");
     setChapterName("");
     setSlug("");
     setDescription("");
@@ -114,6 +117,7 @@ export default function AdminChaptersPage() {
   function openEdit(chapter: Chapter) {
     setEditingId(chapter.id);
     setGradeId(String(chapter.grade_id));
+    setMedium(chapter.medium ?? "");
     setChapterName(chapter.chapter_name);
     setSlug(chapter.slug);
     setDescription(chapter.description ?? "");
@@ -142,10 +146,16 @@ export default function AdminChaptersPage() {
       return;
     }
 
+    if (!medium) {
+      setFormError("Select a medium.");
+      return;
+    }
+
     setSubmitting(true);
 
     const input = {
       grade_id: Number(gradeId),
+      medium,
       chapter_name: chapterName.trim(),
       description: description.trim() || undefined,
       video_url: videoUrl.trim(),
@@ -194,7 +204,7 @@ export default function AdminChaptersPage() {
           <button
             type="button"
             onClick={openCreate}
-            className="cursor-pointer rounded-lg bg-[#f0492e] px-4 py-2 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#f0492e]"
+            className="cursor-pointer rounded-lg bg-[#f0492e] px-4 py-2 text-sm font-bold text-[#ffffff] shadow-sm transition-colors hover:bg-[#f0492e]"
           >
             Add chapter
           </button>
@@ -204,7 +214,7 @@ export default function AdminChaptersPage() {
       {formOpen ? (
         <form
           onSubmit={onSubmit}
-          className="space-y-4 rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-5 shadow-sm"
+          className="space-y-4 rounded-2xl border border-[#e5e7eb] bg-[#ffffff] p-5 shadow-sm"
         >
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-extrabold text-slate-900">
@@ -240,6 +250,23 @@ export default function AdminChaptersPage() {
                     {grade.title}
                   </option>
                 ))}
+              </select>
+            </label>
+
+            <label className="block text-sm font-semibold text-slate-700">
+              Medium
+              <select
+                required
+                value={medium}
+                onChange={(event) => setMedium(event.target.value as typeof medium)}
+                className={fieldClass}
+              >
+                <option value="" disabled>
+                  Select a medium
+                </option>
+                <option value="sinhala">Sinhala</option>
+                <option value="tamil">Tamil</option>
+                <option value="english">English</option>
               </select>
             </label>
 
@@ -366,7 +393,7 @@ export default function AdminChaptersPage() {
           <button
             type="submit"
             disabled={submitting || grades.length === 0 || (editingId === null ? !canCreate : !canUpdate)}
-            className="cursor-pointer rounded-lg bg-[#1e3a2f] px-4 py-2.5 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#0d8539] disabled:opacity-60"
+            className="cursor-pointer rounded-lg bg-[#1e3a2f] px-4 py-2.5 text-sm font-bold text-[#ffffff] shadow-sm transition-colors hover:bg-[#0d8539] disabled:opacity-60"
           >
             {submitting ? "Saving..." : editingId === null ? "Create chapter" : "Save changes"}
           </button>
@@ -376,17 +403,18 @@ export default function AdminChaptersPage() {
       {chapters === null ? (
         <p className="text-sm text-[#5C6B61]">Loading chapters...</p>
       ) : chapters.length === 0 && !error ? (
-        <div className="rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-6 py-12 text-center text-sm text-[#5C6B61]">
+        <div className="rounded-2xl border border-dashed border-[#e5e7eb] bg-[#ffffff] px-6 py-12 text-center text-sm text-[#5C6B61]">
           No chapters yet.
         </div>
       ) : chapters.length > 0 && canView ? (
-        <div className="overflow-x-auto rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-[#e5e7eb] bg-[#ffffff] shadow-sm">
           <table className="admin-table w-full text-left text-sm">
             <thead>
               <tr>
                 <th className="px-4 py-3">Order</th>
                 <th className="px-4 py-3">Chapter</th>
                 <th className="px-4 py-3">Grade</th>
+                <th className="px-4 py-3">Medium</th>
                 <th className="px-4 py-3">Price</th>
                 <th className="px-4 py-3">Published</th>
                 {showActions && <th className="px-4 py-3 text-right">Actions</th>}
@@ -413,6 +441,7 @@ export default function AdminChaptersPage() {
                     </div>
                   </td>
                   <td className="px-4 py-3 text-slate-600">{chapter.grade_name ?? "—"}</td>
+                  <td className="px-4 py-3 capitalize text-slate-600">{chapter.medium ?? "—"}</td>
                   <td className="px-4 py-3 tabular-nums text-slate-600">{money(chapter.price)}</td>
                   <td className="px-4 py-3">
                     <span

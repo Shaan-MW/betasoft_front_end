@@ -27,7 +27,7 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#efe9dd] px-4 py-16">
+    <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#ffffff] px-4 py-16">
       <div className="login-ambient" aria-hidden="true">
         <div className="login-orb login-orb-green" />
         <div className="login-orb login-orb-orange" />
@@ -36,7 +36,7 @@ export default function ForgotPasswordPage() {
 
       <form
         onSubmit={onSubmit}
-        className="relative w-full max-w-md space-y-5 rounded-2xl border border-[#e4ddd0] bg-white p-6 shadow-[0_16px_40px_rgba(30,58,47,0.08)]"
+        className="relative w-full max-w-md space-y-5 rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-[0_16px_40px_rgba(30,58,47,0.08)]"
       >
         <div className="space-y-3">
           <BrandLogo className="h-10" />
@@ -71,7 +71,7 @@ export default function ForgotPasswordPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full cursor-pointer rounded-lg bg-[#f0492e] px-4 py-2.5 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#f0492e] disabled:opacity-60"
+          className="w-full cursor-pointer rounded-lg bg-[#f0492e] px-4 py-2.5 text-sm font-bold text-[#ffffff] shadow-sm transition-colors hover:bg-[#f0492e] disabled:opacity-60"
         >
           {submitting ? "Sending..." : "Send reset link"}
         </button>

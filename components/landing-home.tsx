@@ -64,9 +64,9 @@ function CourseCard({ course }: { course: PublicCourse }) {
   return (
     <Link
       href={`/courses/${course.slug}`}
-      className="group overflow-hidden rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-[0_10px_30px_rgba(20,35,25,0.05)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(20,35,25,0.1)]"
+      className="group overflow-hidden rounded-2xl border border-[#e5e7eb] bg-[#ffffff] shadow-[0_10px_30px_rgba(20,35,25,0.05)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(20,35,25,0.1)]"
     >
-      <div className="relative aspect-[16/10] bg-[#efe9dd]">
+      <div className="relative aspect-[16/10] bg-[#ffffff]">
         {course.thumbnail_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -79,7 +79,7 @@ function CourseCard({ course }: { course: PublicCourse }) {
             <BookMarked className="h-10 w-10" />
           </div>
         )}
-        <span className="absolute bottom-3 right-3 rounded-md bg-[#f0492e] px-2.5 py-1 text-xs font-bold text-[#efe9dd]">
+        <span className="absolute bottom-3 right-3 rounded-md bg-[#f0492e] px-2.5 py-1 text-xs font-bold text-[#ffffff]">
           LKR {money(course.price)}
         </span>
       </div>
@@ -106,7 +106,7 @@ export async function LandingHome() {
 
   return (
     <>
-      <section className="bg-[#efe9dd] py-16 sm:py-20">
+      <section className="bg-[#ffffff] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="whitespace-nowrap bg-gradient-to-r from-[#f0492e] to-[#1e3a2f] bg-clip-text text-2xl font-extrabold tracking-tight text-transparent sm:text-3xl md:text-4xl">
@@ -137,13 +137,13 @@ export async function LandingHome() {
         </div>
       </section>
 
-      <section className="bg-[#efe9dd] py-16 sm:py-20">
+      <section className="bg-[#ffffff] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-3xl font-extrabold tracking-tight text-[#1e3a2f]">Popular courses</h2>
               <p className="mt-2 text-sm text-[#5C6B61]">
-                Fresh chapters from the BetasoftLK catalogue.
+                Fresh chapters from the Betasoft.lk catalogue.
               </p>
             </div>
             <Link
@@ -155,7 +155,7 @@ export async function LandingHome() {
           </div>
 
           {courses.length === 0 ? (
-            <div className="mt-8 rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-6 py-12 text-center text-sm text-[#5C6B61]">
+            <div className="mt-8 rounded-2xl border border-dashed border-[#e5e7eb] bg-[#ffffff] px-6 py-12 text-center text-sm text-[#5C6B61]">
               No published courses yet.
             </div>
           ) : (
@@ -168,7 +168,7 @@ export async function LandingHome() {
         </div>
       </section>
 
-      <section className="bg-[#efe9dd] py-16 sm:py-20">
+      <section className="bg-[#ffffff] py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="grid grid-cols-2 gap-4">
             {[
@@ -179,10 +179,10 @@ export async function LandingHome() {
             ].map((person) => (
               <div
                 key={person.name}
-                className="rounded-2xl border border-[#e4ddd0] bg-[#F7FAF8] p-5 shadow-sm"
+                className="rounded-2xl border border-[#e5e7eb] bg-[#F7FAF8] p-5 shadow-sm"
               >
                 <div
-                  className={`flex h-14 w-14 items-center justify-center rounded-full text-lg font-bold text-[#efe9dd] ${person.tone}`}
+                  className={`flex h-14 w-14 items-center justify-center rounded-full text-lg font-bold text-[#ffffff] ${person.tone}`}
                 >
                   {person.name
                     .split(" ")
@@ -200,13 +200,13 @@ export async function LandingHome() {
               Offering premier online learning opportunities
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#5C6B61]">
-              BetasoftLK brings classroom-quality teaching to every district — with teachers who
+              Betasoft.lk brings classroom-quality teaching to every district — with teachers who
               know the local syllabus and students who need flexible hours.
             </p>
             <ul className="mt-6 space-y-3">
               {benefits.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm font-medium text-[#1e3a2f]">
-                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1e3a2f] text-[#efe9dd]">
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1e3a2f] text-[#ffffff]">
                     <Check className="h-3 w-3" strokeWidth={3} />
                   </span>
                   {item}
@@ -217,7 +217,7 @@ export async function LandingHome() {
         </div>
       </section>
 
-      <section className="bg-[#1e3a2f] py-16 text-[#efe9dd] sm:py-20">
+      <section className="bg-[#1e3a2f] py-16 text-[#ffffff] sm:py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
@@ -230,8 +230,8 @@ export async function LandingHome() {
                 { value: "4.8", label: "Avg rating" },
               ].map((item) => (
                 <div key={item.label}>
-                  <p className="text-3xl font-extrabold text-[#efe9dd]">{item.value}</p>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#efe9dd]/55">
+                  <p className="text-3xl font-extrabold text-[#ffffff]">{item.value}</p>
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#ffffff]/55">
                     {item.label}
                   </p>
                 </div>
@@ -239,7 +239,7 @@ export async function LandingHome() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-[#efe9dd] p-6 text-[#1e3a2f] shadow-xl sm:p-8">
+          <div className="rounded-3xl bg-[#ffffff] p-6 text-[#1e3a2f] shadow-xl sm:p-8">
             <div className="flex items-center gap-1 text-[#f0492e]">
               {Array.from({ length: 5 }).map((_, index) => (
                 <Star key={index} className="h-4 w-4 fill-current" />
@@ -250,7 +250,7 @@ export async function LandingHome() {
               slip option made payment easy for my parents.”
             </p>
             <div className="mt-6 flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1e3a2f] text-sm font-bold text-[#efe9dd]">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1e3a2f] text-sm font-bold text-[#ffffff]">
                 N
               </span>
               <div>
@@ -262,7 +262,7 @@ export async function LandingHome() {
         </div>
       </section>
 
-      <section className="bg-[#efe9dd] py-16 sm:py-20">
+      <section className="bg-[#ffffff] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4">
             <h2 className="text-3xl font-extrabold tracking-tight text-[#1e3a2f]">Latest articles</h2>
@@ -274,9 +274,9 @@ export async function LandingHome() {
             {articles.map((article) => (
               <article
                 key={article.title}
-                className="rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-5 shadow-sm"
+                className="rounded-2xl border border-[#e5e7eb] bg-[#ffffff] p-5 shadow-sm"
               >
-                <div className="flex h-36 items-center justify-center rounded-xl bg-[#efe9dd] text-[#1e3a2f]">
+                <div className="flex h-36 items-center justify-center rounded-xl bg-[#ffffff] text-[#1e3a2f]">
                   <Users className="h-10 w-10" />
                 </div>
                 <p className="mt-4 text-xs font-bold uppercase tracking-wide text-[#f0492e]">
@@ -290,26 +290,26 @@ export async function LandingHome() {
         </div>
       </section>
 
-      <section className="bg-[#efe9dd] py-14 sm:py-16">
+      <section className="bg-[#ffffff] py-14 sm:py-16">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-[1.75rem] bg-[#F4F8F5] px-6 py-10 sm:flex-row sm:items-center sm:px-10">
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight text-[#1e3a2f] sm:text-3xl">
               Admission is open for the next exam batch.
             </h2>
             <p className="mt-2 text-sm text-[#5C6B61]">
-              Join BetasoftLK today and start with the subjects that matter for your year.
+              Join Betasoft.lk today and start with the subjects that matter for your year.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link
               href="/join"
-              className="inline-flex items-center justify-center rounded-full bg-[#f0492e] px-6 py-3 text-sm font-bold text-[#efe9dd] transition hover:bg-[#f0492e]"
+              className="inline-flex items-center justify-center rounded-full bg-[#f0492e] px-6 py-3 text-sm font-bold text-[#ffffff] transition hover:bg-[#f0492e]"
             >
               Get started
             </Link>
             <Link
               href="/courses"
-              className="inline-flex items-center justify-center rounded-full bg-[#1e3a2f] px-6 py-3 text-sm font-bold text-[#efe9dd] transition hover:bg-[#1e3a2f]"
+              className="inline-flex items-center justify-center rounded-full bg-[#1e3a2f] px-6 py-3 text-sm font-bold text-[#ffffff] transition hover:bg-[#1e3a2f]"
             >
               Browse courses
             </Link>

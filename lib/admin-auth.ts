@@ -11,7 +11,12 @@ async function ensureCsrfCookie(): Promise<void> {
   });
 }
 
-async function postLogin(path: string, email: string, password: string): Promise<void> {
+async function postLogin(
+  path: string,
+  email: string,
+  password: string,
+  remember = false,
+): Promise<void> {
   await ensureCsrfCookie();
 
   const response = await fetch(`${apiUrl}${path}`, {
@@ -22,7 +27,7 @@ async function postLogin(path: string, email: string, password: string): Promise
       "Content-Type": "application/json",
       "X-XSRF-TOKEN": xsrfToken(),
     },
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ email, password, remember }),
   });
 
   if (response.ok) {
@@ -42,8 +47,8 @@ export function loginAdmin(email: string, password: string): Promise<void> {
   return postLogin("/login/admin", email, password);
 }
 
-export function loginCustomer(email: string, password: string): Promise<void> {
-  return postLogin("/login", email, password);
+export function loginCustomer(email: string, password: string, remember = false): Promise<void> {
+  return postLogin("/login", email, password, remember);
 }
 
 export type JoinInput = {
@@ -612,6 +617,7 @@ export type Chapter = {
   id: number;
   grade_id: number;
   grade_name: string | null;
+  medium: "sinhala" | "tamil" | "english" | null;
   chapter_name: string;
   slug: string;
   description: string | null;
@@ -626,6 +632,7 @@ export type Chapter = {
 
 export type ChapterInput = {
   grade_id: number;
+  medium: "sinhala" | "tamil" | "english";
   chapter_name: string;
   description?: string;
   video_url: string;
@@ -646,6 +653,7 @@ export function chapterSlug(value: string): string {
 function chapterFormData(input: ChapterInput): FormData {
   const body = new FormData();
   body.append("grade_id", String(input.grade_id));
+  body.append("medium", input.medium);
   body.append("chapter_name", input.chapter_name);
   if (input.description) {
     body.append("description", input.description);
@@ -1063,4 +1071,97 @@ export async function rejectPayment(id: number, adminNote?: string): Promise<Adm
   }
 
   return (await response.json()) as AdminPayment;
+}
+
+export type AdminVideoComment = {
+  id: number;
+  parent_id: number | null;
+  body: string;
+  is_hidden: boolean;
+  is_teacher: boolean;
+  user: { id: number | null; name: string; email: string | null };
+  parent: { id: number; body: string; user_name: string | null } | null;
+  video: { id: number | null; title: string | null };
+  lesson_title: string | null;
+  course: { id: number; name: string; slug: string } | null;
+  edited_at: string | null;
+  created_at: string | null;
+};
+
+export type AdminVideoCommentPage = {
+  data: AdminVideoComment[];
+  current_page: number;
+  last_page: number;
+  total: number;
+};
+
+export type AdminVideoCommentFilters = {
+  chapter_id?: number;
+  video_id?: number;
+  status?: "all" | "visible" | "hidden";
+  search?: string;
+  page?: number;
+};
+
+export async function listVideoComments(filters: AdminVideoCommentFilters = {}): Promise<AdminVideoCommentPage> {
+  const params = new URLSearchParams();
+  if (filters.chapter_id) params.set("chapter_id", String(filters.chapter_id));
+  if (filters.video_id) params.set("video_id", String(filters.video_id));
+  if (filters.status && filters.status !== "all") params.set("status", filters.status);
+  if (filters.search?.trim()) params.set("search", filters.search.trim());
+  params.set("page", String(filters.page ?? 1));
+
+  const response = await fetch(`${apiUrl}/api/admin/video-comments?${params.toString()}`, {
+    credentials: "include",
+    headers: { Accept: "application/json" },
+  });
+
+  if (!response.ok) {
+    throw new Error(await readApiError(response, "Could not load discussions."));
+  }
+
+  return (await response.json()) as AdminVideoCommentPage;
+}
+
+async function moderateVideoComment(id: number, action: "hide" | "unhide"): Promise<void> {
+  await ensureCsrfCookie();
+
+  const response = await fetch(`${apiUrl}/api/admin/video-comments/${id}/${action}`, {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      "X-XSRF-TOKEN": xsrfToken(),
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(await readApiError(response, `Could not ${action} the comment.`));
+  }
+}
+
+export function hideVideoComment(id: number): Promise<void> {
+  return moderateVideoComment(id, "hide");
+}
+
+export function unhideVideoComment(id: number): Promise<void> {
+  return moderateVideoComment(id, "unhide");
+}
+
+export async function deleteAdminVideoComment(id: number): Promise<void> {
+  await ensureCsrfCookie();
+
+  const response = await fetch(`${apiUrl}/api/admin/video-comments/${id}`, {
+    method: "DELETE",
+    credentials: "include",
+    headers: {
+      Accept: "application/json",
+      "X-XSRF-TOKEN": xsrfToken(),
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(await readApiError(response, "Could not delete the comment."));
+  }
 }

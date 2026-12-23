@@ -1,9 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { Lock, Mail } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useEffect, useState } from "react";
 import { AuthSlideLink, AuthSlidePanel } from "@/components/auth-slide";
+import {
+  AuthField,
+  AuthSplitLayout,
+  PasswordInput,
+  Spinner,
+  authInputClass,
+  authPrimaryButtonClass,
+} from "@/components/auth-split-layout";
 import { BrandLogo } from "@/components/brand-logo";
 import { currentUser, loginCustomer } from "@/lib/admin-auth";
 
@@ -14,13 +23,11 @@ function safeNextPath(value: string | null): string {
   return value;
 }
 
-function LoginAmbient() {
+function CheckingSession() {
   return (
-    <div className="login-ambient" aria-hidden="true">
-      <div className="login-orb login-orb-green" />
-      <div className="login-orb login-orb-orange" />
-      <div className="login-orb login-orb-soft" />
-    </div>
+    <AuthSplitLayout>
+      <p className="text-sm text-slate-500">Checking session...</p>
+    </AuthSplitLayout>
   );
 }
 
@@ -30,6 +37,7 @@ function CustomerLoginForm() {
   const nextPath = safeNextPath(searchParams.get("next"));
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [remember, setRemember] = useState(false);
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -76,7 +84,7 @@ function CustomerLoginForm() {
     setSubmitting(true);
 
     try {
-      await loginCustomer(email, password);
+      await loginCustomer(email, password, remember);
       router.push(nextPath);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Sign in failed.");
@@ -86,98 +94,93 @@ function CustomerLoginForm() {
   }
 
   if (!ready) {
-    return (
-      <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#efe9dd] px-4 py-16">
-        <LoginAmbient />
-        <p className="relative text-sm text-[#5C6B61]">Checking session...</p>
-      </main>
-    );
+    return <CheckingSession />;
   }
 
   return (
-    <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#efe9dd] px-4 py-16">
-      <LoginAmbient />
+    <AuthSplitLayout>
+      <AuthSlidePanel defaultFrom="left">
+        <BrandLogo priority className="mx-auto mb-7 h-12" />
 
-      <AuthSlidePanel defaultFrom="left" className="relative">
-        <form
-          onSubmit={onSubmit}
-          className="w-full space-y-5 rounded-2xl border border-[#e4ddd0] bg-white p-6 shadow-[0_16px_40px_rgba(30,58,47,0.08)]"
-        >
-          <div className="space-y-3">
-            <BrandLogo className="h-10" />
-            <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
-              Sign <span className="text-[#1e3a2f]">in</span>
-            </h1>
-          </div>
+        <div className="mb-7 text-center">
+          <h1 className="text-2xl! font-bold! leading-tight! tracking-tight text-slate-900! sm:text-3xl!">
+            Welcome back to Betasoft.lk
+          </h1>
+          <p className="mt-2 text-sm text-slate-500 sm:text-base">
+            Sign in to continue your ICT &amp; computing courses
+          </p>
+        </div>
 
+        <form onSubmit={onSubmit} className="space-y-5">
           {error ? (
-            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
+            <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p>
           ) : null}
 
-          <label className="block text-sm font-semibold text-slate-700">
-            Email
+          <AuthField id="email" label="Email address" icon={Mail}>
             <input
+              id="email"
               type="email"
               required
               autoComplete="username"
+              placeholder="you@example.com"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:border-[#1e3a2f] focus:outline-none focus:ring-2 focus:ring-[#1e3a2f]"
+              className={authInputClass}
             />
-          </label>
+          </AuthField>
 
-          <label className="block text-sm font-semibold text-slate-700">
-            Password
-            <input
-              type="password"
-              required
+          <AuthField id="password" label="Password" icon={Lock}>
+            <PasswordInput
+              id="password"
               autoComplete="current-password"
+              placeholder="Enter your password"
               value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:border-[#1e3a2f] focus:outline-none focus:ring-2 focus:ring-[#1e3a2f]"
+              onChange={setPassword}
             />
-          </label>
+          </AuthField>
 
-          <p className="-mt-2 text-right text-sm">
-            <Link href="/forgot-password" className="font-semibold text-[#1e3a2f] hover:text-[#1e3a2f]">
+          <div className="flex items-center justify-between gap-2 pt-0.5">
+            <label className="inline-flex cursor-pointer select-none items-center gap-2">
+              <input
+                type="checkbox"
+                checked={remember}
+                onChange={(event) => setRemember(event.target.checked)}
+                className="h-4 w-4 cursor-pointer rounded border-slate-300 accent-[#F04E23]"
+              />
+              <span className="text-sm text-slate-600">Remember me</span>
+            </label>
+            <Link
+              href="/forgot-password"
+              className="text-sm font-semibold text-slate-700 transition hover:text-[#F04E23]"
+            >
               Forgot password?
             </Link>
-          </p>
+          </div>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full cursor-pointer rounded-lg bg-[#f0492e] px-4 py-2.5 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#f0492e] disabled:opacity-60"
-          >
+          <button type="submit" disabled={submitting} className={authPrimaryButtonClass}>
+            {submitting ? <Spinner /> : null}
             {submitting ? "Signing in..." : "Sign in"}
           </button>
-
-          <p className="text-center text-sm text-slate-500">
-            New here?{" "}
-            <AuthSlideLink
-              href={`/join?next=${encodeURIComponent(nextPath)}`}
-              enterFrom="right"
-              className="font-semibold text-[#1e3a2f] hover:text-[#1e3a2f]"
-            >
-              Join BetasoftLK
-            </AuthSlideLink>
-          </p>
         </form>
+
+        <p className="mt-7 text-center text-sm text-slate-500">
+          New here?{" "}
+          <AuthSlideLink
+            href={`/join?next=${encodeURIComponent(nextPath)}`}
+            enterFrom="right"
+            className="ml-1 font-semibold text-slate-900 transition hover:text-[#F04E23]"
+          >
+            Join Betasoft.lk
+          </AuthSlideLink>
+        </p>
       </AuthSlidePanel>
-    </main>
+    </AuthSplitLayout>
   );
 }
 
 export default function CustomerLoginPage() {
   return (
-    <Suspense
-      fallback={
-        <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#efe9dd] px-4 py-16">
-          <LoginAmbient />
-          <p className="relative text-sm text-[#5C6B61]">Checking session...</p>
-        </main>
-      }
-    >
+    <Suspense fallback={<CheckingSession />}>
       <CustomerLoginForm />
     </Suspense>
   );

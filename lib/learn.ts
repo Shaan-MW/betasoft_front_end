@@ -105,6 +105,110 @@ export async function saveVideoProgress(
   return (await response.json()) as VideoProgressState & { video_id: number };
 }
 
+export type VideoComment = {
+  id: number;
+  parent_id: number | null;
+  body: string;
+  user: { id: number | null; name: string };
+  is_teacher: boolean;
+  is_mine: boolean;
+  is_hidden: boolean;
+  edited_at: string | null;
+  created_at: string | null;
+  replies?: VideoComment[];
+};
+
+export type VideoCommentPage = {
+  data: VideoComment[];
+  current_page: number;
+  last_page: number;
+  total: number;
+};
+
+function commentsUrl(slug: string, videoId: number, commentId?: number): string {
+  const base = `${apiUrl}/api/my-courses/${encodeURIComponent(slug)}/videos/${videoId}/comments`;
+  return commentId === undefined ? base : `${base}/${commentId}`;
+}
+
+async function commentError(response: Response, fallback: string): Promise<string> {
+  if (response.status === 429) {
+    return "You're posting too quickly. Please wait a minute and try again.";
+  }
+
+  const body = (await response.json().catch(() => null)) as {
+    errors?: Record<string, string[]>;
+    message?: string;
+  } | null;
+  const first = body?.errors ? Object.values(body.errors).flat()[0] : undefined;
+
+  return first ?? body?.message ?? fallback;
+}
+
+async function sendComment(url: string, method: "POST" | "PUT" | "DELETE", input?: object): Promise<Response> {
+  await ensureCsrfCookie();
+
+  return fetch(url, {
+    method,
+    credentials: "include",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      "X-XSRF-TOKEN": xsrfToken(),
+    },
+    body: input ? JSON.stringify(input) : undefined,
+  });
+}
+
+export async function getVideoComments(slug: string, videoId: number, page = 1): Promise<VideoCommentPage> {
+  const response = await fetch(`${commentsUrl(slug, videoId)}?page=${page}`, {
+    credentials: "include",
+    headers: { Accept: "application/json" },
+  });
+
+  if (!response.ok) {
+    throw new Error(await commentError(response, "Could not load the discussion."));
+  }
+
+  return (await response.json()) as VideoCommentPage;
+}
+
+export async function postVideoComment(
+  slug: string,
+  videoId: number,
+  input: { body: string; parent_id?: number }
+): Promise<VideoComment> {
+  const response = await sendComment(commentsUrl(slug, videoId), "POST", input);
+
+  if (!response.ok) {
+    throw new Error(await commentError(response, "Could not post your comment."));
+  }
+
+  return (await response.json()) as VideoComment;
+}
+
+export async function updateVideoComment(
+  slug: string,
+  videoId: number,
+  commentId: number,
+  body: string
+): Promise<VideoComment> {
+  const response = await sendComment(commentsUrl(slug, videoId, commentId), "PUT", { body });
+
+  if (!response.ok) {
+    throw new Error(await commentError(response, "Could not update your comment."));
+  }
+
+  return (await response.json()) as VideoComment;
+}
+
+export async function deleteVideoComment(slug: string, videoId: number, commentId: number): Promise<void> {
+  const response = await sendComment(commentsUrl(slug, videoId, commentId), "DELETE");
+
+  if (!response.ok) {
+    throw new Error(await commentError(response, "Could not delete the comment."));
+  }
+}
+
 export function youtubeVideoId(url: string): string | null {
   let id: string | null = null;
 

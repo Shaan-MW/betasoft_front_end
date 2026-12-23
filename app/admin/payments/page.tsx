@@ -101,17 +101,17 @@ export default function AdminPaymentsPage() {
       {error ? <p className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p> : null}
 
       <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-        <div className="relative overflow-hidden rounded-2xl bg-[#1e3a2f] p-4 text-[#efe9dd] shadow-[0_12px_28px_rgba(6,32,21,0.35)] sm:p-5">
+        <div className="relative overflow-hidden rounded-2xl bg-[#1e3a2f] p-4 text-[#ffffff] shadow-[0_12px_28px_rgba(6,32,21,0.35)] sm:p-5">
           <div className="pointer-events-none absolute -top-8 -right-8 h-20 w-20 rounded-full bg-[#1e3a2f]/25 blur-2xl" />
           <div className="relative flex items-center justify-between gap-3">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#efe9dd]/15 bg-[#efe9dd]/5">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#ffffff]/15 bg-[#ffffff]/5">
               <Wallet className="h-4 w-4" strokeWidth={1.85} />
             </span>
             <span className="inline-flex items-center rounded-full border border-[#1e3a2f]/30 bg-[#1e3a2f]/20 px-2 py-0.5 text-[10px] font-semibold">
               {payments === null ? "—" : `${received.count} completed`}
             </span>
           </div>
-          <p className="relative mt-3 text-[11px] font-semibold tracking-wider text-[#efe9dd]/50 uppercase">
+          <p className="relative mt-3 text-[11px] font-semibold tracking-wider text-[#ffffff]/50 uppercase">
             Total received
           </p>
           <p className="relative mt-1 pb-4 text-3xl font-extrabold tracking-tight">
@@ -119,14 +119,14 @@ export default function AdminPaymentsPage() {
               "—"
             ) : (
               <>
-                <span className="mr-1 text-base font-semibold text-[#efe9dd]/60">LKR</span>
+                <span className="mr-1 text-base font-semibold text-[#ffffff]/60">LKR</span>
                 {formatLkr(received.total)}
               </>
             )}
           </p>
         </div>
 
-        <div className="group relative overflow-hidden rounded-2xl border border-[#e4ddd0]/90 bg-[#efe9dd]/95 p-4 text-slate-900 shadow-[0_10px_28px_rgba(15,23,42,0.05)] transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(30,58,47,0.1)] motion-reduce:transition-none sm:p-5">
+        <div className="group relative overflow-hidden rounded-2xl border border-[#e5e7eb]/90 bg-[#ffffff]/95 p-4 text-slate-900 shadow-[0_10px_28px_rgba(15,23,42,0.05)] transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(30,58,47,0.1)] motion-reduce:transition-none sm:p-5">
           <Link
             href="/admin/payments/confirmations"
             className="absolute inset-0 z-0 rounded-2xl"
@@ -176,11 +176,11 @@ export default function AdminPaymentsPage() {
       {payments === null ? (
         <p className="text-sm text-[#5C6B61]">Loading payments...</p>
       ) : payments.length === 0 && !error ? (
-        <div className="rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-6 py-12 text-center text-sm text-[#5C6B61]">
+        <div className="rounded-2xl border border-dashed border-[#e5e7eb] bg-[#ffffff] px-6 py-12 text-center text-sm text-[#5C6B61]">
           No payments yet.
         </div>
       ) : payments.length > 0 ? (
-        <div className="overflow-x-auto rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-[#e5e7eb] bg-[#ffffff] shadow-sm">
           <table className="admin-table w-full min-w-[960px] text-left text-sm">
             <thead>
               <tr>
@@ -249,7 +249,7 @@ export default function AdminPaymentsPage() {
 
                     {slip ? (
                       <tr
-                        className={`border-b border-[#e4ddd0] bg-[#efe9dd]/80 transition-colors duration-300 ease-out motion-reduce:transition-none ${
+                        className={`border-b border-[#e5e7eb] bg-[#ffffff]/80 transition-colors duration-300 ease-out motion-reduce:transition-none ${
                           open ? "border-opacity-100" : "border-transparent"
                         }`}
                       >
@@ -267,7 +267,7 @@ export default function AdminPaymentsPage() {
                                     : "-translate-y-1 py-0 opacity-0"
                                 }`}
                               >
-                                <div className="rounded-xl border border-[#e4ddd0] bg-[#efe9dd] p-4 shadow-[0_8px_24px_rgba(20,35,25,0.06)]">
+                                <div className="rounded-xl border border-[#e5e7eb] bg-[#ffffff] p-4 shadow-[0_8px_24px_rgba(20,35,25,0.06)]">
                                   <p className="mb-3 text-xs font-bold uppercase tracking-wide text-[#5C6B61]">
                                     Payment slip · {payment.voucher_number}
                                   </p>
@@ -275,14 +275,14 @@ export default function AdminPaymentsPage() {
                                     <iframe
                                       title={`Payment slip ${payment.voucher_number ?? payment.id}`}
                                       src={open ? slip : undefined}
-                                      className="h-[28rem] w-full rounded-lg border border-[#e4ddd0]"
+                                      className="h-[28rem] w-full rounded-lg border border-[#e5e7eb]"
                                     />
                                   ) : (
                                     // eslint-disable-next-line @next/next/no-img-element
                                     <img
                                       src={slip}
                                       alt={`Payment slip for ${payment.voucher_number ?? "voucher"}`}
-                                      className="mx-auto max-h-[28rem] w-auto max-w-full rounded-lg border border-[#e4ddd0] object-contain"
+                                      className="mx-auto max-h-[28rem] w-auto max-w-full rounded-lg border border-[#e5e7eb] object-contain"
                                     />
                                   )}
                                 </div>

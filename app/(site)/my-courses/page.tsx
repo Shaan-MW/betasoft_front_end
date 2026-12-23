@@ -53,7 +53,7 @@ export default function MyCoursesPage() {
   }, [router]);
 
   return (
-    <main className="flex-1 bg-[#efe9dd] py-12 sm:py-16">
+    <main className="flex-1 bg-[#ffffff] py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/courses"
@@ -76,7 +76,7 @@ export default function MyCoursesPage() {
         {loading ? (
           <p className="mt-10 text-sm text-[#5C6B61]">Loading your courses…</p>
         ) : items.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-6 py-12 text-center">
+          <div className="mt-10 rounded-2xl border border-dashed border-[#e5e7eb] bg-[#ffffff] px-6 py-12 text-center">
             <p className="text-sm text-[#5C6B61]">You have not purchased any courses yet.</p>
             <Link
               href="/courses"
@@ -96,9 +96,9 @@ export default function MyCoursesPage() {
                 <Link
                   key={item.id}
                   href={`/courses/${course.slug}/learn`}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-sm transition hover:-translate-y-0.5 hover:border-[#1e3a2f]/35 hover:shadow-[0_14px_34px_rgba(30,58,47,0.12)]"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-[#e5e7eb] bg-[#ffffff] shadow-sm transition hover:-translate-y-0.5 hover:border-[#1e3a2f]/35 hover:shadow-[0_14px_34px_rgba(30,58,47,0.12)]"
                 >
-                  <div className="relative aspect-[16/10] bg-[#efe9dd]">
+                  <div className="relative aspect-[16/10] bg-[#ffffff]">
                     {course.thumbnail_url ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -122,7 +122,7 @@ export default function MyCoursesPage() {
                     <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-[#5C6B61]">
                       {course.description || "Continue watching lessons and track your progress."}
                     </p>
-                    <div className="mt-5 flex items-center justify-between border-t border-[#e4ddd0] pt-4 text-xs font-semibold text-[#5C6B61]">
+                    <div className="mt-5 flex items-center justify-between border-t border-[#e5e7eb] pt-4 text-xs font-semibold text-[#5C6B61]">
                       <span>Bought {formatDate(item.purchased_at)}</span>
                       <span className="inline-flex items-center gap-1 text-[#1e3a2f]">
                         Continue

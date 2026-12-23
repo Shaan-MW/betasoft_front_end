@@ -94,11 +94,11 @@ export default function AdminPaymentConfirmationsPage() {
       {payments === null ? (
         <p className="text-sm text-[#5C6B61]">Loading confirmations...</p>
       ) : payments.length === 0 && !error ? (
-        <div className="rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-6 py-12 text-center text-sm text-[#5C6B61]">
+        <div className="rounded-2xl border border-dashed border-[#e5e7eb] bg-[#ffffff] px-6 py-12 text-center text-sm text-[#5C6B61]">
           No payments waiting for confirmation.
         </div>
       ) : payments.length > 0 ? (
-        <div className="overflow-x-auto rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-[#e5e7eb] bg-[#ffffff] shadow-sm">
           <table className="admin-table w-full min-w-[1040px] text-left text-sm">
             <thead>
               <tr>
@@ -159,7 +159,7 @@ export default function AdminPaymentConfirmationsPage() {
                             type="button"
                             disabled={busy || !slip}
                             onClick={() => onConfirm(payment.id)}
-                            className="rounded-lg bg-[#1e3a2f] px-3 py-1.5 text-xs font-bold text-[#efe9dd] transition hover:bg-[#1e3a2f] disabled:opacity-60"
+                            className="rounded-lg bg-[#1e3a2f] px-3 py-1.5 text-xs font-bold text-[#ffffff] transition hover:bg-[#1e3a2f] disabled:opacity-60"
                           >
                             {busy ? "Saving…" : "Confirm"}
                           </button>
@@ -167,7 +167,7 @@ export default function AdminPaymentConfirmationsPage() {
                             type="button"
                             disabled={busy}
                             onClick={() => onReject(payment.id)}
-                            className="rounded-lg border border-red-200 bg-[#efe9dd] px-3 py-1.5 text-xs font-bold text-red-700 transition hover:bg-red-50 disabled:opacity-60"
+                            className="rounded-lg border border-red-200 bg-[#ffffff] px-3 py-1.5 text-xs font-bold text-red-700 transition hover:bg-red-50 disabled:opacity-60"
                           >
                             Reject
                           </button>
@@ -177,7 +177,7 @@ export default function AdminPaymentConfirmationsPage() {
 
                     {slip ? (
                       <tr
-                        className={`border-b border-[#e4ddd0] bg-[#efe9dd]/80 transition-colors duration-300 ease-out motion-reduce:transition-none ${
+                        className={`border-b border-[#e5e7eb] bg-[#ffffff]/80 transition-colors duration-300 ease-out motion-reduce:transition-none ${
                           open ? "border-opacity-100" : "border-transparent"
                         }`}
                       >
@@ -195,7 +195,7 @@ export default function AdminPaymentConfirmationsPage() {
                                     : "-translate-y-1 py-0 opacity-0"
                                 }`}
                               >
-                                <div className="rounded-xl border border-[#e4ddd0] bg-[#efe9dd] p-4 shadow-[0_8px_24px_rgba(20,35,25,0.06)]">
+                                <div className="rounded-xl border border-[#e5e7eb] bg-[#ffffff] p-4 shadow-[0_8px_24px_rgba(20,35,25,0.06)]">
                                   <p className="mb-3 text-xs font-bold uppercase tracking-wide text-[#5C6B61]">
                                     Payment slip · {payment.voucher_number}
                                   </p>
@@ -203,14 +203,14 @@ export default function AdminPaymentConfirmationsPage() {
                                     <iframe
                                       title={`Payment slip ${payment.voucher_number ?? payment.id}`}
                                       src={open ? slip : undefined}
-                                      className="h-[28rem] w-full rounded-lg border border-[#e4ddd0]"
+                                      className="h-[28rem] w-full rounded-lg border border-[#e5e7eb]"
                                     />
                                   ) : (
                                     // eslint-disable-next-line @next/next/no-img-element
                                     <img
                                       src={slip}
                                       alt={`Payment slip for ${payment.voucher_number ?? "voucher"}`}
-                                      className="mx-auto max-h-[28rem] w-auto max-w-full rounded-lg border border-[#e4ddd0] object-contain"
+                                      className="mx-auto max-h-[28rem] w-auto max-w-full rounded-lg border border-[#e5e7eb] object-contain"
                                     />
                                   )}
                                 </div>

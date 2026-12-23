@@ -34,7 +34,7 @@ export function AdminViewHoursChart() {
   }, []);
 
   return (
-    <section className="flex h-full min-h-[28rem] flex-col rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-4 shadow-[0_10px_30px_rgba(20,35,25,0.05)] sm:p-6">
+    <section className="flex h-full min-h-[28rem] flex-col rounded-2xl border border-[#e5e7eb] bg-[#ffffff] p-4 shadow-[0_10px_30px_rgba(20,35,25,0.05)] sm:p-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-xs font-bold uppercase tracking-wide text-[#1e3a2f]">Learning activity</p>
@@ -67,12 +67,12 @@ export function AdminViewHoursChart() {
                   <stop offset="100%" stopColor="#1e3a2f" stopOpacity={0.02} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e4ddd0" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" vertical={false} />
               <XAxis
                 dataKey="label"
                 tick={{ fill: "#5C6B61", fontSize: 11 }}
                 tickLine={false}
-                axisLine={{ stroke: "#e4ddd0" }}
+                axisLine={{ stroke: "#e5e7eb" }}
                 minTickGap={24}
               />
               <YAxis
@@ -85,7 +85,7 @@ export function AdminViewHoursChart() {
               <Tooltip
                 contentStyle={{
                   borderRadius: 12,
-                  border: "1px solid #e4ddd0",
+                  border: "1px solid #e5e7eb",
                   boxShadow: "0 10px 30px rgba(20,35,25,0.08)",
                 }}
                 labelStyle={{ color: "#1e3a2f", fontWeight: 700 }}
@@ -97,7 +97,7 @@ export function AdminViewHoursChart() {
                 stroke="#1e3a2f"
                 strokeWidth={2.5}
                 fill="url(#viewHoursFill)"
-                activeDot={{ r: 5, fill: "#f0492e", stroke: "#efe9dd", strokeWidth: 2 }}
+                activeDot={{ r: 5, fill: "#f0492e", stroke: "#ffffff", strokeWidth: 2 }}
               />
             </AreaChart>
           </ResponsiveContainer>

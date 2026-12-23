@@ -31,7 +31,7 @@ export default function AdminLoginPage() {
     <main className="mx-auto flex w-full max-w-md flex-1 items-center px-4 py-16">
       <form
         onSubmit={onSubmit}
-        className="w-full space-y-5 rounded-2xl border border-slate-200 bg-[#efe9dd] p-6 shadow-sm"
+        className="w-full space-y-5 rounded-2xl border border-slate-200 bg-[#ffffff] p-6 shadow-sm"
       >
         <div className="space-y-3">
           <BrandLogo className="h-10" />
@@ -71,7 +71,7 @@ export default function AdminLoginPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full cursor-pointer rounded-lg bg-[#f0492e] px-4 py-2.5 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#f0492e] disabled:opacity-60"
+          className="w-full cursor-pointer rounded-lg bg-[#f0492e] px-4 py-2.5 text-sm font-bold text-[#ffffff] shadow-sm transition-colors hover:bg-[#f0492e] disabled:opacity-60"
         >
           {submitting ? "Signing in..." : "Sign in"}
         </button>

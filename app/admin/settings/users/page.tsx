@@ -177,7 +177,7 @@ export default function AdminUsersSettingsPage() {
           <button
             type="button"
             onClick={openCreate}
-            className="cursor-pointer rounded-lg bg-[#f0492e] px-4 py-2 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#f0492e]"
+            className="cursor-pointer rounded-lg bg-[#f0492e] px-4 py-2 text-sm font-bold text-[#ffffff] shadow-sm transition-colors hover:bg-[#f0492e]"
           >
             Add user
           </button>
@@ -187,7 +187,7 @@ export default function AdminUsersSettingsPage() {
       {formOpen ? (
         <form
           onSubmit={onSubmit}
-          className="space-y-4 rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-5 shadow-sm"
+          className="space-y-4 rounded-2xl border border-[#e5e7eb] bg-[#ffffff] p-5 shadow-sm"
         >
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-extrabold text-slate-900">
@@ -282,7 +282,7 @@ export default function AdminUsersSettingsPage() {
                     className={`cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-bold ${
                       checked
                         ? "border-[#1e3a2f] bg-[#1e3a2f]/10 text-[#1e3a2f]"
-                        : "border-slate-200 bg-[#efe9dd] text-slate-600"
+                        : "border-slate-200 bg-[#ffffff] text-slate-600"
                     }`}
                   >
                     <input
@@ -301,7 +301,7 @@ export default function AdminUsersSettingsPage() {
           <button
             type="submit"
             disabled={submitting || (editingId === null ? !canCreate : !canUpdate)}
-            className="cursor-pointer rounded-lg bg-[#1e3a2f] px-4 py-2.5 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#0d8539] disabled:opacity-60"
+            className="cursor-pointer rounded-lg bg-[#1e3a2f] px-4 py-2.5 text-sm font-bold text-[#ffffff] shadow-sm transition-colors hover:bg-[#0d8539] disabled:opacity-60"
           >
             {submitting ? "Saving..." : editingId === null ? "Create user" : "Save changes"}
           </button>
@@ -311,11 +311,11 @@ export default function AdminUsersSettingsPage() {
       {users === null ? (
         <p className="text-sm text-[#5C6B61]">Loading users...</p>
       ) : users.length === 0 && !error ? (
-        <div className="rounded-2xl border border-dashed border-[#e4ddd0] bg-[#efe9dd] px-6 py-12 text-center text-sm text-[#5C6B61]">
+        <div className="rounded-2xl border border-dashed border-[#e5e7eb] bg-[#ffffff] px-6 py-12 text-center text-sm text-[#5C6B61]">
           No users yet.
         </div>
       ) : users.length > 0 && canView ? (
-        <div className="overflow-x-auto rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-[#e5e7eb] bg-[#ffffff] shadow-sm">
           <table className="admin-table w-full text-left text-sm">
             <thead>
               <tr>

@@ -1,19 +1,33 @@
 "use client";
 
+import { Lock, Mail, User } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useEffect, useState } from "react";
 import { AuthSlideLink, AuthSlidePanel } from "@/components/auth-slide";
+import {
+  AuthField,
+  AuthSplitLayout,
+  PasswordInput,
+  Spinner,
+  authInputClass,
+  authPrimaryButtonClass,
+} from "@/components/auth-split-layout";
 import { BrandLogo } from "@/components/brand-logo";
 import { currentUser, joinBlms } from "@/lib/admin-auth";
-
-const fieldClass =
-  "mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:border-[#1e3a2f] focus:outline-none focus:ring-2 focus:ring-[#1e3a2f]";
 
 function safeNextPath(value: string | null): string {
   if (!value || !value.startsWith("/") || value.startsWith("//")) {
     return "/";
   }
   return value;
+}
+
+function CheckingSession() {
+  return (
+    <AuthSplitLayout>
+      <p className="text-sm text-slate-500">Checking session...</p>
+    </AuthSplitLayout>
+  );
 }
 
 function JoinForm() {
@@ -69,115 +83,100 @@ function JoinForm() {
   }
 
   if (!ready) {
-    return (
-      <main className="flex flex-1 items-center justify-center bg-[#efe9dd] px-4 py-16">
-        <p className="text-sm text-[#5C6B61]">Checking session...</p>
-      </main>
-    );
+    return <CheckingSession />;
   }
 
   return (
-    <main className="flex flex-1 items-center justify-center overflow-hidden bg-[#efe9dd] px-4 py-16">
+    <AuthSplitLayout>
       <AuthSlidePanel defaultFrom="right">
-        <form
-          onSubmit={onSubmit}
-          className="w-full space-y-5 rounded-2xl border border-[#e4ddd0] bg-white p-6 shadow-[0_16px_40px_rgba(30,58,47,0.08)]"
-        >
-        <div className="space-y-3">
-          <BrandLogo className="h-10" />
-          <div>
-            <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
-              Join <span className="text-[#1e3a2f]">Betasoft</span>
-            </h1>
-            <p className="text-xs text-slate-500">Create your student account</p>
-          </div>
+        <BrandLogo priority className="mx-auto mb-7 h-12" />
+
+        <div className="mb-7 text-center">
+          <h1 className="text-2xl! font-bold! leading-tight! tracking-tight text-slate-900! sm:text-3xl!">
+            Join Betasoft.lk
+          </h1>
+          <p className="mt-2 text-sm text-slate-500 sm:text-base">
+            Create your free student account and start learning today
+          </p>
         </div>
 
-        {error ? <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p> : null}
+        <form onSubmit={onSubmit} className="space-y-5">
+          {error ? (
+            <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p>
+          ) : null}
 
-        <label className="block text-sm font-semibold text-slate-700">
-          Name
-          <input
-            type="text"
-            required
-            autoComplete="name"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            className={fieldClass}
-          />
-        </label>
+          <AuthField id="name" label="Full name" icon={User}>
+            <input
+              id="name"
+              type="text"
+              required
+              autoComplete="name"
+              placeholder="Your name"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              className={authInputClass}
+            />
+          </AuthField>
 
-        <label className="block text-sm font-semibold text-slate-700">
-          Email
-          <input
-            type="email"
-            required
-            autoComplete="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            className={fieldClass}
-          />
-        </label>
+          <AuthField id="email" label="Email address" icon={Mail}>
+            <input
+              id="email"
+              type="email"
+              required
+              autoComplete="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              className={authInputClass}
+            />
+          </AuthField>
 
-        <label className="block text-sm font-semibold text-slate-700">
-          Password
-          <input
-            type="password"
-            required
-            minLength={8}
-            autoComplete="new-password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            className={fieldClass}
-          />
-        </label>
+          <AuthField id="password" label="Password" icon={Lock}>
+            <PasswordInput
+              id="password"
+              minLength={8}
+              autoComplete="new-password"
+              placeholder="At least 8 characters"
+              value={password}
+              onChange={setPassword}
+            />
+          </AuthField>
 
-        <label className="block text-sm font-semibold text-slate-700">
-          Confirm password
-          <input
-            type="password"
-            required
-            minLength={8}
-            autoComplete="new-password"
-            value={passwordConfirmation}
-            onChange={(event) => setPasswordConfirmation(event.target.value)}
-            className={fieldClass}
-          />
-        </label>
+          <AuthField id="password_confirmation" label="Confirm password" icon={Lock}>
+            <PasswordInput
+              id="password_confirmation"
+              minLength={8}
+              autoComplete="new-password"
+              placeholder="Re-enter your password"
+              value={passwordConfirmation}
+              onChange={setPasswordConfirmation}
+            />
+          </AuthField>
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full cursor-pointer rounded-lg bg-[#f0492e] px-4 py-2.5 text-sm font-bold text-[#efe9dd] shadow-sm transition-colors hover:bg-[#f0492e] disabled:opacity-60"
-        >
-          {submitting ? "Creating account..." : "Join BetasoftLK"}
-        </button>
+          <button type="submit" disabled={submitting} className={authPrimaryButtonClass}>
+            {submitting ? <Spinner /> : null}
+            {submitting ? "Creating account..." : "Join Betasoft.lk"}
+          </button>
+        </form>
 
-        <p className="text-center text-sm text-slate-500">
+        <p className="mt-7 text-center text-sm text-slate-500">
           Already have an account?{" "}
           <AuthSlideLink
             href={`/login?next=${encodeURIComponent(nextPath)}`}
             enterFrom="left"
-            className="font-semibold text-[#1e3a2f] hover:text-[#1e3a2f]"
+            className="ml-1 font-semibold text-slate-900 transition hover:text-[#F04E23]"
           >
-            Login
+            Sign in
           </AuthSlideLink>
         </p>
-        </form>
       </AuthSlidePanel>
-    </main>
+    </AuthSplitLayout>
   );
 }
 
 export default function JoinPage() {
   return (
-    <Suspense
-      fallback={
-        <main className="flex flex-1 items-center justify-center bg-[#efe9dd] px-4 py-16">
-          <p className="text-sm text-[#5C6B61]">Checking session...</p>
-        </main>
-      }
-    >
+    <Suspense fallback={<CheckingSession />}>
       <JoinForm />
     </Suspense>
   );

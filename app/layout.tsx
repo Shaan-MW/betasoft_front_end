@@ -44,8 +44,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BetasoftLK",
-  description: "BetasoftLK ICT Academy learning platform",
+  title: "Betasoft.lk",
+  description: "Betasoft.lk ICT Academy learning platform",
 };
 
 const fontVariables = [

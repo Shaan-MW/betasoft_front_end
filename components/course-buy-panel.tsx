@@ -63,7 +63,7 @@ export function CourseBuyPanel({ slug, price, lessonCount }: Props) {
         : null;
 
   return (
-    <aside className="rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-5 shadow-sm sm:p-6">
+    <aside className="rounded-2xl border border-[#e5e7eb] bg-[#ffffff] p-5 shadow-sm sm:p-6">
       <p className="text-xs font-bold uppercase tracking-wide text-[#f0492e]">Get access</p>
       <p className="mt-2 text-3xl font-extrabold tracking-tight text-[#1e3a2f]">
         LKR {money(price)}
@@ -84,13 +84,13 @@ export function CourseBuyPanel({ slug, price, lessonCount }: Props) {
             <div className="space-y-2">
               <Link
                 href={`/courses/${slug}/learn`}
-                className="flex w-full items-center justify-center rounded-xl bg-[#1e3a2f] px-4 py-3 text-sm font-bold text-[#efe9dd] transition hover:bg-[#1e3a2f]"
+                className="flex w-full items-center justify-center rounded-xl bg-[#1e3a2f] px-4 py-3 text-sm font-bold text-[#ffffff] transition hover:bg-[#1e3a2f]"
               >
                 Continue learning
               </Link>
               <Link
                 href="/my-courses"
-                className="flex w-full items-center justify-center rounded-xl border border-[#e4ddd0] bg-[#efe9dd] px-4 py-2.5 text-sm font-semibold text-[#1e3a2f] transition hover:border-[#1e3a2f]/40"
+                className="flex w-full items-center justify-center rounded-xl border border-[#e5e7eb] bg-[#ffffff] px-4 py-2.5 text-sm font-semibold text-[#1e3a2f] transition hover:border-[#1e3a2f]/40"
               >
                 My courses
               </Link>
@@ -104,7 +104,7 @@ export function CourseBuyPanel({ slug, price, lessonCount }: Props) {
             </p>
             <Link
               href={buyHref}
-              className="flex w-full items-center justify-center rounded-xl bg-[#f0492e] px-4 py-3 text-sm font-bold text-[#efe9dd] shadow-sm transition hover:bg-[#f0492e]"
+              className="flex w-full items-center justify-center rounded-xl bg-[#f0492e] px-4 py-3 text-sm font-bold text-[#ffffff] shadow-sm transition hover:bg-[#f0492e]"
             >
               Open payment voucher
             </Link>
@@ -112,7 +112,7 @@ export function CourseBuyPanel({ slug, price, lessonCount }: Props) {
         ) : (
           <Link
             href={signedIn ? buyHref : loginHref}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#f0492e] px-4 py-3 text-sm font-bold text-[#efe9dd] shadow-sm transition hover:bg-[#f0492e]"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#f0492e] px-4 py-3 text-sm font-bold text-[#ffffff] shadow-sm transition hover:bg-[#f0492e]"
           >
             <ShoppingCart className="h-4 w-4" />
             {signedIn ? "Buy this course" : "Sign in to buy"}
