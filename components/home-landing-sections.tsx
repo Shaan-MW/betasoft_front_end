@@ -63,37 +63,6 @@ const instructorSteps = [
   },
 ];
 
-const instructors = [
-  {
-    name: "Mr. Perera",
-    subject: "A/L ICT",
-    meta: "12 years · 9,800 students",
-    rating: 4.8,
-    tone: "bg-[#1e3a2f]",
-  },
-  {
-    name: "Ms. Silva",
-    subject: "O/L Science",
-    meta: "8 years · 4,100 students",
-    rating: 4.7,
-    tone: "bg-[#f0492e]",
-  },
-  {
-    name: "Mr. Kumar",
-    subject: "Mathematics",
-    meta: "15 years · 11,300 students",
-    rating: 4.9,
-    tone: "bg-[#1e3a2f]",
-  },
-  {
-    name: "Ms. Fernando",
-    subject: "English",
-    meta: "10 years · 6,200 students",
-    rating: 4.8,
-    tone: "bg-[#f0492e]",
-  },
-];
-
 const reviews = [
   {
     quote: "I scored 9 A’s after finishing the O/L path on BetasoftLK.",
@@ -235,49 +204,8 @@ export function HomeLandingSections() {
         </div>
       </section>
 
-      {/* Best instructors */}
-      <section className="bg-white py-14 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#1e3a2f] sm:text-3xl">
-              Our best instructors
-            </h2>
-            <p className="mt-2 text-sm text-[#5C6B61]">
-              Experienced teachers guiding Sri Lankan learners every day.
-            </p>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {instructors.map((person) => (
-              <article
-                key={person.name}
-                className="rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-5 shadow-[0_8px_24px_rgba(30,58,47,0.04)]"
-              >
-                <div
-                  className={`flex h-16 w-16 items-center justify-center rounded-full text-lg font-bold text-[#efe9dd] ${person.tone}`}
-                >
-                  {person.name
-                    .replace(/^Mr\.\s*|^Ms\.\s*/i, "")
-                    .split(/\s+/)
-                    .filter(Boolean)
-                    .slice(0, 2)
-                    .map((part) => part[0]?.toUpperCase() ?? "")
-                    .join("")}
-                </div>
-                <h3 className="mt-4 text-base font-bold text-[#1e3a2f]">{person.name}</h3>
-                <p className="mt-1 text-sm font-semibold text-[#f0492e]">{person.subject}</p>
-                <p className="mt-2 text-xs text-[#5C6B61]">{person.meta}</p>
-                <div className="mt-3">
-                  <Stars count={Math.round(person.rating)} />
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Reviews */}
-      <section className="bg-[#efe9dd] py-14 sm:py-16">
+      <section className="bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
             <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#1e3a2f] sm:text-3xl">
@@ -290,7 +218,7 @@ export function HomeLandingSections() {
             {reviews.map((review) => (
               <blockquote
                 key={review.name}
-                className="flex h-full flex-col rounded-2xl border border-[#e4ddd0] bg-white p-5 shadow-[0_8px_24px_rgba(30,58,47,0.04)]"
+                className="flex h-full flex-col rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-5 shadow-[0_8px_24px_rgba(30,58,47,0.04)]"
               >
                 <Stars count={review.rating} />
                 <p className="mt-4 flex-1 text-sm leading-relaxed text-[#1e3a2f]">
@@ -307,7 +235,7 @@ export function HomeLandingSections() {
       </section>
 
       {/* Contact / query */}
-      <section className="bg-white py-14 sm:py-16">
+      <section className="bg-[#efe9dd] py-14 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
           <div>
             <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#1e3a2f] sm:text-3xl">
@@ -331,7 +259,7 @@ export function HomeLandingSections() {
 
           <form
             onSubmit={onContactSubmit}
-            className="rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] p-5 shadow-[0_8px_24px_rgba(30,58,47,0.04)] sm:p-6"
+            className="rounded-2xl border border-[#e4ddd0] bg-white p-5 shadow-[0_8px_24px_rgba(30,58,47,0.04)] sm:p-6"
           >
             {contactSent ? (
               <p className="mb-4 rounded-lg bg-[#1e3a2f]/10 px-3 py-2 text-sm font-semibold text-[#1e3a2f]">

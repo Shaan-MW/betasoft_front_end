@@ -84,6 +84,54 @@ export async function joinBlms(input: JoinInput): Promise<void> {
   throw new Error(message);
 }
 
+export async function requestPasswordReset(email: string): Promise<string> {
+  await ensureCsrfCookie();
+
+  const response = await fetch(`${apiUrl}/forgot-password`, {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      "X-XSRF-TOKEN": xsrfToken(),
+    },
+    body: JSON.stringify({ email }),
+  });
+
+  if (!response.ok) {
+    throw new Error(await readApiError(response, "Could not send the reset link."));
+  }
+
+  const body = (await response.json()) as { status?: string };
+  return body.status ?? "We have emailed your password reset link.";
+}
+
+export type ResetPasswordInput = {
+  token: string;
+  email: string;
+  password: string;
+  password_confirmation: string;
+};
+
+export async function resetPassword(input: ResetPasswordInput): Promise<void> {
+  await ensureCsrfCookie();
+
+  const response = await fetch(`${apiUrl}/reset-password`, {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      "X-XSRF-TOKEN": xsrfToken(),
+    },
+    body: JSON.stringify(input),
+  });
+
+  if (!response.ok) {
+    throw new Error(await readApiError(response, "Could not reset your password."));
+  }
+}
+
 export type AuthUser = {
   id: number;
   name: string;

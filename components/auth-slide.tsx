@@ -2,17 +2,20 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { MouseEvent, ReactNode, useState } from "react";
+import { MouseEvent, ReactNode, useLayoutEffect, useRef } from "react";
 
 const SLIDE_KEY = "betasoft-auth-slide";
 const EXIT_MS = 280;
+const SLIDE_CLASSES = [
+  "auth-slide-from-left",
+  "auth-slide-from-right",
+  "auth-slide-exit-left",
+  "auth-slide-exit-right",
+];
 
 type SlideDir = "left" | "right";
 
 function readEnterDir(fallback: SlideDir): SlideDir {
-  if (typeof window === "undefined") {
-    return fallback;
-  }
   const stored = window.sessionStorage.getItem(SLIDE_KEY);
   window.sessionStorage.removeItem(SLIDE_KEY);
   if (stored === "left" || stored === "right") {
@@ -30,15 +33,28 @@ export function AuthSlidePanel({
   defaultFrom?: SlideDir;
   className?: string;
 }) {
-  const [enterFrom] = useState<SlideDir>(() => readEnterDir(defaultFrom));
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // Cache Components keeps this page mounted but hidden after navigating away, so the
+  // slide classes are reset every time the panel becomes visible again.
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) {
+      return;
+    }
+
+    const enterFrom = readEnterDir(defaultFrom);
+    panel.classList.remove(...SLIDE_CLASSES);
+    void panel.offsetWidth;
+    panel.classList.add(enterFrom === "left" ? "auth-slide-from-left" : "auth-slide-from-right");
+
+    return () => {
+      panel.classList.remove(...SLIDE_CLASSES);
+    };
+  }, [defaultFrom]);
 
   return (
-    <div
-      data-auth-panel=""
-      className={`w-full max-w-md ${
-        enterFrom === "left" ? "auth-slide-from-left" : "auth-slide-from-right"
-      } ${className}`}
-    >
+    <div ref={panelRef} data-auth-panel="" className={`w-full max-w-md ${className}`}>
       {children}
     </div>
   );
@@ -73,7 +89,7 @@ export function AuthSlideLink({
     event.preventDefault();
     window.sessionStorage.setItem(SLIDE_KEY, enterFrom);
 
-    const panel = document.querySelector<HTMLElement>("[data-auth-panel]");
+    const panel = event.currentTarget.closest<HTMLElement>("[data-auth-panel]");
     // Exit opposite to where the next page enters
     const exitTo: SlideDir = enterFrom === "right" ? "left" : "right";
     if (panel) {

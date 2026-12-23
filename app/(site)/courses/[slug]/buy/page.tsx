@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { FormEvent, Suspense, useEffect, useRef, useState } from "react";
@@ -11,7 +10,7 @@ import {
   Printer,
   Upload,
 } from "lucide-react";
-import { BrandName } from "@/components/brand-name";
+import { BrandLogo } from "@/components/brand-logo";
 import { currentUser } from "@/lib/admin-auth";
 import {
   createPaymentVoucher,
@@ -188,18 +187,11 @@ function CourseBuyContent() {
                 <p className="text-xs font-bold uppercase tracking-wide text-[#1e3a2f]">
                   Payment voucher
                 </p>
-                <h1 className="mt-1 text-2xl font-extrabold tracking-tight">
-                  <BrandName />
+                <h1 className="mt-2">
+                  <BrandLogo className="h-11" />
                 </h1>
-                <p className="mt-1 text-sm text-[#5C6B61]">Bank transfer enrollment voucher</p>
+                <p className="mt-2 text-sm text-[#5C6B61]">Bank transfer enrollment voucher</p>
               </div>
-              <Image
-                src="/main_logo.png"
-                alt="Betasoft"
-                width={56}
-                height={56}
-                className="h-14 w-14 object-contain"
-              />
             </div>
           </div>
 

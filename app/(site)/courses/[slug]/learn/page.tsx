@@ -14,10 +14,11 @@ import { currentUser } from "@/lib/admin-auth";
 import {
   getLearnCourse,
   saveVideoProgress,
-  youtubeEmbedUrl,
+  youtubeVideoId,
   type LearnCourse,
   type LearnVideo,
 } from "@/lib/learn";
+import { YouTubePlayer } from "@/components/youtube-player";
 
 function formatDuration(seconds: number | null) {
   if (!seconds || seconds <= 0) return null;
@@ -51,6 +52,7 @@ function CourseLearnContent() {
   const lastSavedRef = useRef(0);
   const watchedRef = useRef(0);
   const activeVideoRef = useRef<LearnVideo | null>(null);
+  const youtubeTimeRef = useRef(0);
 
   useEffect(() => {
     let active = true;
@@ -102,13 +104,18 @@ function CourseLearnContent() {
     return flatVideos(course).find((video) => video.id === activeVideoId) ?? null;
   }, [activeVideoId, course]);
 
-  const youtubeUrl = activeVideo ? youtubeEmbedUrl(activeVideo.video_path) : null;
+  const youtubeId = activeVideo ? youtubeVideoId(activeVideo.video_path) : null;
 
   useEffect(() => {
     activeVideoRef.current = activeVideo;
     watchedRef.current = activeVideo?.progress.watched_seconds ?? 0;
     lastSavedRef.current = activeVideo?.progress.watched_seconds ?? 0;
   }, [activeVideo]);
+
+  const activeVideoKey = activeVideo?.id;
+  useEffect(() => {
+    youtubeTimeRef.current = activeVideoRef.current?.progress.watched_seconds ?? 0;
+  }, [activeVideoKey]);
 
   async function applyProgress(
     videoId: number,
@@ -209,21 +216,17 @@ function CourseLearnContent() {
       Math.max(
         activeVideo.progress.watched_seconds,
         duration,
-        Math.floor(videoRef.current?.currentTime ?? 0)
+        Math.floor(videoRef.current?.currentTime ?? youtubeTimeRef.current)
       ),
       duration
     );
     await applyProgress(activeVideo.id, watched, true);
   }
 
-  function onTimeUpdate() {
-    const el = videoRef.current;
-    if (!el || !activeVideo) return;
+  function reportWatchTime(seconds: number) {
+    if (!activeVideo) return;
 
-    const current = cappedWatchSeconds(
-      Math.floor(el.currentTime),
-      activeVideo.duration_seconds
-    );
+    const current = cappedWatchSeconds(Math.floor(seconds), activeVideo.duration_seconds);
     if (current - lastSavedRef.current < 8 && current !== 0) {
       return;
     }
@@ -233,23 +236,34 @@ function CourseLearnContent() {
     void applyProgress(activeVideo.id, current);
   }
 
-  function onVideoEnded() {
+  function onTimeUpdate() {
+    const el = videoRef.current;
+    if (!el) return;
+    reportWatchTime(el.currentTime);
+  }
+
+  function onYouTubeTime(seconds: number) {
+    youtubeTimeRef.current = Math.floor(seconds);
+    reportWatchTime(seconds);
+  }
+
+  function finishVideo(playerDuration: number) {
     if (!activeVideo) return;
     const duration = activeVideo.duration_seconds ?? 0;
     const watched = cappedWatchSeconds(
-      Math.max(
-        Math.floor(videoRef.current?.duration ?? 0),
-        duration,
-        activeVideo.progress.watched_seconds
-      ),
+      Math.max(Math.floor(playerDuration), duration, activeVideo.progress.watched_seconds),
       duration
     );
     void applyProgress(activeVideo.id, watched, true);
   }
 
+  function onVideoEnded() {
+    finishVideo(videoRef.current?.duration ?? 0);
+  }
+
   useEffect(() => {
     const el = videoRef.current;
-    if (!el || !activeVideo || youtubeUrl) return;
+    if (!el || !activeVideo || youtubeId) return;
 
     const startAt = cappedWatchSeconds(
       activeVideo.progress.watched_seconds,
@@ -265,33 +279,7 @@ function CourseLearnContent() {
       el.addEventListener("loadedmetadata", onLoaded);
       return () => el.removeEventListener("loadedmetadata", onLoaded);
     }
-  }, [activeVideo, youtubeUrl]);
-
-  // YouTube embeds don't expose playback time — accumulate against duration while active.
-  useEffect(() => {
-    if (!activeVideo || !youtubeUrl || activeVideo.progress.is_completed) return;
-
-    const duration = activeVideo.duration_seconds;
-    if (!duration || duration <= 0) return;
-
-    const tickMs = 8000;
-    const interval = window.setInterval(() => {
-      if (document.visibilityState === "hidden") return;
-
-      const video = activeVideoRef.current;
-      if (!video || video.id !== activeVideo.id || video.progress.is_completed) return;
-
-      const next = cappedWatchSeconds(watchedRef.current + tickMs / 1000, duration);
-      if (next <= watchedRef.current) return;
-
-      watchedRef.current = next;
-      lastSavedRef.current = next;
-      const complete = next >= Math.ceil(duration * 0.9);
-      void applyProgress(video.id, next, complete || undefined);
-    }, tickMs);
-
-    return () => window.clearInterval(interval);
-  }, [activeVideo?.id, activeVideo?.progress.is_completed, activeVideo?.duration_seconds, youtubeUrl]);
+  }, [activeVideo, youtubeId]);
 
   if (loading) {
     return (
@@ -382,14 +370,22 @@ function CourseLearnContent() {
           <section className="overflow-hidden rounded-2xl border border-[#e4ddd0] bg-[#efe9dd] shadow-sm">
             <div className="aspect-video bg-black">
               {activeVideo ? (
-                youtubeUrl ? (
-                  <iframe
+                youtubeId ? (
+                  <YouTubePlayer
                     key={activeVideo.id}
+                    videoId={youtubeId}
                     title={activeVideo.title}
-                    src={youtubeUrl}
-                    className="h-full w-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
+                    poster={activeVideo.thumbnail_url}
+                    startSeconds={
+                      !activeVideo.progress.is_completed &&
+                      activeVideo.progress.watched_seconds > 0 &&
+                      (!activeVideo.duration_seconds ||
+                        activeVideo.progress.watched_seconds < activeVideo.duration_seconds - 2)
+                        ? activeVideo.progress.watched_seconds
+                        : 0
+                    }
+                    onTime={onYouTubeTime}
+                    onEnded={finishVideo}
                   />
                 ) : (
                   // eslint-disable-next-line jsx-a11y/media-has-caption
@@ -444,11 +440,6 @@ function CourseLearnContent() {
                   )}
                 </div>
 
-                {youtubeUrl ? (
-                  <p className="rounded-xl border border-[#e4ddd0] bg-[#efe9dd] px-3 py-2 text-xs text-[#5C6B61]">
-                    YouTube lessons: use <strong>Mark complete</strong> when you finish watching.
-                  </p>
-                ) : null}
               </div>
             ) : null}
           </section>

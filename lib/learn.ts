@@ -105,32 +105,32 @@ export async function saveVideoProgress(
   return (await response.json()) as VideoProgressState & { video_id: number };
 }
 
-export function youtubeEmbedUrl(url: string): string | null {
+export function youtubeVideoId(url: string): string | null {
+  let id: string | null = null;
+
   try {
     const parsed = new URL(url);
-    const host = parsed.hostname.replace(/^www\./, "");
+    const host = parsed.hostname.replace(/^(www|m)\./, "");
 
     if (host === "youtu.be") {
-      const id = parsed.pathname.replace("/", "");
-      return id ? `https://www.youtube.com/embed/${id}` : null;
-    }
-
-    if (host === "youtube.com" || host === "m.youtube.com") {
-      const id = parsed.searchParams.get("v");
-      if (id) {
-        return `https://www.youtube.com/embed/${id}`;
-      }
-      const parts = parsed.pathname.split("/").filter(Boolean);
-      if (parts[0] === "embed" && parts[1]) {
-        return `https://www.youtube.com/embed/${parts[1]}`;
-      }
-      if (parts[0] === "shorts" && parts[1]) {
-        return `https://www.youtube.com/embed/${parts[1]}`;
+      id = parsed.pathname.split("/").filter(Boolean)[0] ?? null;
+    } else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+      id = parsed.searchParams.get("v");
+      if (!id) {
+        const parts = parsed.pathname.split("/").filter(Boolean);
+        if (["embed", "shorts", "live", "v"].includes(parts[0] ?? "") && parts[1]) {
+          id = parts[1];
+        }
       }
     }
   } catch {
     return null;
   }
 
-  return null;
+  return id && /^[A-Za-z0-9_-]{6,20}$/.test(id) ? id : null;
+}
+
+export function youtubeEmbedUrl(url: string): string | null {
+  const id = youtubeVideoId(url);
+  return id ? `https://www.youtube.com/embed/${id}` : null;
 }

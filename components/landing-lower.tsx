@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BrandLogo } from "@/components/brand-logo";
 import {
   Award,
   CircleDollarSign,
@@ -272,8 +273,10 @@ export function SiteFooter() {
     <footer className="bg-[#1e3a2f] py-12 text-sm text-[#efe9dd]/70">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:grid-cols-2 sm:px-6 md:grid-cols-5 lg:px-8">
         <div>
-          <p className="font-bold text-[#efe9dd]">BetasoftLK</p>
-          <p className="mt-2">Learn every subject, in your language.</p>
+          <span className="inline-flex rounded-xl bg-[#efe9dd] px-3 py-2">
+            <BrandLogo className="h-8" />
+          </span>
+          <p className="mt-3">Learn every subject, in your language.</p>
         </div>
         <div>
           <p className="mb-2 font-bold text-[#efe9dd]">Company</p>

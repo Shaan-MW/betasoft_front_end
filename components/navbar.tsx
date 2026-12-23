@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { currentUser, logout, type AuthUser } from "@/lib/admin-auth";
 import { listPublishedCourses, type PublicCourse } from "@/lib/courses";
-import { BrandName } from "@/components/brand-name";
+import { BrandLogo } from "@/components/brand-logo";
 import { TopLoadingBar } from "@/components/top-loading-bar";
 
 const exploreLinks = [
@@ -225,16 +224,8 @@ export function Navbar() {
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-4 lg:gap-8">
           <div className="flex shrink-0 items-center gap-5 lg:gap-8">
-            <a href="/" className="flex min-w-0 items-center gap-3">
-              <Image
-                src="/main_logo.png"
-                alt="Betasoft logo"
-                width={52}
-                height={52}
-                priority
-                className="h-12 w-12 shrink-0 rounded-full object-cover sm:h-[3.25rem] sm:w-[3.25rem]"
-              />
-              <BrandName className="whitespace-nowrap text-xl font-extrabold tracking-tight sm:text-2xl" />
+            <a href="/" aria-label="Betasoft home" className="flex min-w-0 items-center">
+              <BrandLogo priority className="h-9 shrink-0 sm:h-11" />
             </a>
 
             <div ref={exploreRef} className="relative hidden sm:block">

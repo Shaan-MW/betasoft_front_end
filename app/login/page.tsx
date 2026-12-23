@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useEffect, useState } from "react";
 import { AuthSlideLink, AuthSlidePanel } from "@/components/auth-slide";
-import { BrandName } from "@/components/brand-name";
+import { BrandLogo } from "@/components/brand-logo";
 import { currentUser, loginCustomer } from "@/lib/admin-auth";
 
 function safeNextPath(value: string | null): string {
@@ -103,20 +103,11 @@ function CustomerLoginForm() {
           onSubmit={onSubmit}
           className="w-full space-y-5 rounded-2xl border border-[#e4ddd0] bg-white p-6 shadow-[0_16px_40px_rgba(30,58,47,0.08)]"
         >
-          <div className="flex items-center gap-2.5">
-            <Image
-              src="/main_logo.png"
-              alt="Betasoft logo"
-              width={52}
-              height={52}
-              className="h-12 w-12 object-contain"
-            />
-            <div>
-              <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
-                Sign <span className="text-[#1e3a2f]">in</span>
-              </h1>
-              <BrandName className="text-sm font-bold" />
-            </div>
+          <div className="space-y-3">
+            <BrandLogo className="h-10" />
+            <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
+              Sign <span className="text-[#1e3a2f]">in</span>
+            </h1>
           </div>
 
           {error ? (
@@ -146,6 +137,12 @@ function CustomerLoginForm() {
               className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:border-[#1e3a2f] focus:outline-none focus:ring-2 focus:ring-[#1e3a2f]"
             />
           </label>
+
+          <p className="-mt-2 text-right text-sm">
+            <Link href="/forgot-password" className="font-semibold text-[#1e3a2f] hover:text-[#1e3a2f]">
+              Forgot password?
+            </Link>
+          </p>
 
           <button
             type="submit"

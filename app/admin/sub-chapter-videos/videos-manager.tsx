@@ -14,7 +14,8 @@ import {
   type SubChapter,
   type SubChapterVideo,
 } from "@/lib/admin-auth";
-import { youtubeEmbedUrl } from "@/lib/learn";
+import { youtubeVideoId } from "@/lib/learn";
+import { YouTubePlayer } from "@/components/youtube-player";
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -31,13 +32,6 @@ function formatDuration(seconds: number | null) {
 function mediaUrl(path: string) {
   if (path.startsWith("http://") || path.startsWith("https://")) return path;
   return `${apiUrl}${path.startsWith("/") ? path : `/${path}`}`;
-}
-
-function previewEmbedUrl(path: string) {
-  const youtube = youtubeEmbedUrl(path);
-  if (!youtube) return null;
-  const joiner = youtube.includes("?") ? "&" : "?";
-  return `${youtube}${joiner}autoplay=1&rel=0`;
 }
 
 export function VideosManager() {
@@ -552,14 +546,13 @@ export function VideosManager() {
             </div>
 
             <div className="aspect-video bg-black">
-              {previewEmbedUrl(previewVideo.video_path) ? (
-                <iframe
+              {youtubeVideoId(previewVideo.video_path) ? (
+                <YouTubePlayer
                   key={previewVideo.id}
+                  videoId={youtubeVideoId(previewVideo.video_path) ?? ""}
                   title={previewVideo.title}
-                  src={previewEmbedUrl(previewVideo.video_path) ?? undefined}
-                  className="h-full w-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
+                  poster={previewVideo.thumbnail_url}
+                  autoplay
                 />
               ) : (
                 // eslint-disable-next-line jsx-a11y/media-has-caption

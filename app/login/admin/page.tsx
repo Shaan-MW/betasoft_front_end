@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
-import { BrandName } from "@/components/brand-name";
+import { BrandLogo } from "@/components/brand-logo";
 import { loginAdmin } from "@/lib/admin-auth";
 
 export default function AdminLoginPage() {
@@ -34,20 +33,11 @@ export default function AdminLoginPage() {
         onSubmit={onSubmit}
         className="w-full space-y-5 rounded-2xl border border-slate-200 bg-[#efe9dd] p-6 shadow-sm"
       >
-        <div className="flex items-center gap-2.5">
-          <Image
-            src="/main_logo.png"
-            alt="Betasoft logo"
-            width={52}
-            height={52}
-            className="h-12 w-12 object-contain"
-          />
-          <div>
-            <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
-              Admin <span className="text-[#1e3a2f]">sign in</span>
-            </h1>
-            <BrandName className="text-sm font-bold" />
-          </div>
+        <div className="space-y-3">
+          <BrandLogo className="h-10" />
+          <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
+            Admin <span className="text-[#1e3a2f]">sign in</span>
+          </h1>
         </div>
 
         {error ? (

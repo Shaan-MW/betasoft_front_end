@@ -29,7 +29,7 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
-import { BrandName } from "@/components/brand-name";
+import { BrandLogo } from "@/components/brand-logo";
 import { currentUser, logout, type AuthUser } from "@/lib/admin-auth";
 import { TopLoadingBar } from "@/components/top-loading-bar";
 
@@ -353,21 +353,22 @@ function SidebarBrand({ collapsed }: { collapsed: boolean }) {
     <Link
       href="/admin"
       title="BetasoftLK"
-      className={`flex items-center px-1 text-left ${collapsed ? "justify-center" : "gap-3"}`}
+      className="flex items-center justify-center px-1 text-left"
     >
-      <span className="flex shrink-0 rounded-full bg-[#efe9dd] p-1">
-        <Image
-          src="/main_logo.png"
-          alt="BetasoftLK logo"
-          width={52}
-          height={52}
-          className="h-12 w-12 rounded-full object-cover"
-        />
-      </span>
       {collapsed ? (
-        <span className="sr-only">BetasoftLK</span>
+        <span className="flex shrink-0 rounded-full bg-[#efe9dd] p-1">
+          <Image
+            src="/main_logo.png"
+            alt="Betasoft"
+            width={52}
+            height={52}
+            className="h-10 w-10 rounded-full object-cover"
+          />
+        </span>
       ) : (
-        <BrandName className="min-w-0 text-xl font-extrabold leading-none tracking-tight" />
+        <span className="flex rounded-xl bg-[#efe9dd] px-3 py-2">
+          <BrandLogo className="h-9" />
+        </span>
       )}
     </Link>
   );
@@ -375,17 +376,8 @@ function SidebarBrand({ collapsed }: { collapsed: boolean }) {
 
 function Brand() {
   return (
-    <Link href="/admin" className="flex min-w-0 items-center gap-2.5">
-      <span className="flex shrink-0 rounded-full bg-[#efe9dd] p-0.5 shadow-sm ring-1 ring-[#e4ddd0]">
-        <Image
-          src="/main_logo.png"
-          alt="BetasoftLK logo"
-          width={44}
-          height={44}
-          className="h-11 w-11 rounded-full object-cover"
-        />
-      </span>
-      <BrandName className="truncate text-lg font-extrabold tracking-tight" />
+    <Link href="/admin" className="flex min-w-0 items-center">
+      <BrandLogo className="h-9" />
     </Link>
   );
 }

@@ -1,10 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useEffect, useState } from "react";
 import { AuthSlideLink, AuthSlidePanel } from "@/components/auth-slide";
-import { BrandName } from "@/components/brand-name";
+import { BrandLogo } from "@/components/brand-logo";
 import { currentUser, joinBlms } from "@/lib/admin-auth";
 
 const fieldClass =
@@ -84,17 +83,11 @@ function JoinForm() {
           onSubmit={onSubmit}
           className="w-full space-y-5 rounded-2xl border border-[#e4ddd0] bg-white p-6 shadow-[0_16px_40px_rgba(30,58,47,0.08)]"
         >
-        <div className="flex items-center gap-2.5">
-          <Image
-            src="/main_logo.png"
-            alt="Betasoft logo"
-            width={52}
-            height={52}
-            className="h-12 w-12 object-contain"
-          />
+        <div className="space-y-3">
+          <BrandLogo className="h-10" />
           <div>
             <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
-              Join <BrandName className="text-xl" />
+              Join <span className="text-[#1e3a2f]">Betasoft</span>
             </h1>
             <p className="text-xs text-slate-500">Create your student account</p>
           </div>
