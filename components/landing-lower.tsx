@@ -273,9 +273,7 @@ export function SiteFooter() {
     <footer className="bg-[#1e3a2f] py-12 text-sm text-[#ffffff]/70">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 sm:px-6 md:grid-cols-5 lg:px-8">
         <div className="col-span-2 md:col-span-1">
-          <span className="inline-flex rounded-xl bg-[#ffffff] px-3 py-2">
-            <BrandLogo className="h-8" />
-          </span>
+          <BrandLogo className="h-9" />
           <p className="mt-3">Learn every subject, in your language.</p>
         </div>
         <div>
