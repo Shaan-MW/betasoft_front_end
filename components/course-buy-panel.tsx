@@ -57,7 +57,7 @@ export function CourseBuyPanel({ slug, price, lessonCount }: Props) {
 
   const pendingLabel =
     status === "awaiting_confirmation"
-      ? "Slip submitted — waiting for confirmation"
+      ? "Slip submitted - waiting for confirmation"
       : status === "pending_payment" || status === "rejected"
         ? "Payment voucher ready"
         : null;

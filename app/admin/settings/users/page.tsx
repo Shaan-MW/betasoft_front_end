@@ -228,9 +228,10 @@ export default function AdminUsersSettingsPage() {
               />
             </label>
             <label className="block text-sm font-semibold text-slate-700">
-              Phone
+              Phone (Sri Lankan mobile)
               <input
                 type="text"
+                placeholder="077 123 4567"
                 value={phone}
                 onChange={(event) => setPhone(event.target.value)}
                 className={fieldClass}

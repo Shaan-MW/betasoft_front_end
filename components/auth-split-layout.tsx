@@ -1,5 +1,6 @@
 "use client";
 
+import { CONTACT_EMAIL } from "@/lib/contact";
 import Link from "next/link";
 import { ReactNode, useState } from "react";
 import { ArrowLeft, Eye, EyeOff, type LucideIcon } from "lucide-react";
@@ -116,7 +117,7 @@ export function AuthSplitLayout({ children }: { children: ReactNode }) {
             <Link href="/privacy" className="transition hover:text-slate-600">
               Privacy
             </Link>
-            <a href="mailto:hello@betasoft.lk" className="transition hover:text-slate-600">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="transition hover:text-slate-600">
               Help Center
             </a>
           </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Lock, Mail, User } from "lucide-react";
+import { Home, Lock, Mail, Phone, User } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useEffect, useState } from "react";
 import { AuthSlideLink, AuthSlidePanel } from "@/components/auth-slide";
@@ -14,6 +14,7 @@ import {
 } from "@/components/auth-split-layout";
 import { BrandLogo } from "@/components/brand-logo";
 import { currentUser, joinBlms } from "@/lib/admin-auth";
+import { PHONE_ERROR, normalizeSriLankanPhone } from "@/lib/phone";
 
 function safeNextPath(value: string | null): string {
   if (!value || !value.startsWith("/") || value.startsWith("//")) {
@@ -36,6 +37,8 @@ function JoinForm() {
   const nextPath = safeNextPath(searchParams.get("next"));
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirmation, setPasswordConfirmation] = useState("");
   const [error, setError] = useState("");
@@ -65,12 +68,20 @@ function JoinForm() {
       return;
     }
 
+    const normalizedPhone = normalizeSriLankanPhone(phone);
+    if (!normalizedPhone) {
+      setError(PHONE_ERROR);
+      return;
+    }
+
     setSubmitting(true);
 
     try {
       await joinBlms({
         name,
         email,
+        phone: normalizedPhone,
+        address,
         password,
         password_confirmation: passwordConfirmation,
       });
@@ -95,9 +106,6 @@ function JoinForm() {
           <h1 className="text-2xl! font-bold! leading-tight! tracking-tight text-slate-900! sm:text-3xl!">
             Join Betasoft.lk
           </h1>
-          <p className="mt-2 text-sm text-slate-500 sm:text-base">
-            Create your free student account and start learning today
-          </p>
         </div>
 
         <form onSubmit={onSubmit} className="space-y-5">
@@ -131,6 +139,33 @@ function JoinForm() {
             />
           </AuthField>
 
+          <AuthField id="phone" label="Phone number" icon={Phone}>
+            <input
+              id="phone"
+              type="tel"
+              required
+              maxLength={20}
+              autoComplete="tel"
+              placeholder="077 123 4567"
+              value={phone}
+              onChange={(event) => setPhone(event.target.value)}
+              className={authInputClass}
+            />
+          </AuthField>
+
+          <AuthField id="address" label="Address" icon={Home}>
+            <input
+              id="address"
+              type="text"
+              required
+              maxLength={500}
+              autoComplete="street-address"
+              placeholder="House no, street, city"
+              value={address}
+              onChange={(event) => setAddress(event.target.value)}
+              className={authInputClass}
+            />
+          </AuthField>
           <AuthField id="password" label="Password" icon={Lock}>
             <PasswordInput
               id="password"

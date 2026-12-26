@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 import {
@@ -7,13 +8,17 @@ import {
   CheckCircle2,
   CreditCard,
   GraduationCap,
+  MapPin,
   MessageSquare,
+  Phone,
   PlayCircle,
   Send,
   Star,
   Upload,
   Users,
 } from "lucide-react";
+import { LocationMap } from "@/components/location-map";
+import { CONTACT_ADDRESS_LINES, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/lib/contact";
 
 type JoinRole = "student" | "instructor";
 
@@ -131,7 +136,7 @@ export function HomeLandingSections() {
                 How to join
               </h2>
               <p className="mt-2 max-w-xl text-sm text-[#5C6B61]">
-                Choose your path — the steps update for students or instructors.
+                Choose your path - the steps update for students or instructors.
               </p>
             </div>
 
@@ -248,22 +253,59 @@ export function HomeLandingSections() {
             <ul className="mt-6 space-y-3 text-sm text-[#1e3a2f]">
               <li className="flex items-center gap-2 font-semibold">
                 <MessageSquare className="h-4 w-4 text-[#f0492e]" />
-                hello@betasoft.lk
+                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-[#f0492e]">
+                  {CONTACT_EMAIL}
+                </a>
+              </li>
+              <li className="flex items-center gap-2 font-semibold">
+                <Phone className="h-4 w-4 text-[#f0492e]" />
+                <a href={`tel:${CONTACT_PHONE_HREF}`} className="hover:text-[#f0492e]">
+                  {CONTACT_PHONE}
+                </a>
+              </li>
+              <li className="flex items-start gap-2 font-semibold">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#f0492e]" />
+                <address className="not-italic">
+                  {CONTACT_ADDRESS_LINES.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </address>
               </li>
               <li className="flex items-center gap-2 font-semibold">
                 <CheckCircle2 className="h-4 w-4 text-[#1e3a2f]" />
                 Usually replies within one working day
               </li>
             </ul>
+
+            <LocationMap className="mt-6 max-w-md" />
           </div>
 
           <form
             onSubmit={onContactSubmit}
             className="rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-[0_8px_24px_rgba(30,58,47,0.04)] sm:p-6"
           >
+            <Image
+              src="/customer-service.png"
+              alt="Betasoft support"
+              width={1024}
+              height={1024}
+              className="mx-auto mb-4 h-20 w-20"
+            />
+
+            <div className="mb-5 text-center">
+              <h3 className="font-heading text-xl font-extrabold tracking-tight text-[#1e3a2f] sm:text-2xl">
+                Send your query
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-[#5C6B61]">
+                Tell us what you need help with and we&apos;ll reply by email.
+              </p>
+            </div>
+
             {contactSent ? (
               <p className="mb-4 rounded-lg bg-[#1e3a2f]/10 px-3 py-2 text-sm font-semibold text-[#1e3a2f]">
-                Thanks — your query was sent. We&apos;ll reply soon.
+                Thanks - your query was sent. We&apos;ll reply soon.
               </p>
             ) : null}
 

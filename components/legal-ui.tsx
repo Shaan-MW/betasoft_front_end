@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowLeft, Info } from "lucide-react";
+import { CONTACT_ADDRESS_LINES, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/lib/contact";
 
-export const CONTACT_EMAIL = "hello@betasoft.lk";
+export { CONTACT_EMAIL };
 
 export type LegalSection = { id: string; title: string };
 
@@ -76,6 +77,29 @@ export function ContactTable() {
         <dt className="font-semibold text-slate-800">Support email</dt>
         <dd className="col-span-2">
           <EmailLink />
+        </dd>
+      </div>
+      <div className="grid grid-cols-3 gap-4 px-4 py-3 sm:px-5">
+        <dt className="font-semibold text-slate-800">Phone</dt>
+        <dd className="col-span-2">
+          <a
+            href={`tel:${CONTACT_PHONE_HREF}`}
+            className="font-semibold text-[#1e3a2f] underline underline-offset-2 hover:text-[#f0492e]"
+          >
+            {CONTACT_PHONE}
+          </a>
+        </dd>
+      </div>
+      <div className="grid grid-cols-3 gap-4 px-4 py-3 sm:px-5">
+        <dt className="font-semibold text-slate-800">Address</dt>
+        <dd className="col-span-2">
+          <address className="not-italic">
+            {CONTACT_ADDRESS_LINES.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </address>
         </dd>
       </div>
     </dl>

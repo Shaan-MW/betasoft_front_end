@@ -200,7 +200,7 @@ export async function LandingHome() {
               Offering premier online learning opportunities
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#5C6B61]">
-              Betasoft.lk brings classroom-quality teaching to every district — with teachers who
+              Betasoft.lk brings classroom-quality teaching to every district - with teachers who
               know the local syllabus and students who need flexible hours.
             </p>
             <ul className="mt-6 space-y-3">

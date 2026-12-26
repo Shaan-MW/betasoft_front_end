@@ -117,7 +117,7 @@ export default function CoursesPage({ searchParams }: { searchParams: SearchPara
             All published courses
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[#5C6B61] sm:text-base">
-            Find the right course by grade and medium — Sinhala, Tamil or English.
+            Find the right course by grade and medium - Sinhala, Tamil or English.
           </p>
         </div>
 

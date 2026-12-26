@@ -3,12 +3,16 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { BrandLogo } from "@/components/brand-logo";
+import { CONTACT_ADDRESS_LINES, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/lib/contact";
 import {
   Award,
   CircleDollarSign,
   Infinity,
   Languages,
+  Mail,
+  MapPin,
   MessageCircle,
+  Phone,
   SignalLow,
   type LucideIcon,
 } from "lucide-react";
@@ -278,7 +282,11 @@ export function SiteFooter() {
         </div>
         <div>
           <p className="mb-2 font-bold text-[#ffffff]">Company</p>
-          <p>About</p>
+          <p>
+            <Link href="/about" className="transition hover:text-white">
+              About
+            </Link>
+          </p>
           <p>Contact</p>
         </div>
         <div>
@@ -331,6 +339,26 @@ export function SiteFooter() {
           </p>
           <p>Newsletter</p>
         </div>
+      </div>
+      <div className="mx-auto mt-10 flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 border-t border-[#ffffff]/15 px-4 pt-6 text-sm sm:px-6 lg:px-8">
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="inline-flex items-center gap-2 transition hover:text-white"
+        >
+          <Mail className="h-4 w-4 shrink-0 text-[#f0492e]" aria-hidden="true" />
+          {CONTACT_EMAIL}
+        </a>
+        <a
+          href={`tel:${CONTACT_PHONE_HREF}`}
+          className="inline-flex items-center gap-2 transition hover:text-white"
+        >
+          <Phone className="h-4 w-4 shrink-0 text-[#f0492e]" aria-hidden="true" />
+          {CONTACT_PHONE}
+        </a>
+        <address className="inline-flex items-center gap-2 not-italic">
+          <MapPin className="h-4 w-4 shrink-0 text-[#f0492e]" aria-hidden="true" />
+          {CONTACT_ADDRESS_LINES.join(", ")}
+        </address>
       </div>
     </footer>
   );

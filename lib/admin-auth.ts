@@ -54,6 +54,8 @@ export function loginCustomer(email: string, password: string, remember = false)
 export type JoinInput = {
   name: string;
   email: string;
+  phone: string;
+  address: string;
   password: string;
   password_confirmation: string;
 };

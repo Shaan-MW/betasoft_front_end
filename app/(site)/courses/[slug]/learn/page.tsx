@@ -363,7 +363,7 @@ function CourseLearnContent() {
         {course.progress.is_completed ? (
           <p className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#1e3a2f]/10 px-3 py-2 text-sm font-semibold text-[#1e3a2f]">
             <CheckCircle2 className="h-4 w-4" />
-            Course completed — great work!
+            Course completed - great work!
           </p>
         ) : null}
 

@@ -31,11 +31,11 @@ function statusLabel(status: string) {
     case "pending_payment":
       return "Awaiting bank payment";
     case "awaiting_confirmation":
-      return "Slip uploaded — awaiting confirmation";
+      return "Slip uploaded - awaiting confirmation";
     case "completed":
       return "Payment confirmed";
     case "rejected":
-      return "Slip rejected — upload again";
+      return "Slip rejected - upload again";
     default:
       return status;
   }
@@ -280,7 +280,7 @@ function CourseBuyContent() {
           <div className="mt-6 space-y-3 print:hidden">
             <p className="inline-flex items-center gap-2 rounded-xl bg-[#1e3a2f]/10 px-3 py-2 text-sm font-semibold text-[#1e3a2f]">
               <CheckCircle2 className="h-4 w-4" />
-              Payment confirmed — this course is yours
+              Payment confirmed - this course is yours
             </p>
             <Link
               href="/my-courses"

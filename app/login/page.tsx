@@ -106,9 +106,6 @@ function CustomerLoginForm() {
           <h1 className="text-2xl! font-bold! leading-tight! tracking-tight text-slate-900! sm:text-3xl!">
             Welcome back to Betasoft.lk
           </h1>
-          <p className="mt-2 text-sm text-slate-500 sm:text-base">
-            Sign in to continue your ICT &amp; computing courses
-          </p>
         </div>
 
         <form onSubmit={onSubmit} className="space-y-5">

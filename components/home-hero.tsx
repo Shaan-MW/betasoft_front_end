@@ -70,7 +70,7 @@ export function HomeHero() {
             </h1>
             <p className="mt-4 max-w-md text-sm font-semibold leading-relaxed text-white/95 sm:text-base">
               Structured lessons, past-paper practice and live support for Sri Lankan
-              students — built for every learner.
+              students - built for every learner.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
