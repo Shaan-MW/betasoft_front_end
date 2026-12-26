@@ -106,22 +106,37 @@ export default function AdminPaymentConfirmationsPage() {
                 <th className="px-4 py-3">Student</th>
                 <th className="px-4 py-3">Course</th>
                 <th className="px-4 py-3">Amount</th>
+                <th className="px-4 py-3">Method</th>
                 <th className="px-4 py-3">Slip</th>
                 <th className="px-4 py-3">Uploaded</th>
                 <th className="px-4 py-3">Actions</th>
               </tr>
             </thead>
             <tbody>
-              {payments.map((payment) => {
+              {payments
+                .filter((payment, index, rows) => {
+                  if (!payment.order_id) return true;
+                  return rows.findIndex((row) => row.order_id === payment.order_id) === index;
+                })
+                .map((payment) => {
+                const siblings = payment.order_id
+                  ? payments.filter((row) => row.order_id === payment.order_id)
+                  : [payment];
                 const slip = slipHref(payment.payment_slip_url);
                 const busy = busyId === payment.id;
                 const open = expandedId === payment.id;
+                const voucher = payment.order_voucher ?? payment.voucher_number;
+                const amount = payment.order_amount ?? payment.amount;
+                const courseNames = siblings
+                  .map((row) => row.course?.chapter_name)
+                  .filter(Boolean)
+                  .join(", ");
 
                 return (
                   <Fragment key={payment.id}>
                     <tr className="admin-data-row">
                       <td className="px-4 py-3 font-mono text-xs font-semibold text-slate-900">
-                        {payment.voucher_number ?? "—"}
+                        {voucher ?? "—"}
                       </td>
                       <td className="px-4 py-3">
                         <p className="font-semibold text-slate-900">{payment.student?.name ?? "—"}</p>
@@ -129,12 +144,19 @@ export default function AdminPaymentConfirmationsPage() {
                       </td>
                       <td className="px-4 py-3">
                         <p className="font-semibold text-slate-900">
-                          {payment.course?.chapter_name ?? "—"}
+                          {courseNames || "—"}
                         </p>
                         <p className="text-xs text-[#f0492e]">{payment.course?.grade_name}</p>
                       </td>
                       <td className="px-4 py-3 font-semibold text-slate-900">
-                        LKR {money(payment.amount)}
+                        LKR {money(amount)}
+                      </td>
+                      <td className="px-4 py-3 text-slate-600">
+                        {payment.payment_method === "qr"
+                          ? "QR"
+                          : payment.payment_method === "bank"
+                            ? "Bank"
+                            : "—"}
                       </td>
                       <td className="px-4 py-3">
                         {slip ? (
@@ -181,7 +203,7 @@ export default function AdminPaymentConfirmationsPage() {
                           open ? "border-opacity-100" : "border-transparent"
                         }`}
                       >
-                        <td colSpan={7} className="p-0">
+                        <td colSpan={8} className="p-0">
                           <div
                             className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
                               open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
@@ -197,7 +219,7 @@ export default function AdminPaymentConfirmationsPage() {
                               >
                                 <div className="rounded-xl border border-[#e5e7eb] bg-[#ffffff] p-4 shadow-[0_8px_24px_rgba(20,35,25,0.06)]">
                                   <p className="mb-3 text-xs font-bold uppercase tracking-wide text-[#5C6B61]">
-                                    Payment slip · {payment.voucher_number}
+                                    Payment slip · {voucher}
                                   </p>
                                   {isPdfSlip(slip) ? (
                                     <iframe

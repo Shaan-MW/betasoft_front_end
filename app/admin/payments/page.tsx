@@ -188,6 +188,7 @@ export default function AdminPaymentsPage() {
                 <th className="px-4 py-3">Student</th>
                 <th className="px-4 py-3">Course</th>
                 <th className="px-4 py-3">Amount</th>
+                <th className="px-4 py-3">Method</th>
                 <th className="px-4 py-3">Status</th>
                 <th className="px-4 py-3">Slip</th>
                 <th className="px-4 py-3">Created</th>
@@ -218,6 +219,13 @@ export default function AdminPaymentsPage() {
                       </td>
                       <td className="px-4 py-3 font-semibold text-slate-900">
                         LKR {money(payment.amount)}
+                      </td>
+                      <td className="px-4 py-3 text-slate-600">
+                        {payment.payment_method === "qr"
+                          ? "QR"
+                          : payment.payment_method === "bank"
+                            ? "Bank"
+                            : "—"}
                       </td>
                       <td className="px-4 py-3">
                         <span
@@ -253,7 +261,7 @@ export default function AdminPaymentsPage() {
                           open ? "border-opacity-100" : "border-transparent"
                         }`}
                       >
-                        <td colSpan={7} className="p-0">
+                        <td colSpan={8} className="p-0">
                           <div
                             className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
                               open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"

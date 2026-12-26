@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import {
   BookOpen,
   CheckCircle2,
@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { LocationMap } from "@/components/location-map";
 import { CONTACT_ADDRESS_LINES, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/lib/contact";
+import { listLearnerReviews, type LearnerReview } from "@/lib/reviews";
 
 type JoinRole = "student" | "instructor";
 
@@ -31,12 +32,12 @@ const studentSteps = [
   {
     icon: BookOpen,
     title: "Pick a course",
-    body: "Browse O/L, A/L and ICT chapters that fit your exam year.",
+    body: "Browse O/L, A/L, ICT and professional courses that fit your goals.",
   },
   {
     icon: CreditCard,
     title: "Pay and unlock",
-    body: "Pay by voucher / bank slip, then start learning after confirmation.",
+    body: "Pay by bank slip or QR code, then start learning after confirmation.",
   },
   {
     icon: PlayCircle,
@@ -68,27 +69,6 @@ const instructorSteps = [
   },
 ];
 
-const reviews = [
-  {
-    quote: "I scored 9 A’s after finishing the O/L path on Betasoft.lk.",
-    name: "Nimali",
-    place: "Kandy",
-    rating: 5,
-  },
-  {
-    quote: "The bank slip option made it easy for me to enrol without a card.",
-    name: "Ruwan",
-    place: "Galle",
-    rating: 5,
-  },
-  {
-    quote: "Lessons in Tamil helped me finally understand programming basics.",
-    name: "Arun",
-    place: "Jaffna",
-    rating: 4,
-  },
-];
-
 function Stars({ count }: { count: number }) {
   return (
     <div className="flex items-center gap-0.5 text-[#f0492e]" aria-label={`${count} out of 5 stars`}>
@@ -104,6 +84,7 @@ function Stars({ count }: { count: number }) {
 
 export function HomeLandingSections() {
   const [joinRole, setJoinRole] = useState<JoinRole>("student");
+  const [reviews, setReviews] = useState<LearnerReview[] | null>(null);
   const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [contactMessage, setContactMessage] = useState("");
@@ -111,6 +92,20 @@ export function HomeLandingSections() {
   const [contactSending, setContactSending] = useState(false);
 
   const steps = joinRole === "student" ? studentSteps : instructorSteps;
+
+  useEffect(() => {
+    let active = true;
+    listLearnerReviews()
+      .then((rows) => {
+        if (active) setReviews(rows);
+      })
+      .catch(() => {
+        if (active) setReviews([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   function onContactSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -219,23 +214,36 @@ export function HomeLandingSections() {
             <p className="mt-2 text-sm text-[#5C6B61]">Real stories from students around Sri Lanka.</p>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-3">
-            {reviews.map((review) => (
-              <blockquote
-                key={review.name}
-                className="flex h-full flex-col rounded-2xl border border-[#e5e7eb] bg-[#ffffff] p-5 shadow-[0_8px_24px_rgba(30,58,47,0.04)]"
-              >
-                <Stars count={review.rating} />
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-[#1e3a2f]">
-                  “{review.quote}”
-                </p>
-                <footer className="mt-5 text-sm font-bold text-[#1e3a2f]">
-                  {review.name}
-                  <span className="font-medium text-[#5C6B61]"> · {review.place}</span>
-                </footer>
-              </blockquote>
-            ))}
-          </div>
+          {reviews === null ? (
+            <p className="text-sm text-[#5C6B61]">Loading reviews…</p>
+          ) : reviews.length === 0 ? (
+            <p className="text-sm text-[#5C6B61]">Learner reviews will appear here.</p>
+          ) : (
+            <div className="grid gap-5 md:grid-cols-3">
+              {reviews.map((review) => (
+                <blockquote
+                  key={review.id}
+                  className="flex h-full flex-col rounded-2xl border border-[#e5e7eb] bg-[#ffffff] p-5 shadow-[0_8px_24px_rgba(30,58,47,0.04)]"
+                >
+                  <Stars count={review.rating} />
+                  <p className="mt-4 flex-1 text-sm leading-relaxed text-[#1e3a2f]">
+                    “{review.quote}”
+                  </p>
+                  <footer className="mt-5 text-sm font-bold text-[#1e3a2f]">
+                    {review.name}
+                    {review.place ? (
+                      <span className="font-medium text-[#5C6B61]"> · {review.place}</span>
+                    ) : null}
+                    {review.course_name ? (
+                      <span className="mt-1 block text-xs font-medium text-[#5C6B61]">
+                        {review.course_name}
+                      </span>
+                    ) : null}
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Clock3, ShoppingCart } from "lucide-react";
 import { currentUser } from "@/lib/admin-auth";
+import { addToCart, getCart } from "@/lib/cart";
 import { getPurchaseStatus, type PaymentStatus } from "@/lib/purchases";
 
 function money(value: string) {
@@ -22,6 +23,9 @@ export function CourseBuyPanel({ slug, price, lessonCount }: Props) {
   const [signedIn, setSignedIn] = useState(false);
   const [owned, setOwned] = useState(false);
   const [status, setStatus] = useState<PaymentStatus | null>(null);
+  const [inCart, setInCart] = useState(false);
+  const [cartBusy, setCartBusy] = useState(false);
+  const [cartError, setCartError] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -39,10 +43,11 @@ export function CourseBuyPanel({ slug, price, lessonCount }: Props) {
       }
 
       setSignedIn(true);
-      const result = await getPurchaseStatus(slug);
+      const [result, cart] = await Promise.all([getPurchaseStatus(slug), getCart()]);
       if (!active) return;
       setOwned(result.owned);
       setStatus(result.status);
+      setInCart(cart.items.some((item) => item.slug === slug));
       setReady(true);
     }
 
@@ -54,6 +59,20 @@ export function CourseBuyPanel({ slug, price, lessonCount }: Props) {
 
   const buyHref = `/courses/${slug}/buy`;
   const loginHref = `/login?next=${encodeURIComponent(buyHref)}`;
+  const paid = Number(price) > 0;
+
+  async function onAddToCart() {
+    setCartError("");
+    setCartBusy(true);
+    try {
+      await addToCart(slug);
+      setInCart(true);
+    } catch (caught) {
+      setCartError(caught instanceof Error ? caught.message : "Could not add this course to the cart.");
+    } finally {
+      setCartBusy(false);
+    }
+  }
 
   const pendingLabel =
     status === "awaiting_confirmation"
@@ -103,27 +122,55 @@ export function CourseBuyPanel({ slug, price, lessonCount }: Props) {
               {pendingLabel}
             </p>
             <Link
-              href={buyHref}
+              href={status === "awaiting_confirmation" ? "/my-orders" : buyHref}
               className="flex w-full items-center justify-center rounded-xl bg-[#f0492e] px-4 py-3 text-sm font-bold text-[#ffffff] shadow-sm transition hover:bg-[#f0492e]"
             >
-              Open payment voucher
+              {status === "awaiting_confirmation" ? "View in My orders" : "Open payment voucher"}
             </Link>
           </div>
         ) : (
-          <Link
-            href={signedIn ? buyHref : loginHref}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#f0492e] px-4 py-3 text-sm font-bold text-[#ffffff] shadow-sm transition hover:bg-[#f0492e]"
-          >
-            <ShoppingCart className="h-4 w-4" />
-            {signedIn ? "Buy this course" : "Sign in to buy"}
-          </Link>
+          <div className="space-y-2">
+            <Link
+              href={signedIn ? buyHref : loginHref}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#f0492e] px-4 py-3 text-sm font-bold text-[#ffffff] shadow-sm transition hover:bg-[#f0492e]"
+            >
+              {signedIn ? "Buy this course" : "Sign in to buy"}
+            </Link>
+            {paid ? (
+              inCart ? (
+                <Link
+                  href="/cart"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#e5e7eb] px-4 py-2.5 text-sm font-semibold text-[#1e3a2f]"
+                >
+                  <ShoppingCart className="h-4 w-4" />
+                  View cart
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  disabled={!signedIn || cartBusy}
+                  onClick={() => {
+                    if (!signedIn) {
+                      window.location.href = `/login?next=${encodeURIComponent(`/courses/${slug}`)}`;
+                      return;
+                    }
+                    onAddToCart();
+                  }}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#e5e7eb] px-4 py-2.5 text-sm font-semibold text-[#1e3a2f] disabled:opacity-60"
+                >
+                  <ShoppingCart className="h-4 w-4" />
+                  {cartBusy ? "Adding…" : "Add to cart"}
+                </button>
+              )
+            ) : null}
+            {cartError ? <p className="text-xs text-red-700">{cartError}</p> : null}
+          </div>
         )}
       </div>
 
       {!owned ? (
         <p className="mt-3 text-xs leading-relaxed text-[#5C6B61]">
-          Pay to the Betasoft bank account using your voucher, then upload the payment slip for
-          confirmation.
+          Pay by bank transfer or QR, then upload the receipt. An admin confirms the payment.
         </p>
       ) : null}
     </aside>

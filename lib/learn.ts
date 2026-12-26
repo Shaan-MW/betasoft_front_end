@@ -57,6 +57,9 @@ export type LearnCourse = {
     continue_video_id: number | null;
   };
   lessons: LearnLesson[];
+  review?: {
+    submitted: boolean;
+  };
 };
 
 export async function getLearnCourse(slug: string): Promise<LearnCourse> {

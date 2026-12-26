@@ -988,6 +988,7 @@ export type AdminPayment = {
   voucher_number: string | null;
   status: "pending_payment" | "awaiting_confirmation" | "completed" | "rejected";
   amount: string;
+  payment_method: "bank" | "qr" | null;
   bank_name: string | null;
   bank_account_name: string | null;
   bank_account_number: string | null;
@@ -1006,6 +1007,9 @@ export type AdminPayment = {
     grade_name: string | null;
   } | null;
   confirmed_by: { id: number; name: string } | null;
+  order_id: number | null;
+  order_voucher: string | null;
+  order_amount: string | null;
 };
 
 export async function listPayments(): Promise<AdminPayment[]> {
@@ -1149,6 +1153,57 @@ export function hideVideoComment(id: number): Promise<void> {
 
 export function unhideVideoComment(id: number): Promise<void> {
   return moderateVideoComment(id, "unhide");
+}
+
+export type AdminCourseReview = {
+  id: number;
+  rating: number;
+  body: string;
+  is_seed: boolean;
+  is_hidden: boolean;
+  created_at: string | null;
+  posted_by: string;
+  email: string | null;
+  place: string | null;
+  course_name: string | null;
+};
+
+export async function listAdminReviews(): Promise<AdminCourseReview[]> {
+  const response = await fetch(`${apiUrl}/api/admin/reviews`, {
+    credentials: "include",
+    headers: { Accept: "application/json" },
+  });
+
+  if (!response.ok) {
+    throw new Error(await readApiError(response, "Could not load reviews."));
+  }
+
+  return (await response.json()) as AdminCourseReview[];
+}
+
+async function moderateReview(id: number, action: "hide" | "unhide"): Promise<void> {
+  await ensureCsrfCookie();
+
+  const response = await fetch(`${apiUrl}/api/admin/reviews/${id}/${action}`, {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      Accept: "application/json",
+      "X-XSRF-TOKEN": xsrfToken(),
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(await readApiError(response, `Could not ${action} the review.`));
+  }
+}
+
+export function hideCourseReview(id: number): Promise<void> {
+  return moderateReview(id, "hide");
+}
+
+export function unhideCourseReview(id: number): Promise<void> {
+  return moderateReview(id, "unhide");
 }
 
 export async function deleteAdminVideoComment(id: number): Promise<void> {

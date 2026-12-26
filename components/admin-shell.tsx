@@ -25,6 +25,7 @@ import {
   PanelLeftOpen,
   Settings,
   Shield,
+  Star,
   UserCog,
   Users,
   Wallet,
@@ -55,6 +56,7 @@ const chapterTabs: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/admin/sub-chapters", label: "Sub chapters", icon: ListTree },
   { href: "/admin/sub-chapter-videos", label: "Videos", icon: Video },
   { href: "/admin/video-comments", label: "Discussions", icon: MessageSquare },
+  { href: "/admin/reviews", label: "Reviews", icon: Star },
 ];
 
 const paymentTabs: { href: string; label: string; icon: LucideIcon }[] = [
@@ -94,6 +96,11 @@ const pageMeta: { match: (pathname: string) => boolean; title: string; descripti
     match: (pathname) => pathname === "/admin/video-comments" || pathname.startsWith("/admin/video-comments/"),
     title: "Discussions",
     description: "Student questions and replies on lesson videos.",
+  },
+  {
+    match: (pathname) => pathname === "/admin/reviews" || pathname.startsWith("/admin/reviews/"),
+    title: "Reviews",
+    description: "Learner reviews shown on the home page, including who posted each one.",
   },
   {
     match: (pathname) => pathname === "/admin/sub-chapters" || pathname.startsWith("/admin/sub-chapters/"),

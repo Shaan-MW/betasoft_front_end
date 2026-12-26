@@ -1,57 +1,70 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { FormEvent, Suspense, useEffect, useRef, useState } from "react";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  Clock3,
-  Printer,
-  Upload,
-} from "lucide-react";
-import { BrandLogo } from "@/components/brand-logo";
+import { FormEvent, Suspense, useEffect, useState } from "react";
+import { ArrowLeft, Check, CheckCircle2, Clock3, Copy, Upload } from "lucide-react";
+import { PaymentMethodModal } from "@/components/payment-method-modal";
 import { currentUser } from "@/lib/admin-auth";
 import {
   createPaymentVoucher,
   getPurchaseStatus,
   uploadPaymentSlip,
+  type PaymentMethod,
   type PaymentVoucher,
 } from "@/lib/purchases";
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const MAX_BYTES = 2 * 1024 * 1024;
+const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
 
 function money(value: string) {
   const amount = Number(value);
   return Number.isFinite(amount) ? amount.toFixed(2) : "0.00";
 }
 
-function statusLabel(status: string) {
-  switch (status) {
-    case "pending_payment":
-      return "Awaiting bank payment";
-    case "awaiting_confirmation":
-      return "Slip uploaded - awaiting confirmation";
-    case "completed":
-      return "Payment confirmed";
-    case "rejected":
-      return "Slip rejected - upload again";
-    default:
-      return status;
+async function writeClipboard(value: string) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(value);
+      return true;
+    } catch {
+      // Fall back when the browser blocks the clipboard API.
+    }
   }
+
+  const textarea = document.createElement("textarea");
+  textarea.value = value;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.top = "0";
+  textarea.style.left = "-9999px";
+  document.body.appendChild(textarea);
+  textarea.focus();
+  textarea.select();
+  textarea.setSelectionRange(0, value.length);
+  const copied = document.execCommand("copy");
+  document.body.removeChild(textarea);
+  return copied;
 }
 
 function CourseBuyContent() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug;
   const router = useRouter();
-  const printRef = useRef<HTMLDivElement>(null);
 
   const [voucher, setVoucher] = useState<PaymentVoucher | null>(null);
+  const [needsMethod, setNeedsMethod] = useState(false);
+  const [changingMethod, setChangingMethod] = useState(false);
+  const [coursePrice, setCoursePrice] = useState("0.00");
   const [loading, setLoading] = useState(true);
+  const [savingMethod, setSavingMethod] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [justSubmitted, setJustSubmitted] = useState(false);
   const [error, setError] = useState("");
   const [slipFile, setSlipFile] = useState<File | null>(null);
+  const [copiedAccount, setCopiedAccount] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -75,19 +88,41 @@ function CourseBuyContent() {
         const existing = await getPurchaseStatus(slug);
         if (!active) return;
 
-        if (existing.purchase) {
+        if (existing.owned) {
           setVoucher(existing.purchase);
           setLoading(false);
           return;
         }
 
-        const created = await createPaymentVoucher(slug);
+        if (existing.purchase && existing.purchase.payment_method) {
+          setVoucher(existing.purchase);
+          setLoading(false);
+          return;
+        }
+
+        const price = existing.purchase?.amount ?? "0.00";
+        if (existing.purchase) {
+          setVoucher(existing.purchase);
+          setCoursePrice(existing.purchase.amount);
+          setNeedsMethod(true);
+          setLoading(false);
+          return;
+        }
+
+        const courseResponse = await fetch(
+          `${apiUrl}/api/courses/${encodeURIComponent(slug)}`,
+          { headers: { Accept: "application/json" } }
+        );
         if (!active) return;
-        setVoucher(created);
+        if (courseResponse.ok) {
+          const course = (await courseResponse.json()) as { price?: string };
+          setCoursePrice(course.price ? money(String(course.price)) : price);
+        }
+        setNeedsMethod(true);
         setLoading(false);
       } catch (caught) {
         if (!active) return;
-        setError(caught instanceof Error ? caught.message : "Could not prepare voucher.");
+        setError(caught instanceof Error ? caught.message : "Could not start payment.");
         setLoading(false);
       }
     }
@@ -98,8 +133,52 @@ function CourseBuyContent() {
     };
   }, [router, slug]);
 
-  function printVoucher() {
-    window.print();
+  async function chooseMethod(method: PaymentMethod) {
+    setError("");
+    setSavingMethod(true);
+    try {
+      const created = await createPaymentVoucher(slug, method);
+      setVoucher(created);
+      setNeedsMethod(false);
+      setChangingMethod(false);
+      setSlipFile(null);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not save the payment method.");
+    } finally {
+      setSavingMethod(false);
+    }
+  }
+
+  function onFileChange(file: File | null) {
+    setError("");
+    if (!file) {
+      setSlipFile(null);
+      return;
+    }
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      setSlipFile(null);
+      setError("Upload a JPG, PNG, WEBP image or a PDF.");
+      return;
+    }
+    if (file.size > MAX_BYTES) {
+      setSlipFile(null);
+      setError("The file must be 2 MB or smaller.");
+      return;
+    }
+    setSlipFile(file);
+  }
+
+  async function copyAccountNumber(accountNumber: string) {
+    setError("");
+    const copied = await writeClipboard(accountNumber);
+    if (!copied) {
+      setError("Could not copy the account number. Please copy it by hand.");
+      return;
+    }
+    setCopiedAccount(accountNumber);
+    window.setTimeout(() => {
+      setCopiedAccount((current) => (current === accountNumber ? "" : current));
+    }, 2000);
   }
 
   async function onUploadSlip(event: FormEvent<HTMLFormElement>) {
@@ -113,6 +192,7 @@ function CourseBuyContent() {
       const updated = await uploadPaymentSlip(voucher.course.slug, slipFile);
       setVoucher(updated);
       setSlipFile(null);
+      setJustSubmitted(true);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Upload failed.");
     } finally {
@@ -124,219 +204,230 @@ function CourseBuyContent() {
     return (
       <main className="flex-1 bg-[#ffffff] py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <p className="text-sm text-[#5C6B61]">Creating payment voucher…</p>
+          <p className="text-sm text-[#5C6B61]">Loading payment…</p>
         </div>
       </main>
     );
   }
 
-  if (!voucher) {
-    return (
-      <main className="flex-1 bg-[#ffffff] py-12">
-        <div className="mx-auto max-w-3xl space-y-4 px-4 sm:px-6">
-          <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
-            {error || "Voucher unavailable."}
-          </p>
-          <Link href="/courses" className="text-sm font-semibold text-[#1e3a2f] hover:text-[#1e3a2f]">
-            Back to courses
-          </Link>
-        </div>
-      </main>
-    );
-  }
-
+  const waiting =
+    justSubmitted || voucher?.status === "awaiting_confirmation";
   const canUpload =
-    voucher.status === "pending_payment" ||
-    voucher.status === "rejected" ||
-    voucher.status === "awaiting_confirmation";
+    voucher &&
+    !waiting &&
+    (voucher.status === "pending_payment" || voucher.status === "rejected");
 
   return (
-    <main className="flex-1 bg-[#ffffff] py-10 sm:py-14 print:bg-[#ffffff] print:py-0">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 print:max-w-none print:px-0">
-        <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-          <Link
-            href={`/courses/${voucher.course.slug}`}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#1e3a2f] hover:text-[#1e3a2f]"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to course
-          </Link>
-          <button
-            type="button"
-            onClick={printVoucher}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#e5e7eb] bg-[#ffffff] px-4 py-2 text-sm font-semibold text-[#1e3a2f] shadow-sm transition hover:border-[#1e3a2f]/40"
-          >
-            <Printer className="h-4 w-4" />
-            Print voucher
-          </button>
-        </div>
+    <main className="flex-1 bg-[#ffffff] py-10 sm:py-14">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6">
+        <Link
+          href={`/courses/${slug}`}
+          className="inline-flex items-center gap-1 text-sm font-semibold text-[#1e3a2f] hover:text-[#1e3a2f]"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to course
+        </Link>
 
         {error ? (
-          <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 print:hidden">
-            {error}
-          </p>
+          <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
         ) : null}
 
-        <div
-          ref={printRef}
-          className="mt-6 overflow-hidden rounded-2xl border border-[#e5e7eb] bg-[#ffffff] shadow-sm print:mt-0 print:rounded-none print:border-0 print:shadow-none"
-        >
-          <div className="border-b border-[#e5e7eb] bg-[#ffffff]/60 px-5 py-4 sm:px-6 print:bg-[#ffffff]">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wide text-[#1e3a2f]">
-                  Payment voucher
-                </p>
-                <h1 className="mt-2">
-                  <BrandLogo className="h-11" />
-                </h1>
-                <p className="mt-2 text-sm text-[#5C6B61]">Bank transfer enrollment voucher</p>
-              </div>
-            </div>
+        {needsMethod ? (
+          <div className="mt-6 rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-sm">
+            <h1 className="text-2xl font-extrabold text-[#1e3a2f]">Pay for this course</h1>
+            <p className="mt-2 text-sm text-[#5C6B61]">
+              Choose bank payment or QR payment to continue.
+            </p>
+            <button
+              type="button"
+              onClick={() => setNeedsMethod(true)}
+              className="mt-4 rounded-xl bg-[#f0492e] px-4 py-3 text-sm font-bold text-white"
+            >
+              Choose payment method
+            </button>
           </div>
+        ) : null}
 
-          <div className="space-y-5 p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#5C6B61]">
-                  Voucher number
-                </p>
-                <p className="mt-1 font-mono text-lg font-bold text-[#1e3a2f]">
-                  {voucher.voucher_number}
-                </p>
-              </div>
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
-                  voucher.status === "completed"
-                    ? "bg-[#1e3a2f]/10 text-[#1e3a2f]"
-                    : voucher.status === "rejected"
-                      ? "bg-red-50 text-red-700"
-                      : "bg-amber-50 text-amber-800"
-                }`}
-              >
-                {voucher.status === "completed" ? (
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                ) : (
-                  <Clock3 className="h-3.5 w-3.5" />
-                )}
-                {statusLabel(voucher.status)}
-              </span>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-[#e5e7eb] bg-[#ffffff] p-4">
-                <p className="text-xs font-bold uppercase tracking-wide text-[#5C6B61]">Student</p>
-                <p className="mt-2 font-semibold text-[#1e3a2f]">{voucher.student.name}</p>
-                <p className="text-sm text-[#5C6B61]">{voucher.student.email}</p>
-              </div>
-              <div className="rounded-xl border border-[#e5e7eb] bg-[#ffffff] p-4">
-                <p className="text-xs font-bold uppercase tracking-wide text-[#5C6B61]">Course</p>
-                <p className="mt-2 font-semibold text-[#1e3a2f]">{voucher.course.chapter_name}</p>
-                <p className="text-sm text-[#f0492e]">
-                  {voucher.course.grade_name ?? "Course"}
-                </p>
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-[#1e3a2f]/25 bg-[#1e3a2f]/5 p-4">
-              <p className="text-xs font-bold uppercase tracking-wide text-[#1e3a2f]">
-                Pay to this Betasoft bank account
-              </p>
-              <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
-                <div>
-                  <dt className="text-[#5C6B61]">Bank</dt>
-                  <dd className="font-semibold text-[#1e3a2f]">{voucher.bank_name}</dd>
-                </div>
-                <div>
-                  <dt className="text-[#5C6B61]">Branch</dt>
-                  <dd className="font-semibold text-[#1e3a2f]">{voucher.bank_branch}</dd>
-                </div>
-                <div>
-                  <dt className="text-[#5C6B61]">Account name</dt>
-                  <dd className="font-semibold text-[#1e3a2f]">{voucher.bank_account_name}</dd>
-                </div>
-                <div>
-                  <dt className="text-[#5C6B61]">Account number</dt>
-                  <dd className="font-mono font-semibold text-[#1e3a2f]">
-                    {voucher.bank_account_number}
-                  </dd>
-                </div>
-              </dl>
-              <div className="mt-4 flex items-center justify-between border-t border-[#1e3a2f]/20 pt-3">
-                <span className="text-sm font-semibold text-[#5C6B61]">Amount to pay</span>
-                <span className="text-2xl font-extrabold text-[#1e3a2f]">
-                  LKR {money(voucher.amount)}
-                </span>
-              </div>
-              <p className="mt-3 text-xs leading-relaxed text-[#5C6B61]">
-                Use voucher number <strong>{voucher.voucher_number}</strong> as the transfer
-                reference. After paying, upload your bank slip below.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {voucher.status === "completed" ? (
-          <div className="mt-6 space-y-3 print:hidden">
+        {voucher?.status === "completed" ? (
+          <div className="mt-6 space-y-3">
             <p className="inline-flex items-center gap-2 rounded-xl bg-[#1e3a2f]/10 px-3 py-2 text-sm font-semibold text-[#1e3a2f]">
               <CheckCircle2 className="h-4 w-4" />
               Payment confirmed - this course is yours
             </p>
             <Link
               href="/my-courses"
-              className="flex w-full items-center justify-center rounded-xl bg-[#1e3a2f] px-4 py-3 text-sm font-bold text-[#ffffff] transition hover:bg-[#1e3a2f]"
+              className="flex w-full items-center justify-center rounded-xl bg-[#1e3a2f] px-4 py-3 text-sm font-bold text-white"
             >
               Open My courses
             </Link>
           </div>
-        ) : canUpload ? (
+        ) : null}
+
+        {voucher && voucher.status !== "completed" && voucher.payment_method ? (
+          <div className="mt-6 overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white shadow-sm">
+            <div className="border-b border-[#e5e7eb] px-5 py-4 sm:px-6">
+              <p className="text-xs font-bold uppercase tracking-wide text-[#1e3a2f]">
+                {voucher.payment_method === "qr" ? "QR payment" : "Bank payment"}
+              </p>
+              <h1 className="mt-1 text-2xl font-extrabold text-[#1e3a2f]">
+                {voucher.course.chapter_name}
+              </h1>
+              <p className="mt-1 text-sm text-[#5C6B61]">
+                Voucher {voucher.voucher_number} · LKR {money(voucher.amount)}
+              </p>
+              {canUpload ? (
+                <button
+                  type="button"
+                  onClick={() => setChangingMethod(true)}
+                  className="mt-3 text-sm font-semibold text-[#1e3a2f] underline underline-offset-2 hover:text-[#f0492e]"
+                >
+                  Choose a different payment method
+                </button>
+              ) : null}
+            </div>
+
+            <div className="space-y-5 p-5 sm:p-6">
+              {voucher.payment_method === "bank" ? (
+                <div className="space-y-3">
+                  <p className="text-sm font-bold text-[#1e3a2f]">
+                    Transfer the amount to one of these accounts, then upload the slip.
+                  </p>
+                  <div className="flex flex-col gap-3">
+                    {voucher.bank.accounts.map((account) => {
+                      const copied = copiedAccount === account.account_number;
+                      return (
+                        <div
+                          key={account.account_number}
+                          className="rounded-xl border border-[#1e3a2f]/25 bg-[#1e3a2f]/5 p-4"
+                        >
+                          <dl className="space-y-2 text-sm">
+                            <div>
+                              <dt className="text-[#5C6B61]">Name</dt>
+                              <dd className="font-semibold text-[#1e3a2f]">
+                                {voucher.bank.account_name}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt className="text-[#5C6B61]">Bank name</dt>
+                              <dd className="font-semibold text-[#1e3a2f]">{account.bank}</dd>
+                            </div>
+                            <div>
+                              <dt className="text-[#5C6B61]">Account number</dt>
+                              <dd className="mt-0.5 flex flex-wrap items-center gap-2">
+                                <span className="font-mono font-bold text-[#1e3a2f]">
+                                  {account.account_number}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => copyAccountNumber(account.account_number)}
+                                  className="inline-flex items-center gap-1 rounded-lg border border-[#1e3a2f]/20 bg-white px-2.5 py-1 text-xs font-semibold text-[#1e3a2f] hover:border-[#1e3a2f]/40"
+                                >
+                                  {copied ? (
+                                    <Check className="h-3.5 w-3.5" />
+                                  ) : (
+                                    <Copy className="h-3.5 w-3.5" />
+                                  )}
+                                  {copied ? "Copied" : "Copy"}
+                                </button>
+                              </dd>
+                            </div>
+                            <div>
+                              <dt className="text-[#5C6B61]">Amount</dt>
+                              <dd className="text-lg font-extrabold text-[#1e3a2f]">
+                                LKR {money(voucher.amount)}
+                              </dd>
+                            </div>
+                          </dl>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <p className="text-sm font-semibold text-red-600">
+                    Use voucher number <strong>{voucher.voucher_number}</strong> as the payment
+                    reference.
+                  </p>
+                </div>
+              ) : (
+                <div className="rounded-xl border border-[#1e3a2f]/25 bg-[#1e3a2f]/5 p-4 text-center">
+                  <p className="text-sm font-bold text-[#1e3a2f]">
+                    Scan this QR code with your banking app and pay LKR {money(voucher.amount)}.
+                  </p>
+                  <Image
+                    src="/payment-qr.png"
+                    alt="Betasoft payment QR code"
+                    width={320}
+                    height={320}
+                    className="mx-auto mt-4 h-56 w-56 rounded-xl bg-white p-2 sm:h-64 sm:w-64"
+                    priority
+                  />
+                  <p className="mt-3 text-sm text-[#5C6B61]">
+                    After paying, upload the receipt below.
+                  </p>
+                </div>
+              )}
+
+              {voucher.status === "rejected" && voucher.admin_note ? (
+                <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">
+                  {voucher.admin_note}
+                </p>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
+
+        {waiting && voucher?.status !== "completed" ? (
+          <div className="mt-6 rounded-2xl border border-[#1e3a2f]/20 bg-[#1e3a2f]/5 p-5 sm:p-6">
+            <p className="inline-flex items-center gap-2 text-base font-extrabold text-[#1e3a2f]">
+              <CheckCircle2 className="h-5 w-5" />
+              Your receipt is uploaded successfully.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-[#5C6B61]">
+              Please wait. The admin will review it and confirm your payment.
+            </p>
+            <Link
+              href="/my-orders"
+              className="mt-3 inline-flex text-sm font-semibold text-[#1e3a2f] underline"
+            >
+              View in My orders
+            </Link>
+            {voucher?.payment_slip_url ? (
+              <a
+                href={
+                  voucher.payment_slip_url.startsWith("http")
+                    ? voucher.payment_slip_url
+                    : `${apiUrl}${voucher.payment_slip_url}`
+                }
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-flex text-sm font-semibold text-[#1e3a2f] underline"
+              >
+                View uploaded receipt
+              </a>
+            ) : null}
+          </div>
+        ) : null}
+
+        {canUpload ? (
           <form
             onSubmit={onUploadSlip}
-            className="mt-6 space-y-4 rounded-2xl border border-[#e5e7eb] bg-[#ffffff] p-5 shadow-sm print:hidden sm:p-6"
+            className="mt-6 space-y-4 rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-sm sm:p-6"
           >
             <div>
-              <h2 className="text-lg font-extrabold text-[#1e3a2f]">Upload payment slip</h2>
+              <h2 className="text-lg font-extrabold text-[#1e3a2f]">
+                {voucher.payment_method === "qr" ? "Upload receipt" : "Upload payment slip"}
+              </h2>
               <p className="mt-1 text-sm text-[#5C6B61]">
-                After transferring to the Betasoft account, upload a clear photo or PDF of the
-                slip so admin can confirm.
+                JPG, PNG, WEBP or PDF. Maximum size 2 MB.
               </p>
             </div>
 
-            {voucher.status === "rejected" && voucher.admin_note ? (
-              <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">
-                {voucher.admin_note}
-              </p>
-            ) : null}
-
-            {voucher.status === "awaiting_confirmation" ? (
-              <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-800">
-                Slip received. You can replace it below if needed while waiting for confirmation.
-              </p>
-            ) : null}
-
-            {voucher.payment_slip_url ? (
-              <p className="text-sm text-[#5C6B61]">
-                Current slip:{" "}
-                <a
-                  href={voucher.payment_slip_url.startsWith("http")
-                    ? voucher.payment_slip_url
-                    : `${apiUrl}${voucher.payment_slip_url}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-semibold text-[#1e3a2f] hover:text-[#1e3a2f]"
-                >
-                  View uploaded slip
-                </a>
-              </p>
-            ) : null}
-
             <label className="block text-sm font-semibold text-[#1e3a2f]">
-              Payment slip (JPG, PNG, WEBP, or PDF)
+              {voucher.payment_method === "qr" ? "Payment receipt" : "Payment slip"}
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp,application/pdf"
-                required={!voucher.payment_slip_url || voucher.status === "rejected"}
-                onChange={(event) => setSlipFile(event.target.files?.[0] ?? null)}
+                required
+                onChange={(event) => onFileChange(event.target.files?.[0] ?? null)}
                 className="mt-2 block w-full text-sm text-[#5C6B61] file:mr-3 file:rounded-lg file:border-0 file:bg-[#1e3a2f]/10 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-[#1e3a2f]"
               />
             </label>
@@ -344,28 +435,42 @@ function CourseBuyContent() {
             <button
               type="submit"
               disabled={uploading || !slipFile}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#f0492e] px-4 py-3 text-sm font-bold text-[#ffffff] shadow-sm transition hover:bg-[#f0492e] disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#f0492e] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#d93f26] disabled:opacity-60"
             >
               <Upload className="h-4 w-4" />
-              {uploading ? "Uploading…" : "Submit payment slip"}
+              {uploading ? "Uploading…" : "Submit receipt"}
             </button>
           </form>
         ) : null}
+
+        {!voucher && !needsMethod && error ? (
+          <Link href="/courses" className="mt-4 inline-block text-sm font-semibold text-[#1e3a2f]">
+            Back to courses
+          </Link>
+        ) : null}
       </div>
 
-      <style jsx global>{`
-        @media print {
-          header,
-          .print\\:hidden,
-          [data-nextjs-toast],
-          nextjs-portal {
-            display: none !important;
-          }
-          body {
-            background: white !important;
-          }
-        }
-      `}</style>
+      {needsMethod || changingMethod ? (
+        <PaymentMethodModal
+          amount={money(voucher?.amount ?? coursePrice)}
+          busy={savingMethod}
+          selected={voucher?.payment_method}
+          onChoose={chooseMethod}
+          onClose={() => {
+            if (changingMethod) {
+              setChangingMethod(false);
+              return;
+            }
+            router.push(`/courses/${slug}`);
+          }}
+        />
+      ) : null}
+
+      {waiting && voucher?.status === "awaiting_confirmation" ? (
+        <p className="sr-only">
+          <Clock3 className="inline h-4 w-4" /> Waiting for admin confirmation
+        </p>
+      ) : null}
     </main>
   );
 }
@@ -375,7 +480,7 @@ export default function CourseBuyPage() {
     <Suspense
       fallback={
         <main className="flex-1 bg-[#ffffff] py-12">
-          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <p className="text-sm text-[#5C6B61]">Loading payment…</p>
           </div>
         </main>

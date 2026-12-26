@@ -20,6 +20,8 @@ import {
 } from "@/lib/learn";
 import { YouTubePlayer } from "@/components/youtube-player";
 import { VideoDiscussion } from "@/components/video-discussion";
+import { CourseReviewModal } from "@/components/course-review-modal";
+import { getReviewPrompt, type ReviewPrompt } from "@/lib/reviews";
 
 function formatDuration(seconds: number | null) {
   if (!seconds || seconds <= 0) return null;
@@ -49,6 +51,8 @@ function CourseLearnContent() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [reviewPrompt, setReviewPrompt] = useState<ReviewPrompt | null>(null);
+  const [reviewSubmitted, setReviewSubmitted] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const lastSavedRef = useRef(0);
   const watchedRef = useRef(0);
@@ -77,6 +81,11 @@ function CourseLearnContent() {
         const data = await getLearnCourse(slug);
         if (!active) return;
         setCourse(data);
+        setReviewSubmitted(Boolean(data.review?.submitted));
+        if (data.progress.is_completed && !data.review?.submitted) {
+          const prompt = await getReviewPrompt("complete", slug);
+          if (active && prompt) setReviewPrompt(prompt);
+        }
 
         const requested = Number(searchParams.get("video") || 0);
         const videos = flatVideos(data);
@@ -184,6 +193,13 @@ function CourseLearnContent() {
           continueVideoId = allVideos[0].id;
         }
 
+        const completed = totalVideos > 0 && completedVideos === totalVideos;
+        if (completed && !current.progress.is_completed && !reviewSubmitted) {
+          void getReviewPrompt("complete", current.slug).then((prompt) => {
+            if (prompt) setReviewPrompt(prompt);
+          });
+        }
+
         return {
           ...current,
           lessons,
@@ -191,7 +207,7 @@ function CourseLearnContent() {
             total_videos: totalVideos,
             completed_videos: completedVideos,
             percent,
-            is_completed: totalVideos > 0 && completedVideos === totalVideos,
+            is_completed: completed,
             continue_video_id: continueVideoId,
           },
         };
@@ -526,6 +542,16 @@ function CourseLearnContent() {
           </div>
         ) : null}
       </div>
+
+      {reviewPrompt ? (
+        <CourseReviewModal
+          prompt={reviewPrompt}
+          onClose={() => {
+            setReviewPrompt(null);
+            setReviewSubmitted(true);
+          }}
+        />
+      ) : null}
     </main>
   );
 }

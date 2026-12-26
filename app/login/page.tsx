@@ -15,6 +15,7 @@ import {
 } from "@/components/auth-split-layout";
 import { BrandLogo } from "@/components/brand-logo";
 import { currentUser, loginCustomer } from "@/lib/admin-auth";
+import { LOGIN_REVIEW_KEY } from "@/lib/reviews";
 
 function safeNextPath(value: string | null): string {
   if (!value || !value.startsWith("/") || value.startsWith("//")) {
@@ -85,6 +86,7 @@ function CustomerLoginForm() {
 
     try {
       await loginCustomer(email, password, remember);
+      sessionStorage.setItem(LOGIN_REVIEW_KEY, "1");
       router.push(nextPath);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Sign in failed.");

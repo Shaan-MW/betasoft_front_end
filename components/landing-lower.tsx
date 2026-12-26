@@ -278,7 +278,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 sm:px-6 md:grid-cols-5 lg:px-8">
         <div className="col-span-2 md:col-span-1">
           <BrandLogo className="h-9" />
-          <p className="mt-3">Learn every subject, in your language.</p>
+          <p className="mt-3">Learn ICT in your own language.</p>
         </div>
         <div>
           <p className="mb-2 font-bold text-[#ffffff]">Company</p>

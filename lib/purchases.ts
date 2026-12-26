@@ -17,11 +17,23 @@ export type PaymentStatus =
   | "completed"
   | "rejected";
 
+export type PaymentMethod = "bank" | "qr";
+
+export type BankAccount = {
+  bank: string;
+  account_number: string;
+};
+
 export type PaymentVoucher = {
   id: number;
   status: PaymentStatus;
   voucher_number: string | null;
   amount: string;
+  payment_method: PaymentMethod | null;
+  bank: {
+    account_name: string;
+    accounts: BankAccount[];
+  };
   bank_name: string | null;
   bank_account_name: string | null;
   bank_account_number: string | null;
@@ -101,7 +113,10 @@ export async function getPurchaseStatus(slug: string): Promise<PurchaseStatusRes
   return (await response.json()) as PurchaseStatusResult;
 }
 
-export async function createPaymentVoucher(slug: string): Promise<PaymentVoucher> {
+export async function createPaymentVoucher(
+  slug: string,
+  paymentMethod?: PaymentMethod
+): Promise<PaymentVoucher> {
   await ensureCsrfCookie();
 
   const response = await fetch(
@@ -114,6 +129,7 @@ export async function createPaymentVoucher(slug: string): Promise<PaymentVoucher
         "Content-Type": "application/json",
         "X-XSRF-TOKEN": xsrfToken(),
       },
+      body: JSON.stringify(paymentMethod ? { payment_method: paymentMethod } : {}),
     }
   );
 
